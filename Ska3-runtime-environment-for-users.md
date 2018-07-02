@@ -148,7 +148,6 @@ VPN) or as a local files on the GRETA network.
 % SKA3_CONDA_URL=file:///proj/sot/ska3/conda-builds/
 
 % conda config --add channels $SKA3_CONDA_URL
-% conda config --add channels sherpa  # FIX: won't work on GRETA
 % chmod o-rwx ~/.condarc
 ```
 
