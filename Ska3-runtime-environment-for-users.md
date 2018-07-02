@@ -181,6 +181,7 @@ numpy                 Ska.astro         tornado
 
 As a quick smoke test that things are working, confirm that the following works and makes a line plot:
 
+```
 % ipython --matplotlib
 >>> import matplotlib.pyplot as plt
 >>> from Chandra.Time import DateTime
@@ -189,6 +190,7 @@ As a quick smoke test that things are working, confirm that the following works 
 >>> plt.plot([1, 2])
 >>> DateTime(100).date
 '1998:001:00:00:36.816'
+```
 
 ## Ska data (TO BE REVISED)
 
