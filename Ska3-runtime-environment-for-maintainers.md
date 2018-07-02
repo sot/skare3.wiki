@@ -1,5 +1,3 @@
-# Ska3 runtime environment for maintainers
-
 This document provides a desired interface and outlines the process for building and maintaining Ska3 environments and the associated packages.  There are two key scenarios covered:
 
 ## Creating and maintaining conda package builds
