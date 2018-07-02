@@ -35,13 +35,19 @@ authority, merged to master, and tagged on GitHub.
 
 The underlying packages that comprise the ska3 environment are built using the
 `ska3_builder` package, which is available via the ska3-conda channel.  To build
-packages make a new conda environment (starting from a non-production base conda)::
+packages make a new miniconda3 root environment:
 ```
 # NOTE: for linux production builds do this as the "aca" user on "kadi" (TBR)
-conda create -n ska3-build ska3_builder
-conda install conda-build gitpython pyyaml git # Or dependencies of ska3_builder?
-                                                 # Should at least match numpy and python versions of target systems 
-source activate ska3-build
+
+curl -O https://repo.continuum.io/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
+  - OR -
+curl -O https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
+
+bash Miniconda3-latest-{MacOSX,Linux}-x86_64.sh
+export PATH=${miniconda_install_prefix}:$PATH
+
+conda install python=3.6  # Downgrade to Python 3.6 if necessary
+conda install ska3_builder
 ```
 
 First set the output build directory:
