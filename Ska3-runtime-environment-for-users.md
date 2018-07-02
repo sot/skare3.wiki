@@ -80,7 +80,7 @@ If you have not already done this before, skip ahead and complete the steps in t
 Now you can finally create your new Ska3 environment as below:
 
 ```
-% conda create -n ska3 ska3-flight
+% conda create --name ska3 ska3-flight
 % source activate ska3
 ```
 
