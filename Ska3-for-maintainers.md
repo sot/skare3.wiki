@@ -1,6 +1,6 @@
 # Ska3 for maintainers: process and interface
 
-This document provides a desired interface and outlines the process for installing and maintaining Ska3 environments and the associated packages.  There are two key scenarios covered:
+This document provides a desired interface and outlines the process for building and maintaining Ska3 environments and the associated packages.  There are two key scenarios covered:
 
 - **Production** Ska3
 environment on Linux, assuming installation of a fresh conda Python3 base.  This
