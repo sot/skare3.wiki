@@ -1,4 +1,3 @@
-# Ska3 runtime environment for users
 
 The Ska3 runtime environment consists of an integrated suite of Python-3 packages and
 associated applications. The installation and update of these packages is done using the
