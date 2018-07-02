@@ -21,7 +21,7 @@ of configured environments used in flight operations.
 The basis for using and managing Ska3 is the [Conda package
 manager](https://conda.io/docs/).  So this needs to be installed before anything
 else can be done.  If you already have the conda package manager installed
-then you can skip these steps and go to the `Create Ska3 environment` section.
+then you can skip these steps and go to the [Create Ska3 environment](#create-ska3-environment) section.
 
 The steps for creating a new Anaconda environment are as follows:
 
@@ -76,7 +76,7 @@ curl -O https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
 #### Create Ska3 environment
 
 If you have not already done this before, skip ahead and complete the steps in the
-`Configuration setup` section.
+[Configuration setup](#configuration-setup) section.
 
 Now you can finally create your new Ska3 environment as below:
 
