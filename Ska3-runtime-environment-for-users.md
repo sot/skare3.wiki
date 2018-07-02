@@ -76,7 +76,7 @@ curl -O https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
 #### Create Ska3 environment
 
 If you have not already done this before, skip ahead and complete the steps in the
-[Configuration setup](#configuration-setup) section.
+[Configuration setup](#configuration-setup-standalone-and-production) section.
 
 Now you can finally create your new Ska3 environment as below:
 
