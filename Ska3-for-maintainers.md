@@ -2,19 +2,6 @@
 
 This document provides a desired interface and outlines the process for building and maintaining Ska3 environments and the associated packages.  There are two key scenarios covered:
 
-- **Production** Ska3
-environment on Linux, assuming installation of a fresh conda Python3 base.  This
-assumes existence of a few package tarballs in `/proj/sot/ska/pkgs`.
-- **Standalone** Ska3 environment on Linux or MacOSX in an existing conda installation for
-analysis or test work. This option is generally more convenient
-because one can change Python environment (`source activate ...`) without fiddling 
-with the PATH.  It assumes that you already have a base conda Python3 environment
-in your path.
-
-
-## Install process for a Ska3 environment
-
-
 ## Creating and maintaining conda package builds
 
 ### Package update, testing and control process
