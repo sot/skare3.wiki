@@ -11,77 +11,9 @@ because one can change Python environment (`source activate ...`) without fiddli
 with the PATH.  It assumes that you already have a base conda Python3 environment
 in your path.
 
+
 ## Install process for a Ska3 environment
 
-### Production (HEAD linux)
-
-To use Ska for analysis and processing we may need static package files and data files 
-in `$SKA/data`.  For a production environment we also need files in `$SKA/bin`, `$SKA/share`,
-`$SKA/lib` and `$SKA/include`.  Eventually, all of these except for `$SKA/data` should become 
-unnecessary.
-
-The current method for setting this up is via a `Makefile` (generated from `Makefile.in`)
-in the `skare` git repo.  For now we will stay with this infrastructure.  
-```
-cd ~/git/skare3
-git checkout master
-git pull origin
-prefix=<ska_root_path>
-./configure --prefix=$prefix
-make anaconda64 basedirs
-
-source ${prefix}/bin/ska_envs.sh
-```
-
-Next there is a one-time step to add the ska3-conda channel URL:
-```
-conda config --add channels http://cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda
-```
-
-Now install Python and Perl packages:
-```
-conda install ska3-flight
-conda install ska3-perl
-conda install starcheck
-```
-
-### Production (GRETA linux)
-
-GRETA does not have the network accessibility to build the entire base conda
-environment.  In this case the first step is to rsync an existing production
-environment from the corresponding HEAD installation:
-```
-Detailed steps to be specified.  Usual issues with out-of-arch files etc.
-```
-
-Assuming that GRETA does not have network access to `https://icxc.cfa.harvard.edu`
-then rsync the Ska packages and meta-packages:
-```
-mkdir -p /proj/sot/ska3/conda-builds
-rsync -av aca@kadi:/proj/sot/ska/www/ASPECT/ska3-conda/ /proj/sot/ska3/conda-builds/
-```
-Next there is a one-time step to add the ska3-conda channel file:
-```
-conda config --add channels file:///proj/sot/ska3/conda-builds/
-```
-
-### Standalone
-
-Start with a one-time step to add the ska3-conda channel URL:
-```
-conda config --add channels http://cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda
-```
-
-Then create a new environment with the "stable" version of Python packages.  The stable branch is
-considered to be well-tested and functioning software, but not necessarily flight approved.  Other
-options are `ska3-flight` and `ska3-matlab`.
-```
-conda create -n ska3 ska3-stable
-source activate ska3
-```
-
-See also http://cxc.harvard.edu/mta/ASPECT/tool_doc/skare/conda.html for useful information
-about standalone Ska.  The `ska_sync` script is a good idea that needs work.
 
 ## Creating and maintaining conda package builds
 
