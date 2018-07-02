@@ -1,4 +1,4 @@
-# Conda Ska3 process and interface (DRAFT)
+# Ska3 for maintainers: process and interface
 
 This document provides a desired interface and outlines the process for installing and maintaining Ska3 environments and the associated packages.  There are two key scenarios covered:
 
