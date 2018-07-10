@@ -1,4 +1,9 @@
-This document provides a desired interface and outlines the process for building and maintaining Ska3 environments and the associated packages.  There are two key scenarios covered:
+This document provides a desired interface and outlines the process for building and maintaining Ska3 environments and the associated packages.
+
+**Resources**
+
+- https://conda-forge.org/docs/recipe.html
+- https://conda.io/docs/user-guide/tutorials/index.html
 
 ## Creating and maintaining conda package builds
 
