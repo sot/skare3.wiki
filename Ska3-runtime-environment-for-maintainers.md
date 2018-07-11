@@ -19,7 +19,14 @@ The next step in building a package is to have that package available on
 GitHub with the desired release tagged with a version specifier like `3.5.2`
 or `3.5.2rc1` (for testing).
 If there has been an update, this must be approved by the relevant controlling
-authority, merged to master, and tagged on GitHub.
+authority, merged to master, and tagged on GitHub.  
+
+### Metapackages
+
+The skare3 build system also includes several recipes for conda metapackages. The `ska3-flight`
+metapackage is one such package.  If an individual Python module package update being reviewed or is ready to be installed in the flight environment, say on the `annie` package, for example, then there is also a required step to make and receive approval for a pull request to change the meta.yaml file in the `ska3-flight` recipe within `skare3` to reflect the new `annie` version and to increment the version of the `ska3-flight` metapackage itself.  After that PR is merged, one would need to use the ska3_builder process (below) build both the `annie` conda package and the `ska3-flight` conda package.  
+
+An update to a core package in the `ska3-core` metapackage requires an increment of the version of `ska3-core`, and update to the `ska3-core` entry in `ska3-flight`, an increment in the `ska3-flight` metapackage version, and a rebuild of both the `ska3-core` and `ska3-flight` metapakages.
 
 ### Building locally
 
@@ -102,9 +109,7 @@ ssh aca@kadi
 conda index /proj/sot/ska/www/ASPECT/ska3-conda/osx-64/
 ```
 
-## Package update process
-
-### GRETA syncing (if required)
+#### GRETA syncing (if required)
 On the GRETA network, if there is no access to `icxc` then it will be necessary
 to sync the conda packages to a local repository.  Note that this syncs from the
 web-accessible directory (not the original build directories) in order to exactly
@@ -112,6 +117,8 @@ replicate what happens using the normal `https://icxc` URL.
 ```
 rsync -av aca@kadi:/proj/sot/ska/www/ASPECT/ska3-conda/ /proj/sot/ska3/conda-builds/
 ```
+
+## Package update process
 
 ### Update
 Ideally, the actual update process should be very straightforward:
