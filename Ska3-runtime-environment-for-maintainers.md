@@ -16,8 +16,15 @@ summarized below, with further details to be added:
 - Develop PR(s)
 - Do local unit and functional tests within git repo
 - Get code review
-- If warranted do system integration testing:
-  - Install to a test Ska with `pip install <flags> .`  (this replicates the conda package build process)
+- If warranted do system integration testing, as shown in the example for `xija`:
+  - Create a test env and install the package using pip:
+    ```
+    conda create -n test-ska ska3-flight
+    source activate test-ska
+    conda uninstall --force xija
+    cd ~/git/xija
+    pip install --no-deps --verbose --no-binary :all: --no-index .  # add --egg for namespace package
+    ```
   - Run ska_testr
   - Integration functional tests as needed
 - In rare cases confirm the conda build process by making an RC tag like `3.4.2rc1` on the branch, then build, conda install to a test Ska and repeat testing as needed.
