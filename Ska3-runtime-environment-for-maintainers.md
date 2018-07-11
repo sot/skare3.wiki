@@ -43,7 +43,7 @@ curl -O https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-{MacOSX,Linux}-x86_64.sh
 export PATH=${miniconda_install_prefix}:$PATH
 
-conda install python=3.6  # Downgrade to Python 3.6 if necessary
+conda install python=3.6.2  # Downgrade to Python 3.6 if necessary
 conda install ska3_builder
 ```
 
