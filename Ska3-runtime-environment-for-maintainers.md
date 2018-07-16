@@ -34,8 +34,9 @@ summarized below, with further details to be added.
 #### Ska3 conda build maintainer process
 
 - Build conda package for linux and Mac
-- Make a new version of the `ska-flight` metapackage in the `skare3` repo and install the new `ska-flight` build to the web distribution directory.
-- Install the updated package with `conda update ska-flight` (I think?)
+- Make a new version of the `ska3-flight` metapackage in the `skare3` repo and install the new `ska3-flight` build to the web distribution directory.
+- Install the updated package with `conda update ska3-flight` (I think?)
+- Tag and push a new version of the skare3 repository to get a new version of the ska3_builder module for future builds.
 - Sanity check testing, e.g. run package unit tests from IPython.  If this fails then start over and issue a bug fix release.  This will most likely have revealed some process error that needs to be corrected or prevented in the future.
 - Notify community as needed
 
@@ -72,7 +73,7 @@ bash Miniconda3-latest-{MacOSX,Linux}-x86_64.sh
 export PATH=${miniconda_install_prefix}:$PATH
 
 conda install python=3.6.2  # Downgrade to Python 3.6 if necessary
-conda install ska3_builder
+conda install ska3_builder  # This package must be installed in a "root" conda environment
 ```
 
 First set the output build directory:
