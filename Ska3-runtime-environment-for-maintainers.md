@@ -114,6 +114,22 @@ on the `icxc` web server and can be accessed via a typical conda channel URL spe
 The channel URL is `https://icxc.cfa.harvard.edu/mta/ASPECT/ska3-conda` (TBR),
 corresponding to a file directory of `/proj/sot/ska/www/ASPECT/ska3-conda` (TBR).
 
+#### Sherpa packages
+
+The sherpa conda packages are copied in to the `ska3-conda` channel and served as if they were ska packages.
+The 4.9.1 Linux version was fetched from https://anaconda.org/CXC/sherpa/files and the 4.9.1 Mac version was fetched from https://anaconda.org/sherpa/sherpa/files.  The channel indexes were updated appropriately
+
+```
+cd /proj/sot/ska/www/ASPECT/ska3-conda/linux-64
+wget https://anaconda.org/CXC/sherpa/4.9.1/download/linux-64/sherpa-4.9.1-py36he678ed3_0.tar.bz2
+cd ..
+conda index linux-64
+cd osx-64
+wget https://anaconda.org/sherpa/sherpa/4.9.1/download/osx-64/sherpa-4.9.1-py36_0.tar.bz2
+cd ..
+conda index osx-64
+```
+
 #### Linux
 
 For production linux builds, do the following (still as user `aca` on `kadi`):
