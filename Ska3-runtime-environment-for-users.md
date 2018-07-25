@@ -144,7 +144,7 @@ VPN) or as a local files on the GRETA network.
 
 ```
 # -- For standalone or HEAD production --
-% SKA3_CONDA_URL=`curl -s -S https://icxc.cfa.harvard.edu/aspect/ska3-conda-url`
+% SKA3_CONDA_URL="https://icxc.cfa.harvard.edu/aspect/ska3-conda"
 
 # -- For GRETA --
 % SKA3_CONDA_URL=file:///proj/sot/ska3/conda-builds/
