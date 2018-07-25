@@ -28,8 +28,8 @@ The steps for creating a new Anaconda environment are as follows:
    Miniconda installer for Python 3.x for your OS.  Alternately do one of the
    following from the command line (depending on your OS):
 ```
-curl -O https://repo.continuum.io/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
-curl -O https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
+curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
+curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-MacOSX-x86_64.sh
 ```
 
 2. Open a terminal window and change to the downloads directory for your browser.
@@ -39,7 +39,7 @@ curl -O https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
    examples):
 
 ```
-% bash Miniconda-latest-MacOSX-x86_64.sh  # Use the actual file name
+% bash Miniconda3-4.3.21-MacOSX-x86_64.sh  # Use the actual file name
 ```
 
 4. Hit ENTER, then agree to the license terms, and finally specify the installation
@@ -97,6 +97,8 @@ If you make a new shell window then you need to `source activate ska3` to get in
 again.
 
 ### Production
+
+This section is defunct with the updated no-arch ska and flt_envs.
 
 For a production environment we also need files in `$SKA/bin`, `$SKA/lib` and
 `$SKA/include`.
