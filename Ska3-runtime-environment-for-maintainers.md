@@ -145,22 +145,7 @@ The `ska3-conda` channel is a non-public channel that is served
 on the `icxc` web server and can be accessed via a typical conda channel URL spec.
 
 The channel URL is `https://icxc.cfa.harvard.edu/aspect/ska3-conda` ,
-corresponding to a file directory of `/proj/sot/ska/www/ASPECT_ICXC/ska3-conda` (TBR).
-
-#### Sherpa packages
-
-The sherpa conda packages are copied in to the `ska3-conda` channel and served as if they were ska packages.
-The 4.9.1 Linux version was fetched from https://anaconda.org/CXC/sherpa/files and the 4.9.1 Mac version was fetched from https://anaconda.org/sherpa/sherpa/files.  The channel indexes were updated appropriately. We're using the pinned and manually fetched build of 4.9.1 from Linux dev channel to support a custom build from the Sherpa team to support CentOS5.  At some point in the future when CentOS5 support is deprecated in skare3, we could update via adding the sherpa channel to the config.  
-```
-cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64
-curl -L -O https://anaconda.org/CXC/sherpa/4.9.1/download/linux-64/sherpa-4.9.1-py36he678ed3_0.tar.bz2
-cd ..
-conda index linux-64
-cd osx-64
-curl -L -O https://anaconda.org/sherpa/sherpa/4.9.1/download/osx-64/sherpa-4.9.1-py36_0.tar.bz2
-cd ..
-conda index osx-64
-```
+corresponding to a file directory of `/proj/sot/ska/www/ASPECT_ICXC/ska3-conda`.
 
 #### Linux
 
@@ -192,6 +177,21 @@ web-accessible directory (not the original build directories) in order to exactl
 replicate what happens using the normal `https://icxc` URL.
 ```
 rsync -av aca@kadi:/proj/sot/ska/www/ASPECT/ska3-conda/ /proj/sot/ska3/conda-builds/
+```
+
+#### Sherpa package (linux and MACOSX)
+
+The sherpa conda packages are copied in to the `ska3-conda` channel and served as if they were ska packages.
+The 4.9.1 Linux version was fetched from https://anaconda.org/CXC/sherpa/files and the 4.9.1 Mac version was fetched from https://anaconda.org/sherpa/sherpa/files.  The channel indexes were updated appropriately. We're using the pinned and manually fetched build of 4.9.1 from Linux dev channel to support a custom build from the Sherpa team to support CentOS5.  At some point in the future when CentOS5 support is deprecated in skare3, we could update via adding the sherpa channel to the config.  
+```
+cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64
+curl -L -O https://anaconda.org/CXC/sherpa/4.9.1/download/linux-64/sherpa-4.9.1-py36he678ed3_0.tar.bz2
+cd ..
+conda index linux-64
+cd osx-64
+curl -L -O https://anaconda.org/sherpa/sherpa/4.9.1/download/osx-64/sherpa-4.9.1-py36_0.tar.bz2
+cd ..
+conda index osx-64
 ```
 
 ## Package update process
