@@ -144,8 +144,8 @@ shown earlier like `ska3-flight`.
 The `ska3-conda` channel is a non-public channel that is served
 on the `icxc` web server and can be accessed via a typical conda channel URL spec.
 
-The channel URL is `https://icxc.cfa.harvard.edu/mta/ASPECT/ska3-conda` (TBR),
-corresponding to a file directory of `/proj/sot/ska/www/ASPECT/ska3-conda` (TBR).
+The channel URL is `https://icxc.cfa.harvard.edu/aspect/ska3-conda` ,
+corresponding to a file directory of `/proj/sot/ska/www/ASPECT_ICXC/ska3-conda` (TBR).
 
 #### Sherpa packages
 
@@ -153,7 +153,7 @@ The sherpa conda packages are copied in to the `ska3-conda` channel and served a
 The 4.9.1 Linux version was fetched from https://anaconda.org/CXC/sherpa/files and the 4.9.1 Mac version was fetched from https://anaconda.org/sherpa/sherpa/files.  The channel indexes were updated appropriately
 
 ```
-cd /proj/sot/ska/www/ASPECT/ska3-conda/linux-64
+cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64
 wget https://anaconda.org/CXC/sherpa/4.9.1/download/linux-64/sherpa-4.9.1-py36he678ed3_0.tar.bz2
 cd ..
 conda index linux-64
@@ -170,8 +170,8 @@ For production linux builds, do the following (still as user `aca` on `kadi`):
 # Get into ska3-builder environment if not already there
 
 rsync -av ${build_prefix}/builds/linux-64/ \
-          /proj/sot/ska/www/ASPECT/ska3-conda/linux-64/
-conda index /proj/sot/ska/www/ASPECT/ska3-conda/linux-64/
+          /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64/
+conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64/
 ```
 
 #### MacOSX
