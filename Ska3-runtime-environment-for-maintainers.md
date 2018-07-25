@@ -57,26 +57,58 @@ metapackage is one such package.  If an individual Python module package update 
 
 An update to a core package in the `ska3-core` metapackage requires an increment of the version of `ska3-core`, and update to the `ska3-core` entry in `ska3-flight`, an increment in the `ska3-flight` metapackage version, and a rebuild of both the `ska3-core` and `ska3-flight` metapakages.
 
-### Building locally
+### Setting up build environments
 
-The underlying packages that comprise the ska3 environment are built using the
-`ska3_builder` package, which is available via the ska3-conda channel.  To build
-packages make a new miniconda3 root environment:
+#### Linux
+
+To support CentOS5, packages should be built from a CentOS5 machine (though for noarch packages it should really make no difference) and the user running the scripts will need a CentOS5-compatible `.condarc`.  First, edit your user ~/.condarc to include:
+
 ```
-# NOTE: for linux production builds do this as the "aca" user on "kadi" (TBR)
+binstar_upload: false
+channels:
+  - defaults
+  - https://icxc.harvard.edu/aspect/ska3-conda/
+default_channels:
+  - https://repo.continuum.io/pkgs/free
+  - https://repo.continuum.io/pkgs/r
+  - https://repo.continuum.io/pkgs/msys2
+```
 
-curl -O https://repo.continuum.io/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
-  - OR -
-curl -O https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
+Then fetch a miniconda installer still compatible with CentOS5 and install
 
-bash Miniconda3-latest-{MacOSX,Linux}-x86_64.sh
+```
+chmod o-rwx ~/.condarc
+curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
+bash Miniconda3-4.3.21-Linux-x86_64.sh
 export PATH=${miniconda_install_prefix}:$PATH
-
-conda install python=3.6.2  # Downgrade to Python 3.6 if necessary
+conda install python=3.6.2  
 conda install ska3_builder  # This package must be installed in a "root" conda environment
 ```
 
-First set the output build directory:
+#### OSX
+
+On OS X the channel customization is not needed to support CentOS5 and the setup for a build environment is simpler
+
+```
+curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-MacOSX-x86_64.sh
+bash Miniconda3-4.3.21-MacOSX-x86_64.sh
+export PATH=${miniconda_install_prefix}:$PATH
+conda install python=3.6.2  
+conda config --append channels https://icxc.harvard.edu/aspect/ska3-conda/
+chmod o-rwx ~/.condarc
+conda install ska3_builder  # This package must be installed in a "root" conda environment
+```
+
+
+
+
+### Building locally
+
+The underlying packages that comprise the ska3 environment are built using the
+`ska3_builder` package, which is available via the ska3-conda channel. with the setup described above.
+Several of the packages are private github packages, and for these to clone and build locally you will need working github ssh authentication.  If you haven't set this up, see https://help.github.com/articles/connecting-to-github-with-ssh/ .  You may also want to manage your key with ssh-agent before building packages.  See https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/#adding-your-ssh-key-to-the-ssh-agent 
+
+After ssh is set up then set the output build directory:
 ```
 export build_root=/proj/sot/ska3/conda-builds  # As ACA for production
  OR
