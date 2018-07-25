@@ -150,8 +150,7 @@ corresponding to a file directory of `/proj/sot/ska/www/ASPECT_ICXC/ska3-conda` 
 #### Sherpa packages
 
 The sherpa conda packages are copied in to the `ska3-conda` channel and served as if they were ska packages.
-The 4.9.1 Linux version was fetched from https://anaconda.org/CXC/sherpa/files and the 4.9.1 Mac version was fetched from https://anaconda.org/sherpa/sherpa/files.  The channel indexes were updated appropriately
-
+The 4.9.1 Linux version was fetched from https://anaconda.org/CXC/sherpa/files and the 4.9.1 Mac version was fetched from https://anaconda.org/sherpa/sherpa/files.  The channel indexes were updated appropriately. We're using the pinned and manually fetched build of 4.9.1 from Linux dev channel to support a custom build from the Sherpa team to support CentOS5.  At some point in the future when CentOS5 support is deprecated in skare3, we could update via adding the sherpa channel to the config.  
 ```
 cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64
 curl -L -O https://anaconda.org/CXC/sherpa/4.9.1/download/linux-64/sherpa-4.9.1-py36he678ed3_0.tar.bz2
