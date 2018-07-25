@@ -154,11 +154,11 @@ The 4.9.1 Linux version was fetched from https://anaconda.org/CXC/sherpa/files a
 
 ```
 cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64
-curl -O https://anaconda.org/CXC/sherpa/4.9.1/download/linux-64/sherpa-4.9.1-py36he678ed3_0.tar.bz2
+curl -L -O https://anaconda.org/CXC/sherpa/4.9.1/download/linux-64/sherpa-4.9.1-py36he678ed3_0.tar.bz2
 cd ..
 conda index linux-64
 cd osx-64
-curl -O https://anaconda.org/sherpa/sherpa/4.9.1/download/osx-64/sherpa-4.9.1-py36_0.tar.bz2
+curl -L -O https://anaconda.org/sherpa/sherpa/4.9.1/download/osx-64/sherpa-4.9.1-py36_0.tar.bz2
 cd ..
 conda index osx-64
 ```
