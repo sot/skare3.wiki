@@ -81,7 +81,7 @@ chmod o-rwx ~/.condarc
 curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
 bash Miniconda3-4.3.21-Linux-x86_64.sh
 export PATH=${miniconda_install_prefix}:$PATH
-conda install python=3.6.2  
+conda install python=3.6.2 conda=4.3.21 # Update Python but keep conda at 4.3.21
 conda install ska3_builder  # This package must be installed in a "root" conda environment
 ```
 
@@ -93,7 +93,7 @@ On OS X the channel customization is not needed to support CentOS5 and the setup
 curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-MacOSX-x86_64.sh
 bash Miniconda3-4.3.21-MacOSX-x86_64.sh
 export PATH=${miniconda_install_prefix}:$PATH
-conda install python=3.6.2  
+conda install python=3.6.2 conda=4.3.21 # update Python but keep conda at 4.3.21
 conda config --append channels https://icxc.harvard.edu/aspect/ska3-conda/
 chmod o-rwx ~/.condarc
 conda install ska3_builder  # This package must be installed in a "root" conda environment
