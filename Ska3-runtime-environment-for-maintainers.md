@@ -194,7 +194,7 @@ cd ..
 conda index osx-64
 ```
 
-## Package update process
+## Package update process (Note: Do we want this here or is the "production" environment as a special case of the runtime for users?)
 
 ### Update
 Ideally, the actual update process should be very straightforward:
