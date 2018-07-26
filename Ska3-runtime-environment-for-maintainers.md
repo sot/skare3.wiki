@@ -194,7 +194,50 @@ cd ..
 conda index osx-64
 ```
 
-## Package update process (Note: Do we want this here or is the "production" environment as a special case of the runtime for users?)
+### Update the "core" conda packages (still needs work)
+
+The `ska3-core` package should be updated once or twice a year to prevent core conda packages from getting too stale.  The process is to 
+
+1. review the ska3-pinned metapackage
+
+This package holds back packages when newer versions of those packages will break compatibility across our platforms.  At the time of the initial release of skare3, we are holding back packages to continue to support CentOS5 and those packages are called out in ska3-pinned.  For a core update, the pinned list in the ska3-pinned metapackage should be reviewed, and if any of the restrictions no longer apply, the package should be edited and rebuilt.
+
+2. install the `ska3-dev` and `ska3-pinned` package in an env
+
+On each supported platform, the `ska3-dev` and `ska3-pinned` packages should be installed in a fresh conda env.
+```
+conda create -n core-update ska3-dev ska3-pinned
+```
+This will create a new environment where the packages will have floated to versions as high as allowed by the restrictions in ska3-pinned.
+
+3. save new platform-specific package list
+
+Where {platform} is replaced with a string to record which platform or machine was used to make the file, do:
+
+```
+source activate core-update
+conda list --json > {platform}.json
+```
+Then copy the json files so they are in the same directory on a machine with access to Python and a script in the skare3 repo.
+
+4. generate new combined-arch package list
+
+Assuming you are in the skare3 repo directory and have copied the json files from the last step into the current working directory
+
+```
+python ska_conda/pkg_defs/ska3-core/combine_arch.py --linux linux.json --osx mac.json --out pkglist.dat
+```
+
+5. update ska3-core with the contents of pkglist.dat and a new version
+
+Edit the ska3-core/meta.yaml and paste in the pkglist.dat created in the last step, replacing the previous list of runtime package requirements.  (Note that the list out of combine_arch includes the lower version of a package if the package was installed on both of the platforms.  This is not guaranteed to create a package list that satisfies all of the included package dependencies on each platform.  At the time of initial release, the zeromq package version has been manually adjusted.)
+
+6. rebuild and test
+
+Commit the `ska3-core` changes. Update `ska3-flight` with the new ska3-core version in the run requirements.  Tag the changes in skare3.  Then, rebuild ska3_builder, ska3-core, and ska3-flight.  Install the updated ska3-flight to a test area and test.  If all tests look good put updated packages in the web-accessible repository.
+
+
+## Package update process (Note: Do we want this here or is the "production" environment a special case of the runtime for users?)
 
 ### Update
 Ideally, the actual update process should be very straightforward:
