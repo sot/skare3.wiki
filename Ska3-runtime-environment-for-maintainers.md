@@ -111,7 +111,7 @@ Several of the packages are private github packages, and for these to clone and 
 
 After ssh is set up then set the output build directory:
 ```
-export build_root=/proj/sot/ska3/conda-builds  # As ACA for production
+export build_root=/proj/sot/ska3/conda-builds  # As ACA for production on unagi or presto
  OR
 export build_root=~/ska3-conda-builds  # In user home dir
 ```
