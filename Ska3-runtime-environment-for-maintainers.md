@@ -106,7 +106,7 @@ conda install ska3_builder  # This package must be installed in a "root" conda e
 
 The underlying packages that comprise the ska3 environment are built using the
 `ska3_builder` package, which is available via the ska3-conda channel. with the setup described above.
-Several of the packages are private github packages, and for these to clone and build locally you will need working github ssh authentication.  If you haven't set this up, see https://help.github.com/articles/connecting-to-github-with-ssh/ .  You may also want to manage your key with ssh-agent before building packages.  See https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/#adding-your-ssh-key-to-the-ssh-agent 
+Several of the packages are private github packages, and for these to clone and build locally you will need working github ssh authentication (this is already set up for the aca user).  If you haven't set this up, see https://help.github.com/articles/connecting-to-github-with-ssh/ .  You may also want to manage your key with ssh-agent before building packages.  See https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/#adding-your-ssh-key-to-the-ssh-agent 
 
 After ssh is set up then set the output build directory:
 ```
