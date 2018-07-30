@@ -152,11 +152,14 @@ corresponding to a file directory of `/proj/sot/ska/www/ASPECT_ICXC/ska3-conda`.
 
 For production linux builds, do the following (still as user `aca` on `kadi`):
 ```
-# Get into ska3-builder environment if not already there
+# Get into ska3_builder environment if not already there
 
 rsync -av ${build_prefix}/builds/linux-64/ \
           /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64/
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64/
+rsync -av ${build_prefix}/builds/noarch/ \
+          /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/noarch/
+conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/noarch/
 ```
 
 #### MacOSX
@@ -177,7 +180,7 @@ to sync the conda packages to a local repository.  Note that this syncs from the
 web-accessible directory (not the original build directories) in order to exactly
 replicate what happens using the normal `https://icxc` URL.
 ```
-rsync -av aca@kadi:/proj/sot/ska/www/ASPECT/ska3-conda/ /proj/sot/ska3/conda-builds/
+rsync -av aca@ccosmos:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/ /proj/sot/ska3/conda-builds/
 ```
 
 #### Sherpa package (linux and MacOSX)
