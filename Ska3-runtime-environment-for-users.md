@@ -96,38 +96,29 @@ starcheck as well, do:
 If you make a new shell window then you need to `source activate ska3` to get into Ska3
 again.
 
-### Production
+### Setting up a New Production Environment
 
-This section is defunct with the updated no-arch ska and flt_envs.
+If reusing an previously-used environment directory, just move the old content.
 
-For a production environment we also need files in `$SKA/bin`, `$SKA/lib` and
-`$SKA/include`.
-
-The current method for setting this up is via a `Makefile` (generated from `Makefile.in`)
-in the `skare` git repo.  For now we will stay with this infrastructure.
-
-On GRETA first follow the steps in `Syncing conda builds to GRETA`.  Then:
+Then, on GRETA first follow the steps in `Syncing conda builds to GRETA`.  Then follow the directions
+above to install a miniconda environment, except the miniconda directory will be at the production
+directory location, i.e. "/proj/sot/ska3/test" or "/proj/sot/ska3/flight".  Then install ska3-flight
+into the "root" conda environment with the follo
 
 ```
-% cd ~/git/skare3
-% git checkout master
-% git pull origin  # Assumes origin URL set appropriately for GRETA
-% prefix=<ska_root_path>
-% ./configure --prefix=$prefix
-% make all-64
+% conda install ska3-flight
 
-% source ${prefix}/bin/ska_envs.sh
+% source ska_envs.sh
 ```
 
 #### Syncing conda builds to GRETA
 
 GRETA does not have the network accessibility to build the entire base conda
 environment.  So we need to rsync the Ska packages and meta-packages to local disk
-before doing the `make all-64` above:
+before doing a conda install:
 ```
 % mkdir -p /proj/sot/ska3/conda-builds
 % rsync -av aca@kadi:/proj/sot/ska/www/ASPECT/ska3-conda/ /proj/sot/ska3/conda-builds/
-% rsync -av aca@kadi:/proj/sot/ska3/pkgs/ /proj/sot/ska3/pkgs/
 ```
 
 **Note/question**: `/proj/sot/ska3/pkgs/` just has the `miniconda-latest-linux-64.tar.gz` (or
