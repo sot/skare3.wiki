@@ -89,7 +89,6 @@ starcheck as well, do:
 
 ```
 % conda install ska3-perl
-% conda install starcheck
 ```
 
 If you make a new shell window then you need to `source activate ska3` to get into Ska3
