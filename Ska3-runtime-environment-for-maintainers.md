@@ -84,7 +84,7 @@ export PATH=${miniconda_install_prefix}:$PATH
 conda install python=3.6.2 conda=4.3.21 # Update Python but keep conda at 4.3.21
 conda install ska3_builder  # This package must be installed in a "root" conda environment
 ```
-For the aca user this install has been done with the ${miniconda_install_prefix} set to /proj/sot/ska/skare3_build .
+For the aca user this install has been done with the ${miniconda_install_prefix} set to /disk1/telmon/conda on unagi .
 
 #### OSX
 
