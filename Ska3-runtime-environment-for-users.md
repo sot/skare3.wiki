@@ -137,12 +137,15 @@ VPN) or as a local files on the GRETA network.
 ```
 # -- For standalone or HEAD production --
 % SKA3_CONDA_URL="https://icxc.cfa.harvard.edu/aspect/ska3-conda"
+% conda config --append channels $SKA3_CONDA_URL
+% chmod o-rwx ~/.condarc
 
 # -- For GRETA --
 % SKA3_CONDA_URL=file:///proj/sot/ska3/conda-builds/
-
 % conda config --append channels $SKA3_CONDA_URL
+% conda config --remove channels defaults # defaults channel inaccessible and broken on GRETA
 % chmod o-rwx ~/.condarc
+
 ```
 
 ## Testing Ska3
