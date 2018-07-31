@@ -24,13 +24,12 @@ then you can skip these steps and go to the [Create Ska3 environment](#create-sk
 
 The steps for creating a new Anaconda environment are as follows:
 
-1. Navigate to http://conda.pydata.org/miniconda.html and download the appropriate
-   Miniconda installer for Python 3.x for your OS.  Alternately do one of the
-   following from the command line (depending on your OS):
+1. Do one of the following from the command line (depending on your OS):
 ```
 curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
 curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-MacOSX-x86_64.sh
 ```
+(for GRETA, the miniconda installer has been sync'd into /proj/sot/ska3/conda-builds)
 
 2. Open a terminal window and change to the downloads directory for your browser.
 
@@ -109,7 +108,7 @@ into the "root" conda environment with the following as the aca user:
 % conda install ska3-flight
 ```
 
-As a non-priviledge user, you can use the environment by sourcing into it:
+As a non-priviledged user, you can use the environment by sourcing into it:
 
 ```
 % source ${prefix}/bin/ska_envs.sh
@@ -122,11 +121,10 @@ environment.  So we need to rsync the Ska packages and meta-packages to local di
 before doing a conda install:
 ```
 % mkdir -p /proj/sot/ska3/conda-builds
-% rsync -av aca@kadi:/proj/sot/ska/www/ASPECT/ska3-conda/ /proj/sot/ska3/conda-builds/
+% rsync -av aca@ccosmos:/proj/sot/ska/www/ASPECT_CXC/ska3-conda/ /proj/sot/ska3/conda-builds/
 ```
 
-**Note/question**: `/proj/sot/ska3/pkgs/` just has the `miniconda-latest-linux-64.tar.gz` (or
-whatever) file.  Maybe this could be put into `/proj/sot/ska/www/ASPECT/ska3-conda/`?
+
 
 ## Configuration setup (standalone and production)
 
