@@ -140,7 +140,6 @@ conda index /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
 ```
 Then from GRETA:
 ```
-% mkdir -p /proj/sot/ska3/conda-builds/core-pkg-repo
 % rsync -av aca@ccosmos:/proj/sot/ska3/conda-builds/core-pkg-repo /proj/sot/ska3/conda-builds/
 ```
 
