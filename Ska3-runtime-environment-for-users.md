@@ -130,7 +130,7 @@ before doing a conda install (from GRETA):
 
 If you have made updates to the ska3-core package (or if this is the first build) we need to build an environment that includes everything needed from the conda "defaults" channel, to be able to grab those packages to copy to GRETA.  The steps below copy the conda pkgs out of their automatic-download-and-install location within the HEAD environment to a new disk area for use as a repo, then sync the repo over to GRETA.
 
-From HEAD as the aca user:
+From HEAD as the aca user (these are the directions for the first time this is done):
 ```
 export PATH=/proj/sot/ska3/core/bin:$PATH # Use this "core" env for convenience on HEAD
 conda install ska3-core ska3_builder
@@ -142,7 +142,16 @@ conda index /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
 mkdir -p /proj/sot/ska3/conda-builds/core-pkg-repo/noarch # make an empty noarch area if this hasn't been done
 conda index /proj/sot/ska3/conda-builds/core-pkg-repo/noarch
 ```
-Then from GRETA:
+
+From HEAD for updates just do:
+```
+export PATH=/proj/sot/ska3/core/bin:$PATH # Use this "core" env for convenience on HEAD
+conda update ska3-core ska3_builder
+rsync -av --exclude "ska3*" /proj/sot/ska3/core/pkgs/*bz2 /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
+conda index /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
+```
+
+Then from GRETA (first time *or* updates):
 ```
 rsync -av aca@ccosmos:/proj/sot/ska3/conda-builds/core-pkg-repo /proj/sot/ska3/conda-builds/
 ```
