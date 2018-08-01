@@ -161,7 +161,6 @@ VPN) or as a local files on the GRETA network.
 
 For GRETA, set the SOT user to have a .condarc that is
 ```
-```
 binstar_upload: false
 channels:
   - file://proj/sot/ska3/conda-builds/core-pkg-repo/
