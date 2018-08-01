@@ -132,10 +132,10 @@ If you have made updates to the ska3-core package (or if this is the first build
 
 From HEAD as the aca user:
 ```
-export PATH=/proj/sot/ska/skare3_build/bin:$PATH # Use the "builder" environment on /proj/sot/ska
+export PATH=/proj/sot/ska3/core/bin:$PATH # Use this "core" env for convenience on HEAD
 conda install ska3-core ska3_builder
 mkdir -p /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
-rsync -av --exclude "ska3*" /proj/sot/ska/skare3_build/pkgs/*bz2 /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
+rsync -av --exclude "ska3*" /proj/sot/ska3/core/pkgs/*bz2 /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
 conda index /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
 ```
 Then from GRETA:
