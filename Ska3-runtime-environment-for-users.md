@@ -101,7 +101,7 @@ If reusing an previously-used environment directory, just move the old content.
 Then, on GRETA first follow the steps in `Syncing conda builds to GRETA`.  Then follow the directions
 above to install a miniconda environment, except the miniconda directory will be at the production
 directory location / prefix, i.e. "/proj/sot/ska3/test" or "/proj/sot/ska3/flight".  Then install ska3-flight
-into the "root" conda environment with the following as the aca user (set the PATH to get into that conda environment if not already set):
+and ska3_builder into the "root" conda environment with the following as the aca user (set the PATH to get into that conda environment if not already set):
 
 ```
 % conda install ska3-flight ska3_builder
