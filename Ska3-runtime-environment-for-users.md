@@ -120,7 +120,7 @@ As a non-priviledged user, you can use the environment by sourcing into it:
 
 GRETA does not have the network accessibility to build the entire base conda
 environment.  So we need to rsync the Ska packages and meta-packages to local disk
-before doing a conda install:
+before doing a conda install (from GRETA):
 ```
 % mkdir -p /proj/sot/ska3/conda-builds
 % rsync -av aca@ccosmos:/proj/sot/ska/www/ASPECT_CXC/ska3-conda/ /proj/sot/ska3/conda-builds/
