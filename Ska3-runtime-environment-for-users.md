@@ -150,29 +150,7 @@ VPN) or as a local files on the GRETA network.
 
 ## Testing Ska3
 
-Congratulations, you should now have all the Ska3 packages installed! This includes:
-
-```
-agasc                 pexpect           Ska.CIAO
-asciitable            pyfits            Ska.DBI
-astropy               pyger             Ska.engarchive
-Chandra.cmd_states    pyparsing         Ska.File
-Chandra.Maneuver      pyqt              Ska.ftp
-Chandra.taco          pytables          Ska.Matplotlib
-Chandra.Time          pytest            Ska.Numpy
-chandra_models        python            Ska.ParseCM
-django                pytz              Ska.quatutil
-egenix-mx-base        pyyaks            Ska.report_ranges
-hdf5                  pyyaml            Ska.Shell
-ipython               pyzmq             Ska.Sun
-jinja2                qt                Ska.Table
-kadi                  quaternion        Ska.tdb
-matplotlib            setuptools        ska_path
-nose                  six               ska_sync
-numexpr               Ska.arc5gl        sqlite
-numpy                 Ska.astro         tornado
-                                        xija
-```
+Congratulations, you should now have all the Ska3 packages installed!
 
 As a quick smoke test that things are working, confirm that the following works and makes a line plot:
 
@@ -193,7 +171,7 @@ To make full use of the Ska environment you need various package data, e.g.:
 
 - Ska engineering archive
 - Kadi databases
- - Commanded states databases
+- Commanded states databases
 - AGASC star catalog
 - Telemetry database (MSIDs)
 
