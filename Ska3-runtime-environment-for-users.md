@@ -110,7 +110,7 @@ into the "root" conda environment with the following as the aca user (set the PA
 (It is useful to have the ska3_builder environment to guarantee the right version of the conda environment and to have access to "conda index").
 
 
-As a non-priviledged user, you can use the environment by sourcing into it:
+As a non-privileged user, you can use the environment by sourcing into it:
 
 ```
 % source ${prefix}/bin/ska_envs.sh
