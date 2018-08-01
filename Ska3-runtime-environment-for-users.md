@@ -136,11 +136,15 @@ export PATH=/proj/sot/ska3/core/bin:$PATH # Use this "core" env for convenience 
 conda install ska3-core ska3_builder
 mkdir -p /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
 rsync -av --exclude "ska3*" /proj/sot/ska3/core/pkgs/*bz2 /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
+cd /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/ % the conda package seems to be a special case that needs
+curl -O https://repo.continuum.io/pkgs/free/linux-64/conda-4.3.21-py36_0.tar.bz2 % to be fetched once manually
 conda index /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
+mkdir -p /proj/sot/ska3/conda-builds/core-pkg-repo/noarch # make an empty noarch area if this hasn't been done
+conda index /proj/sot/ska3/conda-builds/core-pkg-repo/noarch
 ```
 Then from GRETA:
 ```
-% rsync -av aca@ccosmos:/proj/sot/ska3/conda-builds/core-pkg-repo /proj/sot/ska3/conda-builds/
+rsync -av aca@ccosmos:/proj/sot/ska3/conda-builds/core-pkg-repo /proj/sot/ska3/conda-builds/
 ```
 
 ## Configuration setup (standalone and production)
