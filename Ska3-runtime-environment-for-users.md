@@ -128,7 +128,7 @@ before doing a conda install (from GRETA):
 
 #### Updating core Linux packages for GRETA 
 
-If you have made updates to the ska3-core package (or if this is the first build) we need to build an environment that includes everything needed from the conda "defaults" channel, to be able to grab those packages to copy to GRETA.  For example as, the aca user, this is what an update to ska3-flight with a ska3-core package update would look like (if there is already a /proj/sot/ska3/flight, if there isn't one, see ).  This copies the pkgs out of their automatic-download-and-install location within the environment to a new disk area for use as a repo, then syncs the repo over to GRETA.
+If you have made updates to the ska3-core package (or if this is the first build) we need to build an environment that includes everything needed from the conda "defaults" channel, to be able to grab those packages to copy to GRETA.  For example as, the aca user, this is what an update to ska3-flight with a ska3-core package update would look like (if there is already a /proj/sot/ska3/flight, if there isn't one, the above `Setting up a New Production Environment` ).  The steps below copy the conda pkgs out of their automatic-download-and-install location within the HEAD environment to a new disk area for use as a repo, then sync the repo over to GRETA.
 
 From HEAD:
 ```
