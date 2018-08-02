@@ -1,17 +1,14 @@
-
 The Ska3 runtime environment consists of an integrated suite of Python-3 packages and
 associated applications. The installation and update of these packages is done using the
 [Anaconda Python distribution](https://www.anaconda.com/what-is-anaconda/) and the [Conda
-package manager](https://conda.io/docs/). This allows simple installation on standalone
-platforms such as linux or Mac laptops. Similar support for Windows is under
-consideration.
+package manager](https://conda.io/docs/). This allows simple installation on linux machines
+or Mac laptops. Similar support for Windows is under consideration.
+
+**Power users note**: on the HEAD linux network there can be a substantial improvement in package import
+times if you install and maintain your own Ska3 installation on a local disk.  The production
+installation on `/proj/sot` is served via a remote NetApp which can be quite slow.
 
 ## Installing Ska3 runtime environment
-
-The process here is different depending on whether you are installing a standalone
-environment (typically the case for a laptop or other non-production work) vs. a
-production environment.  The latter is mostly aimed at the Ska maintainers for the purpose
-of configured environments used in flight operations.
 
 ### Installing conda
 
@@ -74,9 +71,9 @@ curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-MacOSX-x86_64.sh
 To install and maintain Ska3 environments there is a one-time configuration setup that is
 required.  This adds a channel URL to your conda configuration file `~/.condarc` so that
 the Ska3 packages can be found and downloaded.  Do the following steps, which will set up
-the Ska3 conda repository location, either from a protected location on the
-`https://icxc.cfa.harvard.edu` server (you must be on the HEAD network or SI VPN or OCC
-VPN) or as a local files on the GRETA network.
+the Ska3 conda repository location from a protected location on the
+`https://icxc.cfa.harvard.edu` server.  To access this you must be on the HEAD network or 
+SI VPN or OCC VPN.
 
 ```
 % conda config --append channels https://icxc.cfa.harvard.edu/aspect/ska3-conda
@@ -85,23 +82,15 @@ VPN) or as a local files on the GRETA network.
 
 ### Create Ska3 environment
 
-If you have not already done this before, skip ahead and complete the steps in the
-[Configuration setup](#configuration-setup-standalone-and-production) section.
-
-Now you can finally create your new Ska3 environment as below:
-
+Now you can install all the Ska3 packages and required dependencies to an environment 
+named `ska3`:
 ```
 % conda create --name ska3 ska3-flight
 % source activate ska3
 ```
 
 It's done and now you have a `ska3` environment!  The name `ska3` is not magic, and you
-could have called it `my-ska` or whatever you want.  If you are on linux and want to run
-starcheck as well, do:
-
-```
-% conda install ska3-perl
-```
+could have called it `my-ska` or whatever you want.  
 
 If you make a new shell window then you need to `source activate ska3` to get into Ska3
 again.
@@ -136,7 +125,7 @@ To make full use of the Ska environment you need various package data, e.g.:
 The very first thing to do is define the disk location where you want to store the Ska
 data. Packages and applications in the Ska runtime environment use an environment variable
 SKA to define the root directory of data and other shared resources. On the HEAD or GRETA
-networks this root is the familiar /proj/sot/ska.
+networks this root is the familiar /proj/sot/ska3/flight.
 
 For a machine (e.g. your laptop) not on the HEAD or GRETA networks you need to make a
 directory that will hold the Ska data. A reasonable choice is putting this in a ska
