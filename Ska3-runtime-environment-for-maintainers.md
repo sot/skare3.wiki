@@ -314,3 +314,14 @@ Then from GRETA (first time *or* updates):
 ```
 rsync -av aca@ccosmos:/proj/sot/ska3/conda-builds/core-pkg-repo /proj/sot/ska3/conda-builds/
 ```
+
+### GRETA .condarc
+
+For GRETA, set the SOT user to have a .condarc that is
+```
+binstar_upload: false
+channels:
+  - file://proj/sot/ska3/conda-builds/core-pkg-repo/
+  - file://proj/sot/ska3/conda-builds/
+```
+
