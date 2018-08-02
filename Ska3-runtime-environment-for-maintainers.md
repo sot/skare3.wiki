@@ -252,3 +252,65 @@ conda update ska3-flight  # or ska3-matlab or <package_name>
 ```
 This is predicated on `conda` doing the expected update to bring the
 environment in sync with the updated `ska3-flight` meta-package.
+
+### Setting up a New Production Environment
+
+If reusing an previously-used environment directory, just move the old content.
+
+Then, on GRETA first follow the steps in `Syncing conda builds to GRETA`.  Then follow the directions
+above to install a miniconda environment, except the miniconda directory will be at the production
+directory location / prefix, i.e. "/proj/sot/ska3/test" or "/proj/sot/ska3/flight".  Then install ska3-flight
+and ska3_builder into the "root" conda environment with the following as the aca user (set the PATH to get into that conda environment if not already set):
+
+```
+% conda install ska3-flight ska3_builder
+```
+
+(It is useful to have the ska3_builder environment to guarantee the right version of the conda environment and to have access to "conda index").
+
+
+As a non-privileged user, you can use the environment by sourcing into it:
+
+```
+% source ${prefix}/bin/ska_envs.sh
+```
+
+#### Syncing conda builds to GRETA
+
+GRETA does not have the network accessibility to build the entire base conda
+environment.  So we need to rsync the Ska packages and meta-packages to local disk
+before doing a conda install (from GRETA):
+```
+% mkdir -p /proj/sot/ska3/conda-builds
+% rsync -av aca@ccosmos:/proj/sot/ska/www/ASPECT_CXC/ska3-conda/ /proj/sot/ska3/conda-builds/
+```
+
+#### Updating core Linux packages for GRETA 
+
+If you have made updates to the ska3-core package (or if this is the first build) we need to build an environment that includes everything needed from the conda "defaults" channel, to be able to grab those packages to copy to GRETA.  The steps below copy the conda pkgs out of their automatic-download-and-install location within the HEAD environment to a new disk area for use as a repo, then sync the repo over to GRETA.
+
+From HEAD as the aca user (these are the directions for the first time this is done):
+```
+export PATH=/proj/sot/ska3/core/bin:$PATH # Use this "core" env for convenience on HEAD
+conda install ska3-core ska3_builder
+mkdir -p /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
+rsync -av --exclude "ska3*" /proj/sot/ska3/core/pkgs/*bz2 /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
+cd /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/ % the conda package seems to be a special case that needs
+curl -O https://repo.continuum.io/pkgs/free/linux-64/conda-4.3.21-py36_0.tar.bz2 % to be fetched once manually
+conda index /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
+mkdir -p /proj/sot/ska3/conda-builds/core-pkg-repo/noarch # make an empty noarch area if this hasn't been done
+conda index /proj/sot/ska3/conda-builds/core-pkg-repo/noarch
+```
+
+From HEAD for updates just do:
+```
+export PATH=/proj/sot/ska3/core/bin:$PATH # Use this "core" env for convenience on HEAD
+conda update ska3-core ska3_builder
+rsync -av --exclude "ska3*" /proj/sot/ska3/core/pkgs/*bz2 /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
+conda index /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
+```
+
+Then from GRETA (first time *or* updates):
+```
+rsync -av aca@ccosmos:/proj/sot/ska3/conda-builds/core-pkg-repo /proj/sot/ska3/conda-builds/
+```
