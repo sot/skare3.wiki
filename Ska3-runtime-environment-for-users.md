@@ -13,9 +13,7 @@ environment (typically the case for a laptop or other non-production work) vs. a
 production environment.  The latter is mostly aimed at the Ska maintainers for the purpose
 of configured environments used in flight operations.
 
-### Standalone
-
-#### Installing conda
+### Installing conda
 
 The basis for using and managing Ska3 is the [Conda package
 manager](https://conda.io/docs/).  So this needs to be installed before anything
@@ -71,7 +69,21 @@ curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-MacOSX-x86_64.sh
 --> shows the expected path, e.g. $HOME/miniconda3/bin/python
 ```
 
-#### Create Ska3 environment
+### Configuration setup
+
+To install and maintain Ska3 environments there is a one-time configuration setup that is
+required.  This adds a channel URL to your conda configuration file `~/.condarc` so that
+the Ska3 packages can be found and downloaded.  Do the following steps, which will set up
+the Ska3 conda repository location, either from a protected location on the
+`https://icxc.cfa.harvard.edu` server (you must be on the HEAD network or SI VPN or OCC
+VPN) or as a local files on the GRETA network.
+
+```
+% conda config --append channels https://icxc.cfa.harvard.edu/aspect/ska3-conda
+% chmod o-rwx ~/.condarc
+```
+
+### Create Ska3 environment
 
 If you have not already done this before, skip ahead and complete the steps in the
 [Configuration setup](#configuration-setup-standalone-and-production) section.
@@ -93,30 +105,6 @@ starcheck as well, do:
 
 If you make a new shell window then you need to `source activate ska3` to get into Ska3
 again.
-
-## Configuration setup (standalone and production)
-
-To install and maintain Ska3 environments there is a one-time configuration setup that is
-required.  This adds a channel URL to your conda configuration file `~/.condarc` so that
-the Ska3 packages can be found and downloaded.  Do the following steps, which will set up
-the Ska3 conda repository location, either from a protected location on the
-`https://icxc.cfa.harvard.edu` server (you must be on the HEAD network or SI VPN or OCC
-VPN) or as a local files on the GRETA network.
-
-```
-# -- For standalone or HEAD production --
-% SKA3_CONDA_URL="https://icxc.cfa.harvard.edu/aspect/ska3-conda"
-% conda config --append channels $SKA3_CONDA_URL
-% chmod o-rwx ~/.condarc
-```
-
-For GRETA, set the SOT user to have a .condarc that is
-```
-binstar_upload: false
-channels:
-  - file://proj/sot/ska3/conda-builds/core-pkg-repo/
-  - file://proj/sot/ska3/conda-builds/
-```
 
 ## Testing Ska3
 
