@@ -112,7 +112,7 @@ As a quick smoke test that things are working, confirm that the following works 
 '1998:001:00:00:36.816'
 ```
 
-## Ska data (TO BE REVISED)
+## Ska data
 
 To make full use of the Ska environment you need various package data, e.g.:
 
@@ -145,7 +145,7 @@ can just set the SKA environment variable to point at the existing root:
 % export SKA=/proj/sot/ska  # bash
 ```
 
-### Syncing data (TO BE REVISED)
+### Syncing data
 
 For a machine not on the HEAD or GRETA networks you need to get at least a subset of the
 data on your machine. This is done by means of a script called ska_sync that is installed
