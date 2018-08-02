@@ -253,7 +253,7 @@ conda update ska3-flight  # or ska3-matlab or <package_name>
 This is predicated on `conda` doing the expected update to bring the
 environment in sync with the updated `ska3-flight` meta-package.
 
-### Setting up a New Production Environment
+## Setting up a New Production Environment
 
 If reusing an previously-used environment directory, just move the old content.
 
@@ -275,7 +275,7 @@ As a non-privileged user, you can use the environment by sourcing into it:
 % source ${prefix}/bin/ska_envs.sh
 ```
 
-#### Syncing conda builds to GRETA
+### Syncing conda builds to GRETA
 
 GRETA does not have the network accessibility to build the entire base conda
 environment.  So we need to rsync the Ska packages and meta-packages to local disk
@@ -285,7 +285,7 @@ before doing a conda install (from GRETA):
 % rsync -av aca@ccosmos:/proj/sot/ska/www/ASPECT_CXC/ska3-conda/ /proj/sot/ska3/conda-builds/
 ```
 
-#### Updating core Linux packages for GRETA 
+### Updating core Linux packages for GRETA 
 
 If you have made updates to the ska3-core package (or if this is the first build) we need to build an environment that includes everything needed from the conda "defaults" channel, to be able to grab those packages to copy to GRETA.  The steps below copy the conda pkgs out of their automatic-download-and-install location within the HEAD environment to a new disk area for use as a repo, then sync the repo over to GRETA.
 
