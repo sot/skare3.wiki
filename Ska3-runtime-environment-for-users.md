@@ -201,10 +201,10 @@ Finally do the sync step:
 % ska_sync
 Loaded config from /Users/aldcroft/ska/ska_sync_config
 ```
-
+This prints something like below:
+```
 COPY and PASTE the following at your terminal command line prompt:
 
-```
   rsync -arzv --progress --size-only --files-from="/Users/aldcroft/ska/ska_sync_files" \
     aldcroft@kadi.cfa.harvard.edu:/proj/sot/ska/ "/Users/aldcroft/ska/"
 ```
