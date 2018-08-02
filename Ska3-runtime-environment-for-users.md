@@ -33,7 +33,7 @@ curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-MacOSX-x86_64.sh
    examples):
 
 ```
-% bash Miniconda3-4.3.21-MacOSX-x86_64.sh  # Use the actual file name
+% bash Miniconda3-4.3.21-MacOSX-x86_64.sh  
 ```
 
 4. Hit ENTER, then agree to the license terms, and finally specify the installation
