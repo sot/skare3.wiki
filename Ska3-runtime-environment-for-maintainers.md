@@ -115,7 +115,7 @@ export PATH=/disk1/telmon/conda/bin:$PATH
 as the aca user on unagi.
 
 ```
-export build_root=/disk1/telmon/skare3  # As ACA for production on unagi or presto
+export build_root=/disk1/telmon/skare3  # As ACA for production on unagi
  OR
 export build_root=~/ska3-conda-builds  # In user home dir
 ```
