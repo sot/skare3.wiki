@@ -159,10 +159,10 @@ For production linux builds, do the following (still as user `aca` on `unagi`):
 ```
 # Get into ska3_builder environment if not already there
 
-rsync -rv ${build_root}/builds/linux-64/ \
+rsync -ruv ${build_root}/builds/linux-64/ \
           /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64/
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64/
-rsync -rv ${build_root}/builds/noarch/ \
+rsync -ruv ${build_root}/builds/noarch/ \
           /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/noarch/
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/noarch/
 ```
@@ -173,10 +173,11 @@ For production MacOSX builds, do the following.  Ideally we will identify a way 
 ```
 # Get into ska3-builder environment if not already there
 
-rsync -av ${build_root}/builds/osx-64/ \
-          aca@kadi:/proj/sot/ska/www/ASPECT/ska3-conda/osx-64/
-ssh aca@kadi
-conda index /proj/sot/ska/www/ASPECT/ska3-conda/osx-64/
+rsync -ruv ${build_root}/builds/osx-64/ \
+          aca@kadi:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/osx-64/
+ssh aca@unagi
+export PATH=/disk1/telmon/conda/bin:$PATH
+conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/osx-64/
 ```
 
 #### GRETA syncing (if required)
