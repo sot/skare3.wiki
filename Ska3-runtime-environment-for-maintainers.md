@@ -140,7 +140,7 @@ The cloned repos are in `${build_root}/srcs` and the builds are in
 You can then install the new built package into a non-production environment
 using:
 ```
-conda install -c file://${build_prefix}/builds <package>
+conda install -c file://${build_root}/builds <package>
 ```
 Assuming you have built everything, then you can use the meta-package names
 shown earlier like `ska3-flight`.
@@ -159,10 +159,10 @@ For production linux builds, do the following (still as user `aca` on `kadi`):
 ```
 # Get into ska3_builder environment if not already there
 
-rsync -av ${build_prefix}/builds/linux-64/ \
+rsync -av ${build_root}/builds/linux-64/ \
           /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64/
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64/
-rsync -av ${build_prefix}/builds/noarch/ \
+rsync -av ${build_root}/builds/noarch/ \
           /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/noarch/
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/noarch/
 ```
