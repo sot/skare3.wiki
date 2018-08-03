@@ -173,7 +173,7 @@ For production MacOSX builds, do the following.  Ideally we will identify a way 
 ```
 # Get into ska3-builder environment if not already there
 
-rsync -av ${build_prefix}/builds/osx-64/ \
+rsync -av ${build_root}/builds/osx-64/ \
           aca@kadi:/proj/sot/ska/www/ASPECT/ska3-conda/osx-64/
 ssh aca@kadi
 conda index /proj/sot/ska/www/ASPECT/ska3-conda/osx-64/
