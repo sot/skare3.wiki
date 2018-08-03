@@ -108,7 +108,7 @@ The underlying packages that comprise the ska3 environment are built using the
 `ska3_builder` package, which is available via the ska3-conda channel. with the setup described above.
 Several of the packages are private github packages, and for these to clone and build locally you will need working github ssh authentication (this is already set up for the aca user).  If you haven't set this up, see https://help.github.com/articles/connecting-to-github-with-ssh/ .  You may also want to manage your key with ssh-agent before building packages.  See https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/#adding-your-ssh-key-to-the-ssh-agent 
 
-After ssh is set up get into the appropriate conda environment for building.  For builds as aca, that is currently
+After ssh is set up get into the appropriate conda environment for building (if not already set from above steps).  For builds as aca, that is currently
 ```
 export PATH=/disk1/telmon/conda/bin:$PATH
 ```
