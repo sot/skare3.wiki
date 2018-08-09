@@ -76,7 +76,7 @@ the Ska3 conda repository location from a protected location on the
 SI VPN or OCC VPN.
 
 ```
-% conda config --append channels https://icxc.cfa.harvard.edu/aspect/ska3-conda
+% conda config --append channels https://icxc.harvard.edu/aspect/ska3-conda
 % chmod o-rwx ~/.condarc
 ```
 
