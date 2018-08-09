@@ -77,7 +77,6 @@ SI VPN or OCC VPN.
 
 ```
 % conda config --append channels https://icxc.harvard.edu/aspect/ska3-conda
-% chmod o-rwx ~/.condarc
 ```
 
 ### Create Ska3 environment
