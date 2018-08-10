@@ -232,17 +232,9 @@ Then copy the json files so they are in the same directory on a machine with acc
 
 4. generate new combined-arch package list
 
-Assuming you are in the skare3 repo directory and have copied the json files from the last step into the current working directory
+There is a defunct script, `ska_conda/pkg_defs/ska3-core/combine_arch.py`, that was used to make the first combined package list when the operating systems were just 'linux' and 'osx'. That script will need rewriting if one desires to programmatically update the `ska3-core` pkg list from multiple operating systems including linux-32, linux-64, os-x, and win.  In the interim, the strategy is to review the individual package listings from the multiple machines (the {platform}.json files or just the output of conda list) and update ska3-core meta.yaml manually.
 
-```
-python ska_conda/pkg_defs/ska3-core/combine_arch.py --linux linux.json --osx mac.json --out pkglist.dat
-```
-
-5. update ska3-core with the contents of pkglist.dat and a new version
-
-Edit the ska3-core/meta.yaml and paste in the pkglist.dat created in the last step, replacing the previous list of runtime package requirements.  (Note that the list out of combine_arch includes the lower version of a package if the package was installed on both of the platforms.  This is not guaranteed to create a package list that satisfies all of the included package dependencies on each platform.  At the time of initial release, the zeromq package version has been manually adjusted.)
-
-6. rebuild and test
+5. rebuild and test
 
 Commit the `ska3-core` changes. Update `ska3-flight` with the new ska3-core version in the run requirements.  Tag the changes in skare3.  Then, rebuild ska3_builder, ska3-core, and ska3-flight.  Install the updated ska3-flight to a test area and test.  If all tests look good put updated packages in the web-accessible repository.
 
