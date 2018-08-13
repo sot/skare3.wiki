@@ -69,22 +69,39 @@ curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-MacOSX-x86_64.sh
 ### Configuration setup
 
 To install and maintain Ska3 environments there is a one-time configuration setup that is
-required.  This adds a channel URL to your conda configuration file `~/.condarc` so that
-the Ska3 packages can be found and downloaded.  Do the following steps, which will set up
-the Ska3 conda repository location from a protected location on the
-`https://icxc.cfa.harvard.edu` server.  To access this you must be on the HEAD network or 
-SI VPN or OCC VPN.
+required.  This adds an environment variable `ska3conda` to your bash or csh environment
+to facilitate access to the Ska3 conda package repository via the `https://icxc.harvard.edu` 
+server. To access this you must be on the HEAD network or SI VPN or OCC VPN.
+```
+# FOR csh / tcsh
+setenv ska3conda https://icxc.harvard.edu/aspect/ska3-conda
 
+# For bash
+export ska3conda=https://icxc.harvard.edu/aspect/ska3-conda
 ```
-% conda config --append channels https://icxc.harvard.edu/aspect/ska3-conda
-```
+
+With this in place, all `conda` commands where you need access to the Ska3 conda
+package repository should be done with `conda <cmd> --channel $ska3conda ..`.
+
+As an alternative you can put the `https://icxc.harvard.edu/aspect/ska3-conda`
+URL into your `.condarc` channels list.  The downside here is that this applies
+globally (whether or not you are in a Ska3 environment), and `conda` can hang unexpectedly
+on that URL if `https://icxc` is not accessible.
 
 ### Create Ska3 environment
 
 Now you can install all the Ska3 packages and required dependencies to an environment 
 named `ska3`:
 ```
-% conda create --name ska3 ska3-flight
+% conda create --channel $ska3conda --name ska3 ska3-flight
+```
+You could also use the short-form command line arguments:
+```
+% conda create -c $ska3conda -n ska3 ska3-flight
+```
+After you see the list of packages, accept, and see that the install finished.  Then you
+can get into the Ska3 environment:
+```
 % source activate ska3
 ```
 
