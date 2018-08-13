@@ -72,6 +72,9 @@ To install and maintain Ska3 environments there is a one-time configuration setu
 required.  This adds an environment variable `ska3conda` to your bash or csh environment
 to facilitate access to the Ska3 conda package repository via the `https://icxc.harvard.edu` 
 server. To access this you must be on the HEAD network or SI VPN or OCC VPN.
+
+Add the following line to your bash or csh / tcsh initialization script (typically
+`~/.bash_profile` or `~/.bashrc` or `~/.cshrc`):
 ```
 # FOR csh / tcsh
 setenv ska3conda https://icxc.harvard.edu/aspect/ska3-conda
