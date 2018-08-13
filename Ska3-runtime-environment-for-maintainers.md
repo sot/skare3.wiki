@@ -53,7 +53,7 @@ authority, merged to master, and tagged on GitHub.
 ### Metapackages
 
 The skare3 build system also includes several recipes for conda metapackages. The `ska3-flight`
-metapackage is one such package.  If an individual Python module package update being reviewed or is ready to be installed in the flight environment, say on the `annie` package, for example, then there is also a required step to make and receive approval for a pull request to change the meta.yaml file in the `ska3-flight` recipe within `skare3` to reflect the new `annie` version and to increment the version of the `ska3-flight` metapackage itself.  After that PR is merged, one would need to use the ska3_builder process (below) build both the `annie` conda package and the `ska3-flight` conda package.  And after the PR and merge in skare3, one should also tag a version of the skare3 package and rebuild the `ska3_builder` package.
+metapackage is one such package.  If an individual Python module package update being reviewed or is ready to be installed in the flight environment, say on the `annie` package, for example, then there is also a required step to make and receive approval for a pull request to change the meta.yaml file in the `ska3-flight` recipe within `skare3` to reflect the new `annie` version and to increment the version of the `ska3-flight` metapackage itself.  After that PR is merged, one would need to use the ska3_builder process (below) build both the `annie` conda package and the `ska3-flight` conda package.  
 
 An update to a core package in the `ska3-core` metapackage requires an increment of the version of `ska3-core`, and update to the `ska3-core` entry in `ska3-flight`, an increment in the `ska3-flight` metapackage version, and a rebuild of both the `ska3-core` and `ska3-flight` metapakages.
 
@@ -105,7 +105,7 @@ conda install ska3_builder  # This package must be installed in a "root" conda e
 ### Building locally
 
 The underlying packages that comprise the ska3 environment are built using the
-`ska3_builder` package, which is available via the ska3-conda channel. with the setup described above.
+`ska_builder.py` script, which is available via the skare3 git repository with the setup described above.
 Several of the packages are private github packages, and for these to clone and build locally you will need working github ssh authentication (this is already set up for the aca user).  If you haven't set this up, see https://help.github.com/articles/connecting-to-github-with-ssh/ .  You may also want to manage your key with ssh-agent before building packages.  See https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/#adding-your-ssh-key-to-the-ssh-agent 
 
 After ssh is set up get into the appropriate conda environment for building (if not already set from above steps).  For builds as aca, that is currently
@@ -120,16 +120,23 @@ export build_root=/disk1/telmon/skare3  # As ACA for production on unagi
 export build_root=~/ska3-conda-builds  # In user home dir
 ```
 
-Then do the build:
+Then get in to the skare3 repo and do the build.  Clone if needed
 ```
-ska3_builder --build-root=${build_root} <package>
+cd ~/git
+git clone git@github.com:sot/skare3
+```
+
+```
+cd ~/git/skare3
+ska_builder.py --build-root=${build_root} <package>
 ```
 By default the latest tag (sorted by commit date, not tag date) is built.
 To build a specific tag, specify that with the `--tag=<tag>` option.
 
 In order to build all available packages at once, just omit the `<package>`:
 ```
-ska3_builder --build-root=${build_root}
+cd ~/git/skare3
+ska_builder.py --build-root=${build_root}
 ```
 This will clone each repo if needed from GitHub or fetch updates, 
 check out at the desired tag, and build the package using the conda build recipe.
@@ -171,7 +178,7 @@ conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/noarch/
 
 For production MacOSX builds, do the following.  Ideally we will identify a way to do this on one particular machine.
 ```
-# Get into ska3-builder environment if not already there
+# Get into ska3_builder environment if not already there
 
 rsync -ruv ${build_root}/builds/osx-64/ \
           aca@kadi:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/osx-64/
