@@ -128,7 +128,7 @@ git clone git@github.com:sot/skare3
 
 ```
 cd ~/git/skare3
-ska_builder.py --build-root=${build_root} <package>
+python ska_builder.py --build-root=${build_root} <package>
 ```
 By default the latest tag (sorted by commit date, not tag date) is built.
 To build a specific tag, specify that with the `--tag=<tag>` option.
@@ -136,7 +136,7 @@ To build a specific tag, specify that with the `--tag=<tag>` option.
 In order to build all available packages at once, just omit the `<package>`:
 ```
 cd ~/git/skare3
-ska_builder.py --build-root=${build_root}
+python ska_builder.py --build-root=${build_root}
 ```
 This will clone each repo if needed from GitHub or fetch updates, 
 check out at the desired tag, and build the package using the conda build recipe.
