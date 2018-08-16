@@ -295,6 +295,7 @@ before doing a conda install (from GRETA):
 If you have made updates to the ska3-core package (or if this is the first build) we need to build an environment that includes everything needed from the conda "defaults" channel, to be able to grab those packages to copy to GRETA.  The steps below copy the conda pkgs out of their automatic-download-and-install location within the HEAD environment to a new disk area for use as a repo, then sync the repo over to GRETA.
 
 From HEAD as the aca user (these are the directions for the first time this is done):
+For the 64-bit environment
 ```
 export PATH=/proj/sot/ska3/core/bin:$PATH # Use this "core" env for convenience on HEAD
 conda install ska3-core ska3_builder
@@ -307,12 +308,36 @@ mkdir -p /proj/sot/ska3/conda-builds/core-pkg-repo/noarch # make an empty noarch
 conda index /proj/sot/ska3/conda-builds/core-pkg-repo/noarch
 ```
 
+For the 32bit environment on quango
+```
+# Install clean Miniconda, I used /tmp/core as the destination here
+sh /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/Miniconda3-4.3.21-Linux-x86.sh 
+export PATH=/tmp/core/bin:$PATH 
+conda install ska3-core ska3_builder
+mkdir -p /proj/sot/ska3/conda-builds/core-pkg-repo/linux-32/
+rsync -av --exclude "ska3*" /tmp/core/pkgs/*bz2 /proj/sot/ska3/conda-builds/core-pkg-repo/linux-32/
+cd /proj/sot/ska3/conda-builds/core-pkg-repo/linux-32/ % the conda package seems to be a special case that needs
+curl -O https://repo.continuum.io/pkgs/free/linux-32/conda-4.3.21-py36_0.tar.bz2 % to be fetched once manually
+conda index /proj/sot/ska3/conda-builds/core-pkg-repo/linux-32/
+mkdir -p /proj/sot/ska3/conda-builds/core-pkg-repo/noarch # make an empty noarch area if this hasn't been done
+conda index /proj/sot/ska3/conda-builds/core-pkg-repo/noarch
+```
+
+
 From HEAD for updates just do:
 ```
 export PATH=/proj/sot/ska3/core/bin:$PATH # Use this "core" env for convenience on HEAD
 conda update ska3-core ska3_builder
 rsync -av --exclude "ska3*" /proj/sot/ska3/core/pkgs/*bz2 /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
 conda index /proj/sot/ska3/conda-builds/core-pkg-repo/linux-64/
+```
+
+From HEAD for 32 bit updates just do on quango:
+```
+export PATH=/tmp/core/bin:$PATH # Use make a core environment as needed
+conda update ska3-core ska3_builder
+rsync -av --exclude "ska3*" /tmp/core/pkgs/*bz2 /proj/sot/ska3/conda-builds/core-pkg-repo/linux-32/
+conda index /proj/sot/ska3/conda-builds/core-pkg-repo/linux-32/
 ```
 
 Then from GRETA (first time *or* updates):
