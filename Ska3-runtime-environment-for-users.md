@@ -4,6 +4,11 @@ associated applications. The installation and update of these packages is done u
 package manager](https://conda.io/docs/). This allows simple installation on linux machines
 or Mac laptops. Similar support for Windows is under consideration.
 
+For discussion about motivation for Python 3, new features, and converting from Python 2.7 
+to Python 3, see:
+- [Ska with Python3 TWiki](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/SkaPython3)
+- [Python 3 for Scientists](https://python-3-for-scientists.readthedocs.io/en/latest/index.html)
+
 **Power users note**: on the HEAD linux network there can be a substantial improvement in package import
 times if you install and maintain your own Ska3 installation on a local disk.  The production
 installation on `/proj/sot` is served via a remote NetApp which can be quite slow.
