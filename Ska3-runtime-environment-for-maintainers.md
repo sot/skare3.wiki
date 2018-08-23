@@ -89,14 +89,25 @@ For the aca user this install has been done with the ${miniconda_install_prefix}
 
 #### OSX
 
-On OS X the channel customization is not needed to support CentOS5 and the setup for a build environment is simpler
+For OSX we could use newer packages in ska3-dev in the modern channels, but by default, we are using the same .condarc used in Linux.  This prevents getting carried away with features that we can't actually use on Linux production systems.  So, the .condarc is set as such on the skare3 osx build system, zero.
+```
+binstar_upload: false
+channels:
+  - defaults
+  - https://icxc.harvard.edu/aspect/ska3-conda/
+default_channels:
+  - https://repo.continuum.io/pkgs/free
+  - https://repo.continuum.io/pkgs/r
+  - https://repo.continuum.io/pkgs/msys2
+```
+
+On zero, the aca user also has a .bash_profile that has the miniconda environment already loaded, with the miniconda_install_prefix set to '/Users/aca/miniconda3/bin/conda'.  If this needs to be redone, these would be the steps.
 
 ```
 curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-MacOSX-x86_64.sh
 bash Miniconda3-4.3.21-MacOSX-x86_64.sh
 export PATH=${miniconda_install_prefix}:$PATH
 conda install python=3.6.2 conda=4.3.21 # update Python but keep conda at 4.3.21
-conda config --append channels https://icxc.harvard.edu/aspect/ska3-conda/
 conda install ska3_builder  # This package must be installed in a "root" conda environment
 ```
 
@@ -111,7 +122,7 @@ After ssh is set up get into the appropriate conda environment for building (if 
 ```
 export PATH=/disk1/telmon/conda/bin:$PATH
 ```
-as the aca user on unagi.
+as the aca user on unagi.  For osx use the aca user on the HEAD system 'zero', and the PATH is already set.
 
 ```
 export build_root=/disk1/telmon/skare3  # As ACA for production on unagi
@@ -175,12 +186,16 @@ conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/noarch/
 
 #### MacOSX
 
-For production MacOSX builds, do the following.  Ideally we will identify a way to do this on one particular machine.
+For production MacOSX builds, do the following as the aca user on the zero system:
 ```
 # Get into ska3_builder environment if not already there
 
 rsync -ruv ${build_root}/builds/osx-64/ \
           aca@kadi:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/osx-64/
+```
+Then update the package index as needed from the HEAD LAN as the aca user.
+
+```
 ssh aca@unagi
 export PATH=/disk1/telmon/conda/bin:$PATH
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/osx-64/
