@@ -186,17 +186,11 @@ conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/noarch/
 
 #### MacOSX
 
-For production MacOSX builds, do the following as the aca user on the zero system:
+For production MacOSX builds, after building the packages as the aca user on the zero system, sync back to the HEAD LAN as  as the aca user on the zero system:
 ```
-# Get into ska3_builder environment if not already there
-
-rsync -ruv ${build_root}/builds/osx-64/ \
-          aca@kadi:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/osx-64/
-```
-Then update the package index as needed from the HEAD LAN as the aca user.
-
-```
-ssh aca@unagi
+ssh aca@unagi % can't be done from zero
+rsync -ruv aca@zero:/${build_root}/builds/osx-64/ \
+          /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/osx-64/
 export PATH=/disk1/telmon/conda/bin:$PATH
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/osx-64/
 ```
