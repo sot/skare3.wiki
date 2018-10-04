@@ -29,7 +29,6 @@ This is a defines test requirements and review required for the initial release 
   - [ ] FOM
   - [ ] LSE
   - [ ] FOT SW lead
-  - [ ] Matlab tools lead
   - [ ] SOT MP representative
   - [ ] FOT MP manager
   - [ ] ACIS ops rep
