@@ -15,7 +15,7 @@ This is a defines test requirements and review required for the initial release 
 - 32-bit CentOS-5 on GRETA network (GRETA workstations)
 
 - [ ] Pass applicable [ska_testr](https://github.com/sot/ska_testr) tests on supported platforms.  Some tests cannot run due to unavailable resources, or a non-requirement (e.g. updating Ska eng archive is done on CentOS-6, so that is the test requirement).
-- [ ] Pass ACIS ops tests for load review software include LR script, non-load event tools and ACIS thermal model checks.
+- [ ] Pass ACIS ops tests for load review software include LR script, non-load event tools and ACIS thermal model checks using CentOS-7 on HEAD.
 
 ## MacOSX supported platform:
 
