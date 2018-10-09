@@ -20,7 +20,7 @@ This is a defines test requirements and review required for the initial release 
 
 - High Sierra (may work on others)
 
-- [ ] Pass applicable [ska_testr](https://github.com/sot/ska_testr) tests on supported platform.
+- [x] Pass applicable [ska_testr](https://github.com/sot/ska_testr) tests on supported platform.
 
 # Review
 
