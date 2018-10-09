@@ -13,7 +13,7 @@ This is a defines test requirements and review required for the initial release 
 - 64-bit CentOS-7 on HEAD network
 - 64-bit CentOS-5 on GRETA network (chimchim)
 
-- [ ] Pass applicable [ska_testr](https://github.com/sot/ska_testr) tests on supported platforms.  Some tests cannot run due to unavailable resources, or a non-requirement (e.g. updating Ska eng archive is done on CentOS-6, so that is the test requirement).
+- [x] Pass applicable [ska_testr](https://github.com/sot/ska_testr) tests on supported platforms.  Some tests cannot run due to unavailable resources, or a non-requirement (e.g. updating Ska eng archive is done on Ska2, so the update/long regression tests are not required on Ska3).
 - [ ] Pass ACIS ops tests for load review software include LR script, non-load event tools and ACIS thermal model checks using CentOS-7 on HEAD.
 
 ## MacOSX supported platform:
