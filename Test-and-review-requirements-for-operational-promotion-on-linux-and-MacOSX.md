@@ -1,4 +1,4 @@
-This is a defines test requirements and review required for the initial release of Ska3 that will be flight-configured and formally approved for use in flight operations, including load review and mission planning.
+This page defines test requirements and review required for the initial release of Ska3 that will be flight-configured and formally approved for use in flight operations, including load review and mission planning.
 
 # Documentation
 
