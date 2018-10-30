@@ -2,10 +2,9 @@ ska_testr outputs for chimchim (CentOS5 GRETA)
 
 There are two understood test fails, due to resources not available on GRETA.
 
-
 ```
-SOT@chimchim% ska_version
-2018.10.05-26c13e7
+ska3-SOT@chimchim% ska_version
+2018.10.05-77fdc3e
 
 **************************************************************
 ***      Package                  Script            Status ***
@@ -78,4 +77,6 @@ SOT@chimchim% ska_version
 ***               xija                 test_unit.py   pass ***
 ***               xija           post_check_logs.py   pass ***
 **************************************************************
+
+
 ```
