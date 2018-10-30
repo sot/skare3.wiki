@@ -276,10 +276,10 @@ directory location / prefix, i.e. "/proj/sot/ska3/test" or "/proj/sot/ska3/fligh
 and ska3_builder into the "root" conda environment with the following as the aca user (set the PATH to get into that conda environment if not already set):
 
 ```
-% conda install ska3-flight ska3_builder
+% conda install ska3-flight ska3_builder task_schedule watch_cron_logs
 ```
 
-(It is useful to have the ska3_builder environment to guarantee the right version of the conda environment and to have access to "conda index").
+(It is useful to have the ska3_builder environment to guarantee the right version of the conda environment and to have access to "conda index".  task_schedule and watch_cron_logs should probably move to a metapackage at some point.)
 
 
 As a non-privileged user, you can use the environment by sourcing into it:
