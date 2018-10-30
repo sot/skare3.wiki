@@ -34,8 +34,8 @@ This page defines test requirements and review required for the initial release 
   - [ ] ACIS ops rep
   - [ ] HRC ops rep
   - [ ] HRC IPI team rep
-  - [ ] Aspect (Aldcroft)
-  - [ ] Ska (Connelly)
+  - [x] Aspect (Aldcroft)
+  - [x] Ska (Connelly)
   - [ ] MTA (Sobolewska / Lina P-D)
 - [ ] Formal approval at LR board (Wolk as FD)
 
