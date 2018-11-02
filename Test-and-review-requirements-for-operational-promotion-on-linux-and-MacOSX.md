@@ -26,14 +26,14 @@ This page defines test requirements and review required for the initial release 
 
 - [x] Advertise code and documentation to ops community for review and comment.
 - [ ] Require explicit concurrence from
-  - [ ] FOM
-  - [ ] LSE
-  - [ ] FOT SW lead
-  - [ ] SOT MP representative
+  - [x] FOM
+  - [x] LSE
+  - [x] FOT SW lead
+  - [x] SOT MP representative
   - [ ] FOT MP manager
-  - [ ] ACIS ops rep
-  - [ ] HRC ops rep
-  - [ ] HRC IPI team rep
+  - [x] ACIS ops rep
+  - [x] HRC ops rep
+  - [x] HRC IPI team rep
   - [x] Aspect (Aldcroft)
   - [x] Ska (Connelly)
   - [ ] MTA (Sobolewska / Lina P-D)
