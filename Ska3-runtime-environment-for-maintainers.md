@@ -85,7 +85,7 @@ export PATH=${miniconda_install_prefix}:$PATH
 conda install python=3.6.2 conda=4.3.21 # Update Python but keep conda at 4.3.21
 conda install ska3_builder  # This package must be installed in a "root" conda environment
 ```
-For the aca user this install has been done with the ${miniconda_install_prefix} set to /disk1/telmon/conda on unagi .
+For the aca user this install has been done with the ${miniconda_install_prefix} set to /export/aca/ska3 on presto .
 
 #### OSX
 
@@ -120,12 +120,12 @@ Several of the packages are private github packages, and for these to clone and 
 
 After ssh is set up get into the appropriate conda environment for building (if not already set from above steps).  For builds as aca, that is currently
 ```
-export PATH=/disk1/telmon/conda/bin:$PATH
+export PATH=/export/aca/ska3/bin:$PATH
 ```
-as the aca user on unagi.  For osx use the aca user on the HEAD system 'zero', and the PATH is already set.
+as the aca user on presto.  For osx use the aca user on the HEAD system 'zero', and the PATH is already set.
 
 ```
-export build_root=/disk1/telmon/skare3  # As ACA for production on unagi
+export build_root=/export/aca/ska3-conda-builds  # As ACA for production on presto
  OR
 export build_root=~/ska3-conda-builds  # In user home dir
 ```
