@@ -34,9 +34,11 @@ summarized below, with further details to be added.
 #### Ska3 conda build maintainer process
 
 - Build conda package for linux and Mac
-- Make a new version of the `ska3-flight` metapackage in the `skare3` repo and install the new `ska3-flight` build to the web distribution directory.
-- Install the updated package with `conda update ska3-flight` (I think?)
-- Tag and push a new version of the skare3 repository to get a new version of the ska3_builder module for future builds.
+- Make a new version of the `ska3-flight` metapackage in the `skare3` repo as pull request
+- Make an updated version of the `ska3-flight` package and install to the test channel web distribution directory (if needed).
+- Get approval on the `ska3-flight` skare3 PR.
+- Merge the PR as appropriate.
+- Install the updated package with `conda update ska3-flight` into the production environments.
 - Sanity check testing, e.g. run package unit tests from IPython.  If this fails then start over and issue a bug fix release.  This will most likely have revealed some process error that needs to be corrected or prevented in the future.
 - Notify community as needed
 
