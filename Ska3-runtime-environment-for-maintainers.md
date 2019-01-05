@@ -13,9 +13,14 @@ summarized below, with further details to be added.
 
 #### Package developer process
 
-- Develop PR(s)
-- Do local unit and functional tests within git repo
+- Develop PR(s), make sure tests are passing on local development platform
 - Get code review
+- Do unit and functional tests within git repo on supported platforms, specifically:
+  - Mac High Sierra using ska3-flight (or possibly `ska3/test` if other 
+    package dependencies are involved).
+  - HEAD linux-64 using ska3-flight (or possibly `ska3/test`)
+  - GRETA linux-32 using ska3-matlab.  This should be done using `/proj/sot/ska3/matlab32/test`, which
+    represents either the current MATLAB environment or the pending one for the next promotion.
 - If warranted do system integration testing, as shown in the example for `xija`:
   - Create a test env and install the package using pip:
     ```
