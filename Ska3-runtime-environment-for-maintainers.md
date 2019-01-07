@@ -35,14 +35,16 @@ summarized below, with further details to be added.
 - In rare cases confirm the conda build process by making an RC tag like `3.4.2rc1` on the branch, then [build local conda package](#building-locally), conda install to a test Ska and repeat testing as needed. 
 - Seek approval to install from controlling authority (if needed)
 - Merge to master and tag release
+- Make a PR on the `ska3-flight` metapackage to update the version accordingly.  DO NOT MERGE.
 
 #### Ska3 conda build maintainer process
 
-- Build conda package for linux and Mac
-- Make a new version of the `ska3-flight` metapackage in the `skare3` repo as pull request
-- Make an updated version of the `ska3-flight` package and install to the test channel web distribution directory (if needed).
-- Get approval on the `ska3-flight` skare3 PR.
-- Merge the PR as appropriate.
+- Build conda packages for open updates reflected by open PRs (intended for this release) for linux and Mac.
+- Merge open package update PRs to master.
+- Update the `ska3-flight` version (quick PR via github).
+- Make an updated version of the `ska3-flight` package and install to the **test** channel web distribution directory (if needed), NOT flight.
+- Get approval on the `ska3-flight` skare3 update(s) at LR board or controlling authority.
+- Install updated `ska3-flight` package to **flight** ska3conda repository.
 - Install the updated package with `conda update ska3-flight` into the production environments.
 - Sanity check testing, e.g. run package unit tests from IPython.  If this fails then start over and issue a bug fix release.  This will most likely have revealed some process error that needs to be corrected or prevented in the future.
 - Notify community as needed
