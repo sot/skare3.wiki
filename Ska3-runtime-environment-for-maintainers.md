@@ -49,6 +49,9 @@ summarized below, with further details to be added.
 - Sanity check testing, e.g. run package unit tests from IPython.  If this fails then start over and issue a bug fix release.  This will most likely have revealed some process error that needs to be corrected or prevented in the future.
 - Notify community as needed
 
+**NOTE:**
+Regarding PRs that contain edits to `meta.yaml` for `ska3-flight`, those can still be merged before load review approval, but be aware one cannot blindly rsync ska3-flight built metapackages into the flight package repository, and that the `ska3-flight` metapackage should only be installed in the `flight/ska3-conda` repository after approval.
+
 ## Creating and maintaining conda package builds
 
 ### GitHub process
