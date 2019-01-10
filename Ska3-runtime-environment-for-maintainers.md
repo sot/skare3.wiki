@@ -39,7 +39,7 @@ summarized below, with further details to be added.
 
 #### Ska3 conda build maintainer process
 
-- Build conda packages for open updates reflected by open PRs (intended for this release) for linux and Mac.
+- Build conda packages for open updates reflected by open PRs (intended for this release) for linux (also linux32 if required for Matlab) and Mac.
 - Merge open package update PRs to master.
 - Update the `ska3-flight` version (quick PR via github).
 - Make an updated version of the `ska3-flight` package and install to the **test** channel web distribution directory (if needed), NOT flight.
@@ -134,11 +134,21 @@ After ssh is set up get into the appropriate conda environment for building (if 
 ```
 export PATH=/export/aca/ska3/bin:$PATH
 ```
-as the aca user on presto.  For osx use the aca user on the HEAD system 'zero', and the PATH is already set.
+as the aca user on presto.  
+
+For 32 bit builds for matlab build as the aca user on quango and set path
+```
+export PATH=/export/aca/miniconda3/bin/:$PATH
+```
+For osx use the aca user on the HEAD system 'zero', and the PATH is already set.
+
+Then set the build root
 
 ```
 export build_root=/export/aca/ska3-conda-builds  # As ACA for production on presto
  OR
+export build_root=/export/aca/build_root # As ACA user for 32 bit builds on quango
+OR
 export build_root=~/ska3-conda-builds  # In user home dir
 ```
 
