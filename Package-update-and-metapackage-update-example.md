@@ -1,7 +1,13 @@
-# Example with an update to the acis_taco package
+## Summary
+This page documents the package and metapackage update process by citing the actual commands used in a full-featured example: quick-turnaround update of `acis_taco` to version 4.0.1 and installation to the MATLAB test environment.  This document also covers installing to the flight environment.
 
-And update to the acis_taco package with an accompanying update to the ska3-matlab metapackage.
-This example assumes that the acis_taco package has been tagged (it has) and that the ska3-matlab metapackage update is ready-to-go in a PR.
+## Initial checking and requirements
+
+- `acis_taco` package must be tagged at the new version.
+- `ska3-matlab` metapackage update is ready-to-go in a PR.
+- `ska3-flight` metapackage update is ready-to-go in a PR (in more typical cases).
+
+### Architecture-specific?
 
 acis_taco is a architecture-specific package.  This can be determined by looking at the recipe which has no "noarch: python" in the build section:
 
@@ -13,7 +19,9 @@ or this can be determined by reviewing the packages already in an architecture-s
 ls /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64
 ```
 
-The architecture-specific package must be built an all required platforms.  Since this is for matlab, we will build on linux32, linux64, and osx.
+The architecture-specific package must be built an all required platforms: linux32, linux64, and osx.
+
+## linux32
 
 Login
 ```
@@ -56,7 +64,8 @@ bash-3.2$ conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-32/
 updating: acis_taco-4.0.1-py36_0.tar.bz2
 ```
 
-Repeat on linux 64 
+## linux 64 
+
 ```
 fido: ssh aca@presto
 ```
@@ -88,7 +97,8 @@ rsync -v /export/aca/skare3/builds/linux-64/acis_taco-4.0.1-py36_0.tar.bz2 \
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64/
 ```
 
-Repeat on osx-64
+## osx-64
+
 ```
 ssh aca@zero
 ```
@@ -123,7 +133,9 @@ export PATH=/export/aca/ska3/bin:$PATH
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/osx-64/
 ```
 
-And while on presto might as well build the ska3-matlab metapackage
+## ska3-matlab metapackage
+
+Do this from `presto`:
 ```
 cd ~/git/skare3
 git checkout acis_taco_4.0.1 # or whatever branch the right-versioned metapackage is in
@@ -148,7 +160,9 @@ rsync -v /export/aca/skare3/builds/noarch/ska3-matlab-2019.01.10-0.tar.bz2 \
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/noarch/
 ```
 
-Then on GRETA for install.  I do the installs from chimchim even for the 32bit architecture areas.  The conda utility itself doesn't seem to have a problem with this.
+## Install to MATLAB test environment on GRETA from `chimchim`
+
+Installs are done from `chimchim` even for the 32bit architecture packages.  The conda utility itself doesn't seem to have a problem with this.
 
 ```
 ssh to chimchim
@@ -156,7 +170,7 @@ ssh to chimchim
 
 ```
 source /proj/sot/ska3/matlab32/test/bin/ska_envs.csh
-conda update ska3-matlab
+conda update ska3-matlab  # This relies on the Ska3 conda channel in ~/.condarc
 ```
 Output
 ```
@@ -168,5 +182,13 @@ The following packages will be UPDATED:
     acis_taco:   4.0-py36_0   https://icxc.harvard.edu/aspect/ska3-conda --> 4.0.1-py36_0 https://icxc.harvard.edu/aspect/ska3-conda
     ska3-matlab: 2019.01.05-0 https://icxc.harvard.edu/aspect/ska3-conda --> 2019.01.10-0 https://icxc.harvard.edu/aspect/ska3-conda
 ```
+## Install to Ska3 flight environment on GRETA and HEAD
 
-Repeat on /proj/sot/ska3/matlab/test (in this case, also the flights).
+- Obtain approval for installation from controlling authority.
+
+On `SOT@chimchim` and on `aca@presto`, respectively:
+
+```
+source /proj/sot/ska3/flight/bin/ska_envs.csh
+conda update ska3-flight
+```
