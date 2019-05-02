@@ -2,6 +2,7 @@ This document provides a desired interface and outlines the process for building
 
 **Resources**
 
+- Ska and Ska3 environment planning doc (on google drive)
 - https://conda-forge.org/docs/recipe.html
 - https://conda.io/docs/user-guide/tutorials/index.html
 
