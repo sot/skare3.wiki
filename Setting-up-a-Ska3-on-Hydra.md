@@ -35,7 +35,7 @@ Source packages in
 All copied into /data/sao/jeanconn/ska3-conda and /data/sao/jeanconn/core-pkg-repo
 ```
 
-4. Update the .condarc to include the copied conda package repos
+4. Update the user ~/.condarc to include the copied conda package repos
 
 ```
 binstar_upload: false
@@ -100,7 +100,7 @@ Host fido
      ProxyCommand ssh -W %h:%p pogo3
 ```
 
-Update ska_sync_config to use fido as the host (or whatever is the host specified via a proxy command in the config.
+Update /data/sao/jeanconn/ska3/ska_sync_config to use fido as the host (or whatever is the host specified via a proxy command in the config.
 
 ```
 # Host machine to supply Ska data (could also be chimchim but kadi works
@@ -111,6 +111,8 @@ host: fido
 user: jeanconn
 ```
 
+Run ska_sync to get the rsync command reminder:
+
 ```
 % ska_sync 
 ```
@@ -119,7 +121,7 @@ user: jeanconn
 As instructed copy and paste the rsync line, after which you will need to enter your
 password. At this point it will sync the relevant Ska data files into your local Ska root.
 
-As long as you don t change your config file, you can just re-run that same command to
+As long as you don't change your config file, you can just re-run that same command to
 re-sync as needed.
 
 To test that the data are really there make sure you can reproduce the following:
