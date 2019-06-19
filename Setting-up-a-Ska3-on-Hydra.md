@@ -67,7 +67,7 @@ show_channel_urls: true
 
 ### Ska data
 
-For a Hydra installation, I've put the SKA data directory within the root environment
+For a Hydra installation, I've put the SKA data directory within the root environment.  An option for now is really just to copy the ska data from the directory I've already setup to a new environment (just copy /data/sao/jeanconn/ska3/data wherever you need it).  Here is what I did:
 
 ```
 % mkdir /data/sao/jeanconn/ska3/data
