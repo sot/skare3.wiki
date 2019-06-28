@@ -1,12 +1,4 @@
 ```
-./dea_check/dea_check.py-    logger.info('Connecting to database to get cmd_states')
-./dea_check/dea_check.py:    db = Ska.DBI.DBI(dbi='sybase', server='sybase', user='aca_read',
-./dea_check/dea_check.py-                     database='aca')
-./dea_check/dea_check.py-
-./dea_check/dea_check.py-    tnow = DateTime(opt.run_start).secs
-./dea_check/dea_check.py-    if opt.oflsdir is not None:
-./dea_check/dea_check.py-        # Get tstart, tstop, commands from backstop file in opt.oflsdir
---
 ./starcheck/starcheck/data/bad_stars.py-
 ./starcheck/starcheck/data/bad_stars.py:dbh = Ska.DBI.DBI(dbi='sybase', user='aca_read')
 ./starcheck/starcheck/data/bad_stars.py-agasc_bad = open('manual_bad_stars').read()
@@ -256,30 +248,6 @@
 ./jobwatch/skawatch.py-    def __init__(self, task, maxage=1, dbfile=None, table=None, timekey='tstart'):
 ./jobwatch/skawatch.py-        super(SkaSqliteDbWatch, self).__init__(
 --
-./psmc/matlab_compare/scripts/state0.py-    stime = DateTime(starttime)
-./psmc/matlab_compare/scripts/state0.py:    db = DBI(dbi='sybase', server='sybase', user='aca_read', database='aca')
-./psmc/matlab_compare/scripts/state0.py-    query = """select * from cmd_states
-./psmc/matlab_compare/scripts/state0.py-               where datestart =
-./psmc/matlab_compare/scripts/state0.py-               (select max(datestart) from cmd_states
-./psmc/matlab_compare/scripts/state0.py-                where datestart < '%s')""" % stime.date
-./psmc/matlab_compare/scripts/state0.py-    state0 = db.fetchone( query )
---
-./psmc/psmc_calibrate.py-    print 'Getting states between %s : %s' % (tlm[0].date, tlm[-1].date)
-./psmc/psmc_calibrate.py:    db = Ska.DBI.DBI(dbi='sybase', user='aca_read')
-./psmc/psmc_calibrate.py-    states = psmc_check.get_states(tlm[0].date, tlm[-1].date, db)
-./psmc/psmc_calibrate.py-    # Calc state values at tlm times
-./psmc/psmc_calibrate.py-    indexes = np.searchsorted(states.tstop, tlm['date'])
-./psmc/psmc_calibrate.py-    statevals = states[indexes]
-./psmc/psmc_calibrate.py-
---
-./psmc/psmc_check.py-    logger.info('Connecting to database to get cmd_states')
-./psmc/psmc_check.py:    db = Ska.DBI.DBI(dbi='sybase', server='sybase', user='aca_read', database='aca')
-./psmc/psmc_check.py-    
-./psmc/psmc_check.py-    tnow = DateTime(opt.run_start_time).secs
-./psmc/psmc_check.py-    if opt.oflsdir is not None:
-./psmc/psmc_check.py-        # Get tstart, tstop, commands from backstop file in opt.oflsdir
-./psmc/psmc_check.py-        bs_cmds = get_bs_cmds(opt.oflsdir)
---
 ./schedule_view/get_schedules.py-
 ./schedule_view/get_schedules.py:sqlaca = DBI(dbi='sybase', server='sybase', user='aca_read', database='aca')
 ./schedule_view/get_schedules.py-
@@ -303,22 +271,6 @@
 ./pftank2t_check/pftank2t_check.py-    tnow = DateTime(opt.run_start).secs
 ./pftank2t_check/pftank2t_check.py-    if opt.oflsdir is not None:
 ./pftank2t_check/pftank2t_check.py-        # Get tstart, tstop, commands from backstop file in opt.oflsdir
---
-./dpa_check/dpa_check.py-    logger.info('Connecting to database to get cmd_states')
-./dpa_check/dpa_check.py:    db = Ska.DBI.DBI(dbi='sybase', server='sybase', user='aca_read',
-./dpa_check/dpa_check.py-                     database='aca')
-./dpa_check/dpa_check.py-
-./dpa_check/dpa_check.py-    tnow = DateTime(opt.run_start).secs
-./dpa_check/dpa_check.py-    if opt.oflsdir is not None:
-./dpa_check/dpa_check.py-        # Get tstart, tstop, commands from backstop file in opt.oflsdir
---
-./psmc_check/psmc_check.py-    logger.info('Connecting to database to get cmd_states')
-./psmc_check/psmc_check.py:    db = Ska.DBI.DBI(dbi='sybase', server='sybase', user='aca_read',
-./psmc_check/psmc_check.py-                     database='aca')
-./psmc_check/psmc_check.py-
-./psmc_check/psmc_check.py-    tnow = DateTime(opt.run_start).secs
-./psmc_check/psmc_check.py-    if opt.oflsdir is not None:
-./psmc_check/psmc_check.py-        # Get tstart, tstop, commands from backstop file in opt.oflsdir
 --
 ./perigee_health_plots/pass_plots.py-    pass_time_file = 'pass_times.txt'
 ./perigee_health_plots/pass_plots.py:    aca_db = DBI(dbi='sybase', server='sybase',
@@ -513,22 +465,6 @@
 ./aca_status_flags/plot_delta_radec.py-    from observations where obsid = %s""" % obsid)[0]
 ./aca_status_flags/plot_delta_radec.py-
 ./aca_status_flags/plot_delta_radec.py-if 'telem' not in globals():
---
-./acisfp_check/ACISobs.py-        #
-./acisfp_check/ACISobs.py:        aca_read_db = DBI(dbi='sybase', server='sybase', user='aca_read', database='aca') 
-./acisfp_check/ACISobs.py-
-./acisfp_check/ACISobs.py-        #  Fetch all the data
-./acisfp_check/ACISobs.py-        self.cmd_states = aca_read_db.fetchall( query )
-./acisfp_check/ACISobs.py- 
-./acisfp_check/ACISobs.py-        return self.cmd_states
---
-./acisfp_check/acisfp_check.py-    logger.info('Connecting to SKA DBI database to get cmd_states')
-./acisfp_check/acisfp_check.py:    db = Ska.DBI.DBI(dbi='sybase', server='sybase', user='aca_read',
-./acisfp_check/acisfp_check.py-                     database='aca')
-./acisfp_check/acisfp_check.py-
-./acisfp_check/acisfp_check.py-    tnow = DateTime(opt.run_start).secs
-./acisfp_check/acisfp_check.py-
-./acisfp_check/acisfp_check.py-    #
 --
 ./astromon/sybase2sqlite.py-
 ./astromon/sybase2sqlite.py:dbsy = Ska.DBI.DBI(dbi='sybase', server='sybase', user='aca_read')
