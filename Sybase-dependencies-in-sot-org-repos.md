@@ -3,37 +3,37 @@
 This includes an initial disposition for some packages.  Ones that are blank or ??
 have not been assessed.
 
-- Ska.DBI: modify to allow reading from CXC sybase databases (e.g. OCAT, APstat),
+- `Ska.DBI`: modify to allow reading from CXC sybase databases (e.g. OCAT, APstat),
   perhaps just calling a standalone perl script on the fly to interface with server.  
   Slow, but likely adequate for existing use cases.
-- ~~aca_dark_cal~~: no longer used
-- ~~aca_lts_eval~~: superceded by yoshi
-- ~~aca_required_temp~~: superceded by `aca_lts_eval`
-- ~~aca_status_flags~~: legacy analysis
-- ~~acq_stat_reports~~: deprecate in favor of mica acq stats and stop job
-- cmd_states: remove sybase table processing and references, no flight dependencies
-- fid_drift_mon: fair bit of work, old perl script creating `fid_stats` table
-- ~~guide_stat_reports~~: deprecate in favor of mica guide stats and stop job
-- ~~gyro_bias~~: legacy analysis
-- jobwatch: stop watching sybase tables
-- kadi: use sqlite version of timeline loads
-- mica: fair bit of work here, but hopefully the Ska.DBI fix will make this transparent
-- mp_parse_db: ??
-- obc_bad_stat_warm_pix: ??
-- obsvis_fov: ??
-- perigee_health_plots: use sqlite `observations` table
-- periscope_drift_reports
-- periscope_tilt
-- ~~pftank2t_check~~: not used or maintained
-- pog_aspect
-- schedule_view
-- star_stat_db: ??
-- starcheck: migrate to mica acq and guide stats
-- ~~state_of_aca~~: legacy, leave as is
-- telem_archive: migrate to sqlite
-- timelines: drop output sybase files
-- track_periscope: ??
-- validate_states: drop checking sybase states
+- ~~`aca_dark_cal`~~: no longer used
+- ~~`aca_lts_eval`~~: superceded by yoshi
+- ~~`aca_required_temp`~~: superceded by `aca_lts_eval`
+- ~~`aca_status_flags`~~: legacy analysis
+- ~~`acq_stat_reports`~~: deprecate in favor of mica acq stats and stop job
+- `cmd_states`: remove sybase table processing and references, no flight dependencies
+- `fid_drift_mon`: fair bit of work, old perl script creating `fid_stats` table
+- ~~`guide_stat_reports`~~: deprecate in favor of mica guide stats and stop job
+- ~~`gyro_bias`~~: legacy analysis
+- `jobwatch`: stop watching sybase tables
+- `kadi`: use sqlite version of timeline loads
+- `mica`: fair bit of work here, but hopefully the Ska.DBI fix will make this transparent
+- `mp_parse_db`: ??
+- `obc_bad_stat_warm_pix`: ??
+- `obsvis_fov`: ??
+- `perigee_health_plots`: use sqlite `observations` table
+- `periscope_drift_reports`
+- `periscope_tilt`
+- ~~`pftank2t_check`~~: not used or maintained
+- `pog_aspect`
+- `schedule_view`
+- `star_stat_db`: ??
+- `starcheck`: migrate to mica acq and guide stats.  Other deps?
+- ~~`state_of_aca`~~: legacy, leave as is
+- `telem_archive`: migrate to sqlite
+- `timelines`: drop output sybase files
+- `track_periscope`: ??
+- `validate_states`: drop checking sybase states
 
 ## Table migration to sqlite
 
