@@ -172,8 +172,7 @@ can just set the SKA environment variable to point at the existing root:
 ### Syncing data
 
 For a machine not on the HEAD or GRETA networks you need to get at least a subset of the
-data on your machine. This is done by means of a script called ska_sync that is installed
-as part of Ska. This assume you have set the SKA environment variable and created a
+data on your machine. FOT users may want to start up MATLAB which will run a task to update the Ska data used by those tools.  Other users or FOT users with different data needs will use a script called ska_sync that is installed as part of Ska. This assume you have set the SKA environment variable and created a
 directory as shown above.
 
 The first thing is to try running it and getting the online help:
