@@ -79,13 +79,15 @@ To support CentOS5, packages should be built from a CentOS5 machine (though for 
 ```
 binstar_upload: false
 channels:
-  - defaults
   - https://icxc.harvard.edu/aspect/ska3-conda/
-default_channels:
-  - https://repo.continuum.io/pkgs/free
-  - https://repo.continuum.io/pkgs/r
-  - https://repo.continuum.io/pkgs/msys2
+  - https://icxc.harvard.edu/aspect/ska3-conda/core-pkg-repo
+#  - defaults
+#default_channels:
+#  - https://repo.continuum.io/pkgs/free
+#  - https://repo.continuum.io/pkgs/r
+#  - https://repo.continuum.io/pkgs/msys2
 ```
+(the defaults channels look to have become incompatible on 2019-07-01 so are commented out for now)
 
 This is already configured for the 'aca' user.
 Then fetch a miniconda installer still compatible with CentOS5 and install
@@ -106,13 +108,15 @@ For OSX we could use newer packages in ska3-dev in the modern channels, but by d
 ```
 binstar_upload: false
 channels:
-  - defaults
   - https://icxc.harvard.edu/aspect/ska3-conda/
-default_channels:
-  - https://repo.continuum.io/pkgs/free
-  - https://repo.continuum.io/pkgs/r
-  - https://repo.continuum.io/pkgs/msys2
+  - https://icxc.harvard.edu/aspect/ska3-conda/core-pkg-repo
+#  - defaults
+#default_channels:
+#  - https://repo.continuum.io/pkgs/free
+#  - https://repo.continuum.io/pkgs/r
+#  - https://repo.continuum.io/pkgs/msys2
 ```
+(the defaults channels look to have become incompatible on 2019-07-01 so are commented out for now)
 
 On zero, the aca user also has a .bash_profile that has the miniconda environment already loaded, with the miniconda_install_prefix set to '/Users/aca/miniconda3/bin/conda'.  If this needs to be redone, these would be the steps.
 
