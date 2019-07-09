@@ -106,6 +106,8 @@ channels:
   - https://icxc.harvard.edu/aspect/ska3-conda/core-pkg-repo/
 ```
 
+If using this method with the explicit list of repositories in `.condarc., the `--channel $ska3conda` or `-c $ska3conda` would be omitted from the `conda create` commands below.
+
 ### Create Ska3 environment
 
 Now you can install all the Ska3 packages and required dependencies to an environment 
