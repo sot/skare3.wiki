@@ -12,6 +12,7 @@ have not been assessed.
 - ~~`aca_status_flags`~~: legacy analysis
 - ~~`acq_stat_reports`~~: deprecate in favor of mica acq stats and stop job
 - `cmd_states`: remove sybase table processing and references, no flight dependencies
+    (note that the update job currently updates the hdf5 file as a part of the sybase processing, this should be moved to happen as part of the sqlite process)
 - `fid_drift_mon`: fair bit of work, old perl script creating `fid_stats` table
 - ~~`guide_stat_reports`~~: deprecate in favor of mica guide stats and stop job
 - ~~`gyro_bias`~~: legacy analysis
