@@ -96,6 +96,16 @@ URL into your `.condarc` channels list.  The downside here is that this applies
 globally (whether or not you are in a Ska3 environment), and `conda` can hang unexpectedly
 on that URL if `https://icxc` is not accessible.
 
+### Alternative setup for the most flight-like environment
+
+Note that if your goal is to make a Ska3 environment on CentOS5, 6 or 7 that is identical to the official /proj/sot/ska3/flight environment, that is only guaranteed at this time by explicitly setting your `.condarc` to be just the ska3-conda repositories (nothing from continuum or conda-forge etc).
+
+```
+channels:
+  - https://icxc.harvard.edu/aspect/ska3-conda/
+  - https://icxc.harvard.edu/aspect/ska3-conda/core-pkg-repo/
+```
+
 ### Create Ska3 environment
 
 Now you can install all the Ska3 packages and required dependencies to an environment 
