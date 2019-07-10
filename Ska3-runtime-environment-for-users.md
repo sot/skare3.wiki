@@ -367,10 +367,10 @@ type down to individual MSIDs.
     - data/dp_pcad4/5min/DP_ROLL.h5
     - data/dp_pcad4/5min/DP_PITCH.h5
 
-    # Just 5-minute AACCCDPT
+    # Just 5-minute and daily AACCCDPT
     - data/pcad5eng/5min/colnames.pickle
     - data/pcad5eng/5min/AACCCDPT.h5
-    - data/acisdeahk/colnames.pickle
+    - data/pcad5eng/daily/AACCCDPT.h5
 ```
 
 #### Size of engineering archive content types
