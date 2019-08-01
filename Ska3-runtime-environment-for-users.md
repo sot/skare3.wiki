@@ -125,9 +125,15 @@ You could also use the short-form command line arguments:
 % conda create -c $ska3conda -n ska3 ska3-flight
 ```
 After you see the list of packages, accept, and see that the install finished.  Then you
-can get into the Ska3 environment (activate only works with bash at this, so you'll need to be in that shell to use this method)::
+can get into the Ska3 environment (activate only works with bash at this, so you'll need to be in that shell to use this method):
 ```
 % source activate ska3
+```
+
+For tcsh users, ska3-flight environment also has a csh launcher.  It will just need more path information.  So tcsh users could do something like this:
+
+```
+% source $HOME/miniconda3/envs/ska3/bin/ska_envs.csh
 ```
 
 It's done and now you have a `ska3` environment!  The name `ska3` is not magic, and you
