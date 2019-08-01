@@ -125,7 +125,7 @@ You could also use the short-form command line arguments:
 % conda create -c $ska3conda -n ska3 ska3-flight
 ```
 After you see the list of packages, accept, and see that the install finished.  Then you
-can get into the Ska3 environment:
+can get into the Ska3 environment (activate only works with bash at this, so you'll need to be in that shell to use this method)::
 ```
 % source activate ska3
 ```
