@@ -80,23 +80,23 @@ curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-MacOSX-x86_64.sh
 
 To install and maintain Ska3 environments there is a one-time configuration setup that is
 required.  This adds an environment variable `ska3conda` to your bash or csh environment
-to facilitate access to the Ska3 conda package repository via the `https://icxc.harvard.edu` 
+to facilitate access to the Ska3 conda package repository via the `https://icxc.cfa.harvard.edu` 
 server. To access this you must be on the HEAD network or SI VPN or OCC VPN.
 
 Add the following line to your bash or csh / tcsh initialization script (typically
 `~/.bash_profile` or `~/.bashrc` or `~/.cshrc`):
 ```
 # FOR csh / tcsh
-setenv ska3conda https://icxc.harvard.edu/aspect/ska3-conda
+setenv ska3conda https://icxc.cfa.harvard.edu/aspect/ska3-conda
 
 # For bash
-export ska3conda=https://icxc.harvard.edu/aspect/ska3-conda
+export ska3conda=https://icxc.cfa.harvard.edu/aspect/ska3-conda
 ```
 
 With this in place, all `conda` commands where you need access to the Ska3 conda
 package repository should be done with `conda <cmd> --channel $ska3conda ..`.
 
-As an alternative you can put the `https://icxc.harvard.edu/aspect/ska3-conda`
+As an alternative you can put the `https://icxc.cfa.harvard.edu/aspect/ska3-conda`
 URL into your `.condarc` channels list.  The downside here is that this applies
 globally (whether or not you are in a Ska3 environment), and `conda` can hang unexpectedly
 on that URL if `https://icxc` is not accessible.
@@ -107,8 +107,8 @@ Note that if your goal is to make a Ska3 environment on CentOS5, 6 or 7 that is 
 
 ```
 channels:
-  - https://icxc.harvard.edu/aspect/ska3-conda/
-  - https://icxc.harvard.edu/aspect/ska3-conda/core-pkg-repo/
+  - https://icxc.cfa.harvard.edu/aspect/ska3-conda/
+  - https://icxc.cfa.harvard.edu/aspect/ska3-conda/core-pkg-repo/
 ```
 
 If using this method with the explicit list of repositories in `.condarc., the `--channel $ska3conda` or `-c $ska3conda` would be omitted from the `conda create` commands below.
