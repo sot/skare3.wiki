@@ -35,17 +35,23 @@ summarized below, with further details to be added.
   - Integration functional tests as needed
 - In rare cases confirm the conda build process by making an RC tag like `3.4.2rc1` on the branch, then [build local conda package](#building-locally), conda install to a test Ska and repeat testing as needed. 
 - Seek approval to install from controlling authority (if needed)
-- Merge to master and tag release
-- Make a PR on the `ska3-flight` metapackage to update the version accordingly.  DO NOT MERGE.
+- Merge to master
+- Open an issue in skare3 indicating that the package has changes that should go in an upcoming weekly release.
+- Update the issue to indicate the PRs that will be in the anticipated release, and other text that will go into the release notes for the package when released.  (if the change was low priority, the issue may be revisited and "collect" subsequent PRs for a larger release.
 
 #### Ska3 conda build maintainer process
 
-- Build conda packages for open updates reflected by open PRs (intended for this release) for linux (also linux32 if required for Matlab) and Mac.
-- Merge open package update PRs to master.
-- Update the `ska3-flight` version (quick PR via github).
+- Review the skare3 issues with the "Package Update" tag and coordinate with developers to see which are ready for release.
+- Cut a release or have package developer do so for any that should go in the current weekly update
+- Build conda packages for open updates.
+- Make PRs against skare3 metapackages as needed to (ska3-flight, ska3-core, ska3-matlab) to support the release
+- Review PRs internally as needed.
+- Merge PRs
 - Make an updated version of the `ska3-flight` package and install to the **test** channel web distribution directory (if needed), NOT flight.
+   - This process is to copy the package into the test channel and update the conda index.
 - Get approval on the `ska3-flight` skare3 update(s) at LR board or controlling authority.
 - Install updated `ska3-flight` package to **flight** ska3conda repository.
+   - This process is to copy the package into the flight channel and update the conda index.
 - Install the updated package with `conda update ska3-flight` into the production environments.
 - Sanity check testing, e.g. run package unit tests from IPython.  If this fails then start over and issue a bug fix release.  This will most likely have revealed some process error that needs to be corrected or prevented in the future.
 - Notify community as needed
@@ -199,7 +205,7 @@ corresponding to a file directory of `/proj/sot/ska/www/ASPECT_ICXC/ska3-conda`.
 
 #### Linux
 
-For production linux builds, do the following (still as user `aca` on `unagi`):
+For production linux builds, do the following (still as user `aca` on `presto`):
 ```
 # Get into ska3_builder environment if not already there
 
