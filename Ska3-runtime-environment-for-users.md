@@ -137,12 +137,13 @@ again.
 
 ### Addendum for tcsh users
 
-For tcsh users, ska3-flight environment also has a csh launcher.  It will just need more path information.  So tcsh users could do something like this:
+For tcsh users, the version of `activate` does not work.  However, very limited setup is required for a conda environment to work.  It really just needs to be first in PATH and the SKA environment variable needs to be set (see the Ska data section below for actually getting ska data into the SKA/data directory)
 
 ```
-% source $HOME/miniconda3/envs/ska3/bin/ska_envs.csh
+% setenv PATH ${HOME}/miniconda3/envs/ska3/bin:${PATH}
+% setenv SKA ${HOME}/ska
 ```
-Sourcing directly into the ska3 conda env that you've made is also not quite as flexible as using `source activate ska3` as you do not have the option to use `source deactivate` (also bash only) to get back out of it.
+Note that if you are using tcsh and manually setting PATH, that you do not have the convenient bash option to use `source deactivate` to get out of the the conda environment.
 
 
 ## Testing Ska3
