@@ -137,13 +137,14 @@ again.
 
 ### Addendum for tcsh users
 
-For tcsh users, the version of `activate` does not work.  However, very limited setup is required for a conda environment to work.  It really just needs to be first in PATH and the SKA environment variable needs to be set (see the Ska data section below for actually getting ska data into the SKA/data directory)
+tcsh is not supported as a shell for working with the ska3 conda environment.  `activate` does not work to switch into the environment and `conda list` and `conda install` may try to list and install into the root environment instead of the ska3 env that has been created.
+
+For some limited and unsupported functionality, tcsh users may just add the ska3 conda env appropriately in PATH and the SKA environment variable needs to be set (see the Ska data section below for actually getting ska data into the SKA/data directory).
 
 ```
 % setenv PATH ${HOME}/miniconda3/envs/ska3/bin:${PATH}
 % setenv SKA ${HOME}/ska
 ```
-Note that if you are using tcsh and manually setting PATH, that you do not have the convenient bash option to use `source deactivate` to get out of the the conda environment.
 
 
 ## Testing Ska3
