@@ -14,30 +14,39 @@ summarized below, with further details to be added.
 
 #### Package developer process
 
-- Develop PR(s), make sure tests are passing on local development platform
-- Get code review
-- Do unit and functional tests within git repo on supported platforms, specifically:
-  - Mac High Sierra using ska3-flight (or possibly `ska3/test` if other 
-    package dependencies are involved).
-  - HEAD linux-64 using ska3-flight (or possibly `ska3/test`)
-  - GRETA linux-32 using ska3-matlab.  This should be done using `/proj/sot/ska3/matlab32/test`, which
-    represents either the current MATLAB environment or the pending one for the next promotion.
-- If warranted do system integration testing, as shown in the example for `xija`:
-  - Create a test env and install the package using pip:
-    ```
-    conda create -n test-ska ska3-flight
-    source activate test-ska
-    conda uninstall --force xija
-    cd ~/git/xija
-    pip install --no-deps --verbose --no-binary :all: --no-index .  # add --egg for namespace package
-    ```
-  - Run ska_testr
-  - Integration functional tests as needed
-- In rare cases confirm the conda build process by making an RC tag like `3.4.2rc1` on the branch, then [build local conda package](#building-locally), conda install to a test Ska and repeat testing as needed. 
-- Seek approval to install from controlling authority (if needed)
-- Merge to master
-- Open an issue in skare3 indicating that the package has changes that should go in an upcoming weekly release.
-- Update the issue to indicate the PRs that will be in the anticipated release, and other text that will go into the release notes for the package when released.  (if the change was low priority, the issue may be revisited and "collect" subsequent PRs for a larger release.
+1. Develop PR(s), make sure tests are passing on local development platform
+1. Get code review
+1. Do unit and functional tests within git repo on supported platforms, specifically:
+   1. Mac High Sierra using ska3-flight (or possibly `ska3/test` if other 
+     package dependencies are involved).
+   1. HEAD linux-64 using ska3-flight (or possibly `ska3/test`)
+   1. GRETA linux-32 using ska3-matlab.  This should be done using `/proj/sot/ska3/matlab32/test`, which
+     represents either the current MATLAB environment or the pending one for the next promotion.
+1. If warranted do system integration testing, as shown in the example for `xija`:
+   1. Create a test env and install the package using pip:
+      ```
+      conda create -n test-ska ska3-flight
+      source activate test-ska
+      conda uninstall --force xija
+      cd ~/git/xija
+      pip install --no-deps --verbose --no-binary :all: --no-index .  # add --egg for namespace package
+      ```
+   1. Run ska_testr
+   1. Integration functional tests as needed
+1. In rare cases confirm the conda build process by making an RC tag like `3.4.2rc1` on the branch, then [build local conda package](#building-locally), conda install to a test Ska and repeat testing as needed. 
+1. Seek approval to install from controlling authority (if needed)
+1. Merge to master
+1. If necessary, do a quick PR to update the package version number.  This is required if the current
+  version in the code is the same as the last release tag.
+1. Open an issue in skare3 indicating that the package has changes that should go in an upcoming weekly release.
+   1. Tag with `Package` and one or both of `Flight` and `MATLAB`
+   1. If this is targeted for a release milestone then tag as such.
+   1. Update the issue to indicate the PRs that will be in the anticipated release, and other text that will go into the release notes for the package when released.  If the change was low priority, the issue may be revisited and "collect" subsequent PRs for a larger release.  Use:
+      ```
+      git log <last_release_tag>...HEAD --merges --format="%s ::: %b"   \
+        | sed "s/Merge pull request //"   \
+        | sed 's/from .* :://'   | tail -r 
+      ```
 
 #### Ska3 conda build maintainer process
 
