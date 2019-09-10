@@ -41,7 +41,7 @@ summarized below, with further details to be added.
 1. Open an issue in skare3 indicating that the package has changes that should go in an upcoming weekly release.
    1. Tag with `Package` and one or both of `Flight` and `MATLAB`
    1. If this is targeted for a release milestone then tag as such.
-   1. Update the issue to indicate the PRs that will be in the anticipated release, and other text that will go into the release notes for the package when released.  If the change was low priority, the issue may be revisited and "collect" subsequent PRs for a larger release.  Use:
+   1. Update the issue to indicate the PRs that will be in the anticipated release, and other text that will go into the release notes for the package when released.  If the change was low priority, the issue may be revisited and "collect" subsequent PRs for a larger release.  Use (replace 'tail -r' with 'tac' on Linux):
       ```
       git log <last_release_tag>...HEAD --merges --format="%s ::: %b"   \
         | sed "s/Merge pull request //"   \
