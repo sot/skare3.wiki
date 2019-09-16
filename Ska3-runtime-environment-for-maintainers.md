@@ -154,7 +154,7 @@ After ssh is set up get into the appropriate conda environment for building (if 
 ```
 export PATH=/export/aca/ska3/bin:$PATH
 ```
-as the aca user on presto.  
+as the aca user on presto (also set as ska3build alias if working in .cshrc)  
 
 For 32 bit builds for matlab build as the aca user on quango and set path
 ```
@@ -237,14 +237,6 @@ export PATH=/disk1/telmon/conda/bin:$PATH
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/osx-64/
 ```
 
-#### GRETA syncing (if required)
-On the GRETA network, if there is no access to `icxc` then it will be necessary
-to sync the conda packages to a local repository.  Note that this syncs from the
-web-accessible directory (not the original build directories) in order to exactly
-replicate what happens using the normal `https://icxc` URL.
-```
-rsync -av aca@ccosmos:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/ /proj/sot/ska3/conda-builds/
-```
 
 #### Sherpa package (linux and MacOSX)
 
