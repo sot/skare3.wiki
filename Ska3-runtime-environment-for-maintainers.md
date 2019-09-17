@@ -226,6 +226,16 @@ rsync -ruv ${build_root}/builds/noarch/ \
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/noarch/
 ```
 
+For the test channel one would us
+```
+rsync -ruv ${build_root}/builds/linux-64/ \
+          /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/linux-64/
+conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/linux-64/
+rsync -ruv ${build_root}/builds/noarch/ \
+          /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/noarch/
+conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/noarch/
+```
+
 #### MacOSX
 
 For production MacOSX builds, after building the packages as the aca user on the zero system, sync back to the HEAD LAN as  as the aca user on the zero system:
