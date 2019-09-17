@@ -226,7 +226,7 @@ rsync -ruv ${build_root}/builds/noarch/ \
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/noarch/
 ```
 
-For the test channel one would us
+For the test channel one would use
 ```
 rsync -ruv ${build_root}/builds/linux-64/ \
           /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/linux-64/
@@ -247,7 +247,15 @@ export PATH=/disk1/telmon/conda/bin:$PATH
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/osx-64/
 ```
 
+For the test channel one would use
 
+```
+ssh aca@unagi % can't be done from zero
+rsync -ruv aca@zero:/${build_root}/builds/osx-64/ \
+          /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/osx-64/
+export PATH=/disk1/telmon/conda/bin:$PATH
+conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/osx-64/
+```
 #### Sherpa package (linux and MacOSX)
 
 The sherpa conda packages are copied in to the `ska3-conda` channel and served as if they were ska packages.
