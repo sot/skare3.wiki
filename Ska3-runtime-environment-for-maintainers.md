@@ -310,6 +310,9 @@ Commit the `ska3-core` changes. Update `ska3-flight` with the new ska3-core vers
 
 ### Update
 Ideally, the actual update process should be very straightforward:
+
+First, notify the other maintainers that you are about to do the actual install (with email to aca@cfa).  Then
+
 ```
 # Get into the relevant environment as a user with required permissions
 # (i.e. "aca" for production Ska3 environments, user otherwise)
@@ -317,6 +320,8 @@ conda update ska3-flight  # or ska3-matlab or <package_name>
 ```
 This is predicated on `conda` doing the expected update to bring the
 environment in sync with the updated `ska3-flight` meta-package.
+
+Finally, for a ska3-flight update, notify chandracode and mpweekly about the update.
 
 ## Setting up a New Production Environment
 
