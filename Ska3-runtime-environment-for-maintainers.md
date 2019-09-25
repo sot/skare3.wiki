@@ -52,11 +52,13 @@ summarized below, with further details to be added.
 
 - Review the skare3 issues with the "Package Update" tag and coordinate with developers to see which are ready for release.
 - Cut a release or have package developer do so for any that should go in the current weekly update
-- Build conda packages for open updates.
 - Make PRs against skare3 metapackages as needed to (ska3-flight, ska3-core, ska3-matlab) to support the release
 - Review PRs internally as needed.
 - Merge PRs
-- Make an updated version of the `ska3-flight` package and install to the **test** channel web distribution directory (if needed), NOT flight.
+- Make a tag or release against skare3 master corresponding to a ska3-flight or ska3-matlab release
+- From that tag/release build conda (including `ska3-flight` or `ska3-matlab` package as needed)
+- Install updated individual packages to the repo except for `ska3-flight` or `ska3-matlab`
+- Install ska3-flight or ska3-matlab conda package to  **test** channel web distribution directory (if needed), NOT flight.
    - This process is to copy the package into the test channel and update the conda index.
 - Get approval on the `ska3-flight` skare3 update(s) at LR board or controlling authority.
 - Install updated `ska3-flight` package to **flight** ska3conda repository.
