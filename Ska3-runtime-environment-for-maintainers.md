@@ -56,7 +56,7 @@ summarized below, with further details to be added.
 - Review PRs internally as needed.
 - Merge PRs
 - Make a tag or release against skare3 master corresponding to a ska3-flight or ska3-matlab release
-- From that tag/release build conda (including `ska3-flight` or `ska3-matlab` package as needed)
+- From that tag/release [build](https://github.com/sot/skare3/wiki/Ska3-runtime-environment-for-maintainers#building-locally) conda (including `ska3-flight` or `ska3-matlab` package as needed)
 - Install updated individual packages to the repo except for `ska3-flight` or `ska3-matlab`
 - Install ska3-flight or ska3-matlab conda package to  **test** channel web distribution directory (if needed), NOT flight.
    - This process is to copy the package into the test channel and update the conda index.
