@@ -179,6 +179,7 @@ Then get in to the skare3 repo and do the build.  Clone if needed
 cd ~/git
 git clone git@github.com:sot/skare3
 ```
+Check out the skare3 packages at the release tag intended for the ska3-flight or ska3-matlab release.
 
 ```
 cd ~/git/skare3
