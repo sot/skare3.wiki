@@ -9,9 +9,10 @@ https://flight-manual.atom.io/
 - The `git` integration is quite good:
   - File staging / commit flow is good.
   - Very easy and convenient to pick hunks within a file
-  - Merge conflict resolution is very nice.
-- Typical usage is to get into a git repo and then do `atom .` or `atom <filename>`.
-- Find file (Cmd-p or ctrl-p) is the quick way to open files in a project rather than the Tree view.
+  - Merge conflict resolution during rebase is very nice.
+- Typical usage is to change dir into a git repo and then do `atom .` or `atom <filename>`.  Atom will remember projects like this and they can be opened from `File` => `Reopen Project` later.
+- Find file (Cmd-P or ctrl-P) is the quick way to open files in a project rather than finding in the Tree view.
+- When opening a file from Tree view you should usually *double-click* on it. Single click opens it in preview-mode so it will disappear the next time to you open a file.
 - Welcome Guide is good (`Help` => `Welcome Guide`)
 
 ## Installing Atom
