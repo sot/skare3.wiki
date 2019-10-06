@@ -1,3 +1,19 @@
+## Quickstart
+
+https://flight-manual.atom.io/
+
+## Hints
+
+- On Mac you may need to install the shell commands `atom` and `apm` via `Atom` => `Install Shell Commands`.
+- Package preferences are found via `Preferences` => `Packages`, not in the main `Packages` menu item.
+- The `git` integration is quite good:
+  - File staging / commit flow is good.
+  - Very easy and convenient to pick hunks within a file
+  - Merge conflict resolution is very nice.
+- Typical usage is to get into a git repo and then do `atom .` or `atom <filename>`.
+- Find file (Cmd-p or ctrl-p) is the quick way to open files in a project rather than the Tree view.
+- Welcome Guide is good (`Help` => `Welcome Guide`)
+
 ## Installing Atom
 
 On mac just do the usual download from the main Atom web site.  If there is an option
@@ -76,14 +92,3 @@ With those packages installed, update your Atom configuration via `Atom` => `Con
     showOnStartup: false
 ```
 
-## Quickstart hints
-
-- On Mac you may need to install the shell commands `atom` and `apm` via `Atom` => `Install Shell Commands`.
-- Package preferences are found via `Preferences` => `Packages`, not in the main `Packages` menu item.
-- The `git` integration is quite good:
-  - File staging / commit flow is good.
-  - Very easy and convenient to pick hunks within a file
-  - Merge conflict resolution is very nice.
-- Typical usage is to get into a git repo and then do `atom .` or `atom <filename>`.
-- Find file (Cmd-p or ctrl-p) is the quick way to open files in a project rather than the Tree view.
-- Welcome Guide is good (`Help` => `Welcome Guide`)
