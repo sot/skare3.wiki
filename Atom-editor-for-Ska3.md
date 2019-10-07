@@ -14,6 +14,7 @@ https://flight-manual.atom.io/
 - Find file (Cmd-P or ctrl-P) is the quick way to open files in a project rather than finding in the Tree view.
 - When opening a file from Tree view you should usually *double-click* on it. Single click opens it in preview-mode so it will disappear the next time to you open a file.
 - Welcome Guide is good (`Help` => `Welcome Guide`)
+- Don't forget to [set up your pycodestyle and flake8](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/SkaPython#Check_and_maintain_PEP8_and_flak)
 
 ## Installing Atom
 
