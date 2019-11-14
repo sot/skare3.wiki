@@ -52,14 +52,18 @@ summarized below, with further details to be added.
 
 1. Review the skare3 issues with the "Package Update" tag and coordinate with developers to see which are ready for release.
 1. Cut a release or have package developer do so for any that should go in the current weekly update
+1. If the package updates will require recipe changes, do those recipe updates first in new PRs, approve, merge to skare3 master.
+1. Build conda packages for the individual packages from the skare3 repository at 'master'
+1. Install conda individual packages to flight conda repository
+1. If needed, install packages to a test environment for conda integration testing
 1. Make PRs against skare3 metapackages as needed to (ska3-flight, ska3-core, ska3-matlab) to support the release
 1. Review PRs internally as needed.
 1. Merge PRs
-1. Make a tag or release against skare3 master corresponding to a ska3-flight or ska3-matlab release
-1. From that tag/release [build](https://github.com/sot/skare3/wiki/Ska3-runtime-environment-for-maintainers#building-locally) conda (including `ska3-flight` or `ska3-matlab` package as needed)
-1. Install updated individual packages to the repo except for `ska3-flight` or `ska3-matlab`
- Install ska3-flight or ska3-matlab conda package to  **test** channel web distribution directory (if needed), NOT flight.
+1. Build ska3-flight, ska3-core, or ska3-matlab metapackages
+1. Install ska3-flight or ska3-matlab packages to the 'test' channel repository
    1. This process is to copy the package into the test channel and update the conda index.
+1. Install any update of ska3-core metapackage to flight repository
+1. Make a tag or release against skare3 master corresponding to a ska3-flight or ska3-matlab release
 1. Get approval on the `ska3-flight` skare3 update(s) at LR board or controlling authority.
 1. Install updated `ska3-flight` package to **flight** ska3conda repository.
    1. This process is to copy the package into the flight channel and update the conda index.
