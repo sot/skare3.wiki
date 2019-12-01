@@ -488,6 +488,14 @@ kadi$ du -sh $SKA/data/eng_archive/data/*
 168M	/proj/sot/ska/data/eng_archive/data/thm3eng
 ```
 
+### Mission planning backstop and OR-lists
+
+```
+rsync -av --prune-empty-dirs --exclude='/*/*/*/' --include='*/' \
+ --include='???????/ofls?/*.backstop' --include='???????/ofls?/*.or' --exclude='*' \
+ kady:/data/mpcrit1/mplogs/2019/ $SKA/data/mpcrit1/mplogs/2019/
+```
+
 ## Maintaining Ska3 runtime environment
 
 Maintaining your environment is straightforward.  When there is a new release (or
