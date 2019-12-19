@@ -19,7 +19,7 @@
 
 ## SCM single-source changes
 
-This is the list of all packages. 
+This is the list of all packages. Packages in bold are the ones I propose as representatives for review.
 * **ska_helpers** (scm helper function)
 * **skare3** (conda packaging)
 * **eng_archive** (needs rebase)
