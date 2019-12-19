@@ -14,6 +14,8 @@
 * Kadi update Django to 2.2
 * Shiny branch
 * MATLAB 2019_210
+   * ska3-matlab is in freeze for this release with the pkgs in #222
+   * currently planned for FDB on 23-Jan-2020
 * Native namespaces
 
 
