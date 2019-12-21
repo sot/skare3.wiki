@@ -1,4 +1,4 @@
-* SCM single-source version
+* SCM single-source version [(This is the main issue in skare3)](https://github.com/sot/skare3/issues/240)
   * Modify all setup.py, remove all version.py in ska3-flight packages (done pending testing)
   * create git branches for all (done pending testing)
   * Modify skare3 to propagate version all the way into conda environment (done pending testing)
