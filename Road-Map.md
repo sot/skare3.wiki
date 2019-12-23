@@ -8,7 +8,7 @@
     * Check all versions (conda, __version__) make sense (done)
     * any other test required?
   * Review and merging
-    * all packages will have their own PR (should be up on Friday 12/19/2019, Javier will provide a list below)
+    * all packages will have their own PR ([see list below](#scm-single-source-changes))
     * Representative packages can be reviewed in detail ([see list below](#scm-single-source-changes))
     * Javier will merge the rest based on that review.
 * Kadi update Django to 2.2
