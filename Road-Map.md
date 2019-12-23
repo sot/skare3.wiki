@@ -4,9 +4,11 @@
   * Modify skare3 to propagate version all the way into conda environment (done pending testing)
   * build all conda packages (almost done pending testing, packages will be in /proj/sot/ska/jgonzalez/scm_versions)
   * Tests:
-    * Run testr tests on HEAD (should be done on Friday 12/19/2019)
     * Check all versions (conda, __version__) make sense (done)
-    * any other test required?
+    * Run testr tests on HEAD
+      * For the purpose of testing, Quaternion's scm_version branch was rebased to current released version. The master was not passing tests.
+      * Ska.ParseCM and Ska.quatutils `test_unit_git.sh` fails.
+    * any other test required? documentation?
   * Review and merging
     * all packages will have their own PR ([see list below](#scm-single-source-changes))
     * Representative packages can be reviewed in detail ([see list below](#scm-single-source-changes))
