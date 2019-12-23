@@ -2,7 +2,7 @@
   * Modify all setup.py, remove all version.py in ska3-flight packages (done)
   * create git branches for all (done)
   * Modify skare3 to propagate version all the way into conda environment (done)
-  * build all conda packages (almost done pending testing, packages will be in /proj/sot/ska/jgonzalez/scm_versions)
+  * build all conda packages (done, test packages are in /proj/sot/ska/jgonzalez/scm_versions)
   * Tests:
     * Check all versions (conda, __version__) make sense (done)
     * Run testr tests on HEAD
