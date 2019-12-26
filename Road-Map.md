@@ -22,7 +22,9 @@
    * create `namespace_package` branches for all (see list below)
    * remove all Ska/__init__.py and Chandra/__init__.py files
    * build all conda packages
-   * test (testr SKA3_HEAD)
+   * test
+     * testr SKA3_HEAD
+     * other configurations?
    * review one representative case and merge.
 
 ## SCM single-source changes (and PRs)
