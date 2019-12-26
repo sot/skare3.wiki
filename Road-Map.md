@@ -18,13 +18,12 @@
 * MATLAB 2019_210
    * ska3-matlab is in freeze for this release with the pkgs in [#222](https://github.com/sot/skare3/pull/222)
    * currently planned for FDB on 23-Jan-2020
-* Native namespaces
-  * The procedure will be like with scm version and will be done as soon as the scm_version branches are merged:
-    * create `namespace_package` branches for all (see list below)
-    * remove all Ska/__init__.py and Chandra/__init__.py files
-    * build all conda packages
-    * test (testr SKA3_HEAD)
-    * review one representative case and merge.
+* Native namespaces. The procedure will be like with scm version and will be done as soon as the scm_version branches are merged:
+   * create `namespace_package` branches for all (see list below)
+   * remove all Ska/__init__.py and Chandra/__init__.py files
+   * build all conda packages
+   * test (testr SKA3_HEAD)
+   * review one representative case and merge.
 
 ## SCM single-source changes (and PRs)
 
