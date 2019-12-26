@@ -13,11 +13,6 @@
     * all packages will have their own PR ([see list below](#scm-single-source-changes))
     * Representative packages can be reviewed in detail ([see list below](#scm-single-source-changes))
     * Javier will merge the rest based on that review.
-* Kadi update Django to 2.2
-* Shiny branch
-* MATLAB 2019_210
-   * ska3-matlab is in freeze for this release with the pkgs in [#222](https://github.com/sot/skare3/pull/222)
-   * currently planned for FDB on 23-Jan-2020
 * Native namespaces. The procedure will be like with scm version and will be done as soon as the scm_version branches are merged:
    * create `namespace_package` branches for all (see list below)
    * remove all Ska/__init__.py and Chandra/__init__.py files
@@ -26,6 +21,11 @@
      * testr SKA3_HEAD
      * other configurations?
    * review one representative case and merge.
+* Kadi update Django to 2.2
+* Shiny branch
+* MATLAB 2019_210
+   * ska3-matlab is in freeze for this release with the pkgs in [#222](https://github.com/sot/skare3/pull/222)
+   * currently planned for FDB on 23-Jan-2020
 
 ## SCM single-source changes (and PRs)
 
