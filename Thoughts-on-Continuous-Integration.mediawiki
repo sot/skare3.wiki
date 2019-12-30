@@ -37,14 +37,16 @@ The current version has the following issues:
 | Github + custom ||
 * some on-premise (unit test, build, docs),
 * some hosted (integ. test)
+* docs included
 ||
 * Need to define how github interacts with on-premise solution,
 * no dashboard
 |-
 | Github ||
 * Simpler, almost no maintenance,
-*  not sure how it will be on MacOS
+* docs included
 ||
 * cost (anything above 2GB costs money)
 * skare3 builder image is 1.7 GB, full ska3-flight is 4GB
+* not sure how it will be on MacOS/Windows
 |}
