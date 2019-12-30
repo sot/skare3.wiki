@@ -18,13 +18,33 @@ The current version has the following issues:
 {|
 | - || Pros || Cons
 |- 
-| Custom || on-premises || Maintenance is involved (multiple crontabs, test platforms/nodes, etc)
+| Custom || * on-premises || * Maintenance is involved (multiple crontabs, test platforms/nodes, etc)
+* Need to regularly query github for news, establish a workflow, logging, etc. <br> (basically reinvent Jenkins)
 |-
-| Buildbot || on-premises, waterfall dashboard || Maintenance: need to maintain server and workers<br>
+| Buildbot ||
+* on-premises,
+* waterfall dashboard
+||
+* Maintenance: need to maintain server and workers
 |-
-| Jenkins || on-premises, Easily configurable and customizable || need to maintain server and workers,<br>workers for arbitrary platforms possible
+| Jenkins ||
+* on-premises,
+* Easily configurable and customizable
+||
+* Need to maintain server and workers,
+* workers for arbitrary platforms possible
 |- 
-| Github + custom || some on-premise (unit test, build, docs),<br> some hosted (integ. test) || Need to define how github interacts with on-premise solution,<br> no dashboard
+| Github + custom ||
+* some on-premise (unit test, build, docs),
+* some hosted (integ. test)
+||
+* Need to define how github interacts with on-premise solution,
+* no dashboard
 |-
-| Github || Simpler, almost no maintenance, <br> not sure how it will be on MacOS || cost (anything above 2GB costs money)<br> skare3 builder image is 1.7 GB, full ska3-flight is 4GB
+| Github ||
+* Simpler, almost no maintenance,
+*  not sure how it will be on MacOS
+||
+* cost (anything above 2GB costs money)
+* skare3 builder image is 1.7 GB, full ska3-flight is 4GB
 |}
