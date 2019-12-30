@@ -2,7 +2,7 @@ The "pedestrian" way of doing continuous integration CI would be to have cron jo
 
 == Using Github ==
 
-What I am trying to do is to offload as much of that work to Github. I started trying to use Github actions and docker for continuous integration. The proof of concept is here: https://github.com/sot/ska_pkg_builder_action. This uses a CentOS 5 docker image for building a specific package after every push. It uses the Conda channels in http://cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda-test
+What I am trying to do is to offload as much of that work to Github. I started trying to use Github actions and docker for continuous integration. The proof of concept is here: https://github.com/sot/ska_pkg_builder_action. This uses a CentOS 5 docker image for building a specific ska3 Conda package. It uses the Conda channels in http://cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda-test
 
 The current version has the following issues:
 * Github action needs to be public to access multiple repositories
