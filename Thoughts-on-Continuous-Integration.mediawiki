@@ -1,4 +1,4 @@
-The "pedestrian" way of doing continuous integration CI would be to have cron jobs in several machines, which continuously check the repositories (or handle a signal from a Github action) to trigger the tests and builds of individual conda packages, build documentation, and copy the resulting files in a central repository.
+The "pedestrian" way of doing continuous integration CI would be to have cron jobs in several machines, which continuously check the repositories (or handle a signal from a Github action) to trigger the tests and builds of individual conda packages, build documentation, and copy the resulting files in a central repository. However, there are multiple tools to make our lives easier.
 
 == Using Github ==
 
