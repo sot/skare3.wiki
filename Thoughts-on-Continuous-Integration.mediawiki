@@ -46,6 +46,7 @@ The current version has the following issues:
 | Github self-hosted ||
 * Integrated with Github
 ||
+* Need to maintain workers
 * [https://help.github.com/en/actions/automating-your-workflow-with-github-actions/about-self-hosted-runners#self-hosted-runner-security-with-public-repositories Security issues in public repositories]
 |-
 | Github ||
