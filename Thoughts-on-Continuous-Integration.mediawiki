@@ -30,9 +30,10 @@ The current version has the following issues:
 | Jenkins ||
 * on-premises,
 * Easily configurable and customizable
+* workers for arbitrary platforms possible
 ||
 * Need to maintain server and workers,
-* workers for arbitrary platforms possible
+* server and workers need Java
 |- 
 | Github + custom ||
 * some on-premise (unit test, build, docs),
@@ -41,6 +42,11 @@ The current version has the following issues:
 ||
 * Need to define how github interacts with on-premise solution,
 * no dashboard
+|-
+| Github self-hosted ||
+* Integrated with Github
+||
+* [https://help.github.com/en/actions/automating-your-workflow-with-github-actions/about-self-hosted-runners#self-hosted-runner-security-with-public-repositories Security issues in public repositories]
 |-
 | Github ||
 * Simpler, almost no maintenance,
