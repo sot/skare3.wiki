@@ -17,7 +17,7 @@ The current version has the following issues:
 
 One of our issues is to share the output from github actions (or any automated build) and the workers downstream. As mentioned above, github action's artifacts are pretty useless right now. One option is to use Google drive, in which case the main issue is [https://cloud.google.com/docs/authentication/getting-started authentication]. There are two options:
 * Install Google drive in the virtual machine running the CI
-* Use [https://cloud.google.com/apis Google's Cloud Platform API]
+* Use [https://cloud.google.com/apis Google's Cloud Platform API] or [https://developers.google.com/drive/api/v3/about-sdk Google Drive API]
 
 To do the later, I did the following:
 * created a project called "cxc-ska3-ci" on Google Cloud Platform.
