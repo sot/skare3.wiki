@@ -13,6 +13,19 @@ The current version has the following issues:
 * And how does testing proceed after that?
 * The same setup could be used for testing, but then one needs a full ska3-flight image, which is ~4GB in size.
 
+== Using Google Drive ==
+
+One of our issues is to share the output from github actions (or any automated build) and the workers downstream. As mentioned above, github action's artifacts are pretty useless right now. One option is to use Google drive, in which case the main issue is [https://cloud.google.com/docs/authentication/getting-started authentication]. There are two options:
+* Install Google drive in the virtual machine running the CI
+* Use [https://cloud.google.com/apis Google's Cloud Platform API]
+
+To do the later, I did the following:
+* created a project called "cxc-ska3-ci" on Google Cloud Platform.
+* created a service account "ska-builder" within the project
+* created a folder within my own Google drive
+* shared the folder with the service account. NOTE: I created the project within the "cfa.harvard.edu" organization, and used "cfa.harvard.edu" as the location. Still, when I shared the folder with the service account, I got the following message:
+<blockquote>You are sharing to ska-builder@cxc-ska3-ci.iam.gserviceaccount.com who is not in the G Suite organization that this item belongs to</blockquote>
+
 == Options for Continuous Integration ==
 
 {|
