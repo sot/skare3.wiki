@@ -19,7 +19,7 @@ The current version has the following issues:
 | - || Pros || Cons
 |- 
 | Custom || * on-premises || * Maintenance is involved (multiple crontabs, test platforms/nodes, etc)
-* Need to regularly query github for news, establish a workflow, logging, etc. <br> (basically reinvent Jenkins)
+* Need to regularly query github for news, establish a workflow, logging, dashboards, etc. <br> (basically reinvent Jenkins)
 |-
 | Buildbot ||
 * on-premises,
