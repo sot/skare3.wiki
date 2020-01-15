@@ -118,11 +118,11 @@ If using this method with the explicit list of repositories in `.condarc., the `
 Now you can install all the Ska3 packages and required dependencies to an environment 
 named `ska3`:
 ```
-% conda create --channel $ska3conda --name ska3 ska3-flight
+conda create --channel $ska3conda --channel $ska3conda/core-pkg-repo --name ska3 ska3-flight 
 ```
 You could also use the short-form command line arguments:
 ```
-% conda create -c $ska3conda -n ska3 ska3-flight
+% conda create -c $ska3conda -c $ska3conda/core-pkg-repo -n ska3 ska3-flight
 ```
 After you see the list of packages, accept, and see that the install finished.  Then you
 can get into the Ska3 environment (activate only works with bash at this time, so you'll need to be in that shell to use this method):
