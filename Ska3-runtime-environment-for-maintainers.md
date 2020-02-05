@@ -36,10 +36,9 @@ summarized below, with further details to be added.
 1. In rare cases confirm the conda build process by making an RC tag like `3.4.2rc1` on the branch, then [build local conda package](#building-locally), conda install to a test Ska and repeat testing as needed. 
 1. Seek approval to install from controlling authority (if needed)
 1. Merge to master
-1. If necessary, do a quick PR to update the package version number.  This is required if the current
-  version in the code is the same as the last release tag.
+1. If necessary, do a quick PR to update the package version number. NOTE: this should never be needed. Projects should be using setuptools_scm.
 1. Open an issue in skare3 indicating that the package has changes that should go in an upcoming release.
-   1. Tag with `Package` and one or both of `Flight` and `MATLAB`
+   1. Tag with `Package Update`
    1. If this is targeted for a release milestone then tag as such.
    1. If the package update is considered complete and ready for a release, then add a new release using the GitHub `Releases => Draft a new release` buttons.
    1. Update the issue to indicate the PRs that will be in the anticipated release, or link to a release tag with the same info, and other text that will go into the release notes for the package when released.  If the change was low priority, the issue may be revisited to "collect" subsequent PRs for a larger release.  Use (replace 'tail -r' with 'tac' on Linux):
@@ -51,8 +50,7 @@ summarized below, with further details to be added.
 
 #### Ska3 conda build maintainer process
 
-1. Review the skare3 issues with the "Package Update" tag and coordinate with developers to see which are ready for release.
-1. Cut a release or have package developer do so for any that should go in the current weekly update
+1. Review the skare3 issues with the `Package Update` tag and coordinate with developers to see which are ready for release.
 1. If the package updates will require recipe changes, do those recipe updates first in new PRs, approve, merge to skare3 master.
 1. Build conda packages for the individual packages from the skare3 repository at 'master'
 1. Install conda individual packages to flight conda repository
@@ -95,7 +93,7 @@ authority, merged to master, and tagged on GitHub.
 The skare3 build system also includes several recipes for conda metapackages. The `ska3-flight`
 metapackage is one such package.  If an individual Python module package update being reviewed or is ready to be installed in the flight environment, say on the `annie` package, for example, then there is also a required step to make and receive approval for a pull request to change the meta.yaml file in the `ska3-flight` recipe within `skare3` to reflect the new `annie` version and to increment the version of the `ska3-flight` metapackage itself.  After that PR is merged, one would need to use the ska3_builder process (below) build both the `annie` conda package and the `ska3-flight` conda package.  
 
-An update to a core package in the `ska3-core` metapackage requires an increment of the version of `ska3-core`, and update to the `ska3-core` entry in `ska3-flight`, an increment in the `ska3-flight` metapackage version, and a rebuild of both the `ska3-core` and `ska3-flight` metapakages.
+An update to a core package in the `ska3-core` metapackage requires an increment of the version of `ska3-core`, and update to the `ska3-core` entry in `ska3-flight`, an increment in the `ska3-flight` metapackage version, and a rebuild of both the `ska3-core` and `ska3-flight` metapackages.
 
 ### Setting up build environments
 
