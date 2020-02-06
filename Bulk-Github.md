@@ -57,6 +57,95 @@ Changes to be committed:
 	new file:   .github/workflows/release.yml
 ```
 
+# Bulk releases
+
+```python
+import json
+import re
+from jinja2 import Environment, PackageLoader, select_autoescape
+from skare3_tools.github import Repository
+
+env = Environment(
+    loader=PackageLoader('skare3_tools', 'templates'),
+    autoescape=select_autoescape(['html', 'xml'])
+)
+template = env.get_template('merge_msg.tpl')
+
+packages = [
+    ('acis_taco', 'minor', 'Relevant change is PR#13'),
+    ('Quaternion', 'minor', ''),
+    ('xija', 'minor', 'Relevant change is PR#48'),
+    ('Ska.DBI', 'patch', ''),
+    ('Ska.File', 'patch', ''),
+    ('Ska.Matplotlib', 'patch', ''),
+    ('Ska.Numpy', 'patch', ''),
+    ('Ska.ParseCM', 'patch', ''),
+    ('Ska.Sun', 'patch', ''),
+    ('Ska.arc5gl', 'patch', ''),
+    ('Ska.astro', 'patch', ''),
+    ('Ska.ftp', 'patch', ''),
+    ('Ska.quatutil', 'patch', ''),
+    ('Ska.tdb', 'patch', ''),
+    ('acdc', 'patch', ''),
+    ('annie', 'patch', ''),
+    ('chandra_aca', 'patch', ''),
+    ('cmd_states', 'patch', ''),
+    ('cxotime', 'patch', ''),
+    ('hopper', 'patch', ''),
+    ('maude', 'patch', ''),
+    ('parse_cm', 'patch', ''),
+    ('proseco', 'patch', ''),
+    ('pyyaks', 'patch', ''),
+    ('ska_path', 'patch', ''),
+    ('starcheck', 'patch', ''),
+    ('tables3_api', 'patch', ''),
+    ('testr', 'patch', '')
+    ]
+
+with open('repository_info.json', 'r') as f:
+    package_info = sorted(json.load(f), key=lambda p: p['name'])
+    package_info = {p['name']:p for p in package_info}
+
+
+def bump(version, level):
+    # a function to bump the version
+    m = re.match('(?P<major>[0-9]+)\.(?P<minor>[0-9]+)(\.(?P<patch>[0-9]+))?', version)
+    version = {k:(int(v) if v else 0) for k,v in m.groupdict().items()}
+    version[level] +=1
+    if level == 'major':
+        version['minor'] = 0
+        version['patch'] = 0
+    if level == 'minor':
+        version['patch'] = 0
+    return '{major}.{minor}.{patch}'.format(**version)
+
+# this loop iterates over packages, printing old version, new version and release description
+skare3_repo = Repository('sot', 'skare3')
+for package, level, comments in packages:
+    if package not in package_info:
+        continue
+    package = package_info[package]
+    version = bump(package['last_tag'], level)
+    body = template.render(version=version, package=package, comments=comments)
+    print('='*120)
+    print(f'{package["name"]}: {package["last_tag"]} -> {version}')
+    print(body)
+    # this is a prompt so I sign off one by one
+    while True:
+        ok = input('ok? y/n [y]')
+        ok = ok.strip().lower()
+        if ok == '':
+            ok = 'y'
+        if ok in ['y', 'n']:
+            ok = True if ok == 'y' else False
+            break
+    if ok:
+        # create a skare3 issue
+        skare3_repo.issues.create(title=f'Update {package["name"]} to {version}', body=body, labels=['Package update'])
+        # create the release
+        Repository(package["owner"], package["name"]).releases.create(tag_name=version, name=f'Release {version}', body=body)
+
+```
 
 # example secrets file
 ```
