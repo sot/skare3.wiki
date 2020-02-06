@@ -1,8 +1,8 @@
 - [Making Changes](#making-changes)
-- [skare3-bulk](#skare3-bulk)
 - [Pull Requests](#pull-requests)
 - [Dealing with secrets](#dealing-with-secrets)
 - [Creating releases](#creating-releases)
+- [skare3-bulk](#skare3-bulk)
 
 # Making Changes
 
@@ -13,7 +13,7 @@ Chandra.Time
 Quaternion
 ```
 
-The following lines clone the repositories and make the changes. The `skare3-bulk` script is basically the same as the `for` loop.
+The following lines clone the repositories and make the changes. The [skare3-bulk](#skare3-bulk) script is basically the same as a `for` loop, nothing fancy.
 ```bash
 for p in `cat git_repositories`; do echo $p; git clone git@github.com:sot/${p}.git; done;
 for p in `cat git_repositories`; do mkdir -p $p/.github/workflows; done;
@@ -25,53 +25,12 @@ skare3-bulk git ci . -m 'added workflows'
 skare3-bulk git push --set-upstream origin auto_build
 ```
 
-# skare3-bulk
-
-I use skare3-bulk interactively (I did not run the previous lines in a script, I did it one by one). For example, this is how I check the status of the repositories:
-```bash
-(ska3) javierg auto_build $ skare3-bulk git status
-
-
-Chandra.Maneuver
-----------------
-On branch master
-Your branch is up-to-date with 'origin/master'.
-Changes to be committed:
-  (use "git reset HEAD <file>..." to unstage)
-
-	new file:   .github/workflows/build.yml
-	new file:   .github/workflows/release.yml
-
-
-
-Chandra.Time
-------------
-On branch master
-Your branch is up-to-date with 'origin/master'.
-Changes to be committed:
-  (use "git reset HEAD <file>..." to unstage)
-
-	new file:   .github/workflows/build.yml
-	new file:   .github/workflows/release.yml
-
-
-
-Quaternion
-----------
-On branch master
-Your branch is up-to-date with 'origin/master'.
-Changes to be committed:
-  (use "git reset HEAD <file>..." to unstage)
-
-	new file:   .github/workflows/build.yml
-	new file:   .github/workflows/release.yml
-```
-
 # Pull Requests
 
 and this creates and merges the pull requests (this or some custom python script): 
 ```bash
-for p in `cat git_repositories`; do skare3-create-pr --user javierggt --repository sot/${p} --title 'Setting up automated builds' --head auto_build --base master --body 'not much to say'; done;
+skare3-create-issue --user javierggt --repository sot/skare3 --title 'Add github actions to ska packages' --body 'As the title says: we will be adding automated actions to ska packages, and this is the uber-issue'
+for p in `cat git_repositories`; do skare3-create-pr --user javierggt --repository sot/${p} --title 'Setting up automated builds' --head auto_build --base master --body 'This PR implements what is described in sot/skare3/issues/295'; done;
 for p in `cat git_repositories`; do skare3-merge-pr --user javierggt --repository sot/${p} --head sot:auto_build; done;
 ```
 
@@ -222,4 +181,46 @@ GDRIVE_CREDENTIALS: {
   "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
   "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/..."
 }
+```
+
+# skare3-bulk
+
+I use skare3-bulk interactively (I did not run the previous lines in a script, I did it one by one). For example, this is how I check the status of the repositories:
+```bash
+(ska3) javierg auto_build $ skare3-bulk git status
+
+
+Chandra.Maneuver
+----------------
+On branch master
+Your branch is up-to-date with 'origin/master'.
+Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
+
+	new file:   .github/workflows/build.yml
+	new file:   .github/workflows/release.yml
+
+
+
+Chandra.Time
+------------
+On branch master
+Your branch is up-to-date with 'origin/master'.
+Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
+
+	new file:   .github/workflows/build.yml
+	new file:   .github/workflows/release.yml
+
+
+
+Quaternion
+----------
+On branch master
+Your branch is up-to-date with 'origin/master'.
+Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
+
+	new file:   .github/workflows/build.yml
+	new file:   .github/workflows/release.yml
 ```
