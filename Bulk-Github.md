@@ -1,3 +1,10 @@
+- [Making Changes](#making-changes)
+- [Pull Requests](#pull-requests)
+- [Dealing with secrets](#dealing-with-secrets)
+- [Creating releases](#creating-releases)
+
+# Making Changes
+
 This is an example of how I dealt with many repositories at the same time. Honestly, each time I have done something different, so this is just an example. Some times I used more or less python/bash. In all cases, I first created a file called `git_repositories` that looks like this (but with more lines):
 ```
 Chandra.Maneuver
@@ -16,6 +23,9 @@ skare3-bulk git co -b auto_build
 skare3-bulk git ci . -m 'added workflows'
 skare3-bulk git push --set-upstream origin auto_build
 ```
+
+# Pull Requests
+
 and this creates and merges the pull requests (this or some custom python script): 
 ```bash
 for p in `cat git_repositories`; do skare3-create-pr --user javierggt --repository sot/${p} --title 'Setting up automated builds' --head auto_build --base master --body 'not much to say'; done;
