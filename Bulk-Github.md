@@ -1,4 +1,4 @@
-This is an example of how I dealt with many repositories at the same time. I first create a file called `git_repositories` that looks like this (but with many more):
+This is an example of how I dealt with many repositories at the same time. Honestly, each time I have done something different, so this is just an example. Some times I used more or less python/bash. In all cases, I first created a file called `git_repositories` that looks like this (but with more lines):
 ```
 Chandra.Maneuver
 Chandra.Time
@@ -16,13 +16,13 @@ skare3-bulk git co -b auto_build
 skare3-bulk git ci . -m 'added workflows'
 skare3-bulk git push --set-upstream origin auto_build
 ```
-and this creates and merges the pull requests: 
+and this creates and merges the pull requests (this or some custom python script): 
 ```bash
 for p in `cat git_repositories`; do skare3-create-pr --user javierggt --repository sot/${p} --title 'Setting up automated builds' --head auto_build --base master --body 'not much to say'; done;
 for p in `cat git_repositories`; do skare3-merge-pr --user javierggt --repository sot/${p} --head sot:auto_build; done;
 ```
 
-I use skare-bulk interactively (I did not run the previous lines in a script, I did it one by one). For example, this is how I check the status of the repositories:
+I use skare3-bulk interactively (I did not run the previous lines in a script, I did it one by one). For example, this is how I check the status of the repositories:
 ```bash
 (ska3) javierg crap $ skare3-bulk git status
 
@@ -162,11 +162,38 @@ for package, level, comments in packages:
 
 ```
 
-# example secrets file
+# Dealing with secrets
+
+Github does not provide an API to add/remove secrets. I wrote a script that uses selenium to do it. With this script I can do:
+```bash
+repositories=`awk '{print "sot/"$1}' git_repositories`
+skare3-add-secrets --user javierggt $repositories
 ```
+
+## example secrets files
+```javascript
+{
+  "GIT_PASSWORD": "password1",
+  "PASSWORD": "password2",
+  "GDRIVE_CREDENTIALS": {
+    "type": "service_account",
+    "project_id": "project name",
+    "private_key_id": "private key",
+    "private_key": "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n",
+    "client_email": "ska-builder@...",
+    "client_id": "234239487234986",
+    "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+    "token_uri": "https://oauth2.googleapis.com/token",
+    "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+    "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/..."
+  }
+}
+```
+
+```yaml
 GIT_PASSWORD: password1
-CONDA_PASSWORD: password2
-GOOGLE_DRIVE_CREDENTIALS: {
+PASSWORD: password2
+GDRIVE_CREDENTIALS: {
   "type": "service_account",
   "project_id": "project name",
   "private_key_id": "private key",
