@@ -170,7 +170,10 @@ repositories=`awk '{print "sot/"$1}' git_repositories`
 skare3-add-secrets --user javierggt $repositories
 ```
 
+The previous line assumes that there is a file called `secrets.json` or `secrets.yaml` in the same directory. This file name can be given in the command line.
+
 ## example secrets files
+JSON:
 ```javascript
 {
   "GIT_PASSWORD": "password1",
@@ -190,6 +193,7 @@ skare3-add-secrets --user javierggt $repositories
 }
 ```
 
+YAML:
 ```yaml
 GIT_PASSWORD: password1
 PASSWORD: password2
