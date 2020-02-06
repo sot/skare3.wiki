@@ -24,7 +24,7 @@ for p in `cat git_repositories`; do skare3-merge-pr --user javierggt --repositor
 
 I use skare3-bulk interactively (I did not run the previous lines in a script, I did it one by one). For example, this is how I check the status of the repositories:
 ```bash
-(ska3) javierg crap $ skare3-bulk git status
+(ska3) javierg auto_build $ skare3-bulk git status
 
 
 Chandra.Maneuver
