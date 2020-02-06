@@ -10,7 +10,6 @@ The following lines clone the repositories and make the changes. The `skare3-bul
 for p in `cat git_repositories`; do echo $p; git clone git@github.com:sot/${p}.git; done;
 for p in `cat git_repositories`; do mkdir -p $p/.github/workflows; done;
 for p in `cat git_repositories`; do cp build_linux.yml $p/.github/workflows/build.yml; done;
-for p in `cat git_repositories`; do cat build_mac.yml >> $p/.github/workflows/build.yml; done;
 for p in `cat git_repositories`; do cp release.yml $p/.github/workflows/; done;
 skare3-bulk git add .github
 skare3-bulk git co -b auto_build
