@@ -1,4 +1,5 @@
 - [Making Changes](#making-changes)
+- [skare3-bulk](#skare3-bulk)
 - [Pull Requests](#pull-requests)
 - [Dealing with secrets](#dealing-with-secrets)
 - [Creating releases](#creating-releases)
@@ -24,13 +25,7 @@ skare3-bulk git ci . -m 'added workflows'
 skare3-bulk git push --set-upstream origin auto_build
 ```
 
-# Pull Requests
-
-and this creates and merges the pull requests (this or some custom python script): 
-```bash
-for p in `cat git_repositories`; do skare3-create-pr --user javierggt --repository sot/${p} --title 'Setting up automated builds' --head auto_build --base master --body 'not much to say'; done;
-for p in `cat git_repositories`; do skare3-merge-pr --user javierggt --repository sot/${p} --head sot:auto_build; done;
-```
+# skare3-bulk
 
 I use skare3-bulk interactively (I did not run the previous lines in a script, I did it one by one). For example, this is how I check the status of the repositories:
 ```bash
@@ -70,6 +65,14 @@ Changes to be committed:
 
 	new file:   .github/workflows/build.yml
 	new file:   .github/workflows/release.yml
+```
+
+# Pull Requests
+
+and this creates and merges the pull requests (this or some custom python script): 
+```bash
+for p in `cat git_repositories`; do skare3-create-pr --user javierggt --repository sot/${p} --title 'Setting up automated builds' --head auto_build --base master --body 'not much to say'; done;
+for p in `cat git_repositories`; do skare3-merge-pr --user javierggt --repository sot/${p} --head sot:auto_build; done;
 ```
 
 # Creating releases
