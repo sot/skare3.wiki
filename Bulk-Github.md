@@ -17,7 +17,7 @@ skare3-bulk git ci . -m 'added workflows'
 skare3-bulk git push --set-upstream origin auto_build
 ```
 and this creates and merges the pull requests: 
-```python
+```bash
 skare3-bulk skare3-create-pr --user javierggt --repository sot/${p} --title 'Setting up automated builds' --head auto_build --base master --body 'not much to say'
 skare3-bulk skare3-merge-pr --user javierggt --repository sot/${p} --head sot:auto_build
 ```
