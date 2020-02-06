@@ -14,7 +14,12 @@ for p in `cat git_repositories`; do cp release.yml $p/.github/workflows/; done;
 skare3-bulk git add .github
 skare3-bulk git co -b auto_build
 skare3-bulk git ci . -m 'added workflows'
-git push --set-upstream origin auto_build
+skare3-bulk git push --set-upstream origin auto_build
+```
+and this creates and merges the pull requests: 
+```python
+skare3-bulk skare3-create-pr --user javierggt --repository sot/${p} --title 'Setting up automated builds' --head auto_build --base master --body 'not much to say'
+skare3-bulk skare3-merge-pr --user javierggt --repository sot/${p} --head sot:auto_build
 ```
 
 I use skare-bulk interactively (I did not run the previous lines in a script, I did it one by one). For example, this is how I check the status of the repositories:
@@ -57,7 +62,17 @@ Changes to be committed:
 	new file:   .github/workflows/release.yml
 ```
 
-# Bulk releases
+# Creating releases
+
+Making a release is as simple as this:
+```python
+from skare3_tools.github import github
+github.init('javierggt')
+repository = github.Repository('javierggt/api_testing')
+repository.releases.create(tag_name='1.0.6', name='1.0.6', body='description goes here')
+```
+
+So far I do not have a script to do it. I once used this:
 
 ```python
 import json
