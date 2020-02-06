@@ -18,8 +18,8 @@ skare3-bulk git push --set-upstream origin auto_build
 ```
 and this creates and merges the pull requests: 
 ```bash
-skare3-bulk skare3-create-pr --user javierggt --repository sot/${p} --title 'Setting up automated builds' --head auto_build --base master --body 'not much to say'
-skare3-bulk skare3-merge-pr --user javierggt --repository sot/${p} --head sot:auto_build
+for p in `cat git_repositories`; do skare3-create-pr --user javierggt --repository sot/${p} --title 'Setting up automated builds' --head auto_build --base master --body 'not much to say'; done;
+for p in `cat git_repositories`; do skare3-merge-pr --user javierggt --repository sot/${p} --head sot:auto_build; done;
 ```
 
 I use skare-bulk interactively (I did not run the previous lines in a script, I did it one by one). For example, this is how I check the status of the repositories:
