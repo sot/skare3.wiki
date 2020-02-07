@@ -20,6 +20,7 @@ for p in `cat git_repositories`; do mkdir -p $p/.github/workflows; done;
 for p in `cat git_repositories`; do cp build_linux.yml $p/.github/workflows/build.yml; done;
 for p in `cat mac_os_packages`; do cat build_mac.yml >> $p/.github/workflows/build.yml; done;
 for p in `cat git_repositories`; do cp release.yml $p/.github/workflows/; done;
+for p in `cat git_repositories`; do cp pull_request_template.md $p/.github/; done;
 skare3-bulk git co -b auto_build
 skare3-bulk git add .github
 skare3-bulk git ci . -m 'added workflows'
