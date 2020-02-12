@@ -15,7 +15,7 @@ sot/Quaternion
 
 The following lines clone the repositories and make the changes. The [skare3-bulk](#skare3-bulk) script is basically the same as a `for` loop, nothing fancy.
 ```bash
-for p in `cat git_repositories`; do echo $p; mkdir -p $(dirname ${p}); git clone git@github.com:sot/${p}.git ${p}; done;
+for p in `cat git_repositories`; do echo $p; mkdir -p $(dirname ${p}); git clone git@github.com:${p}.git ${p}; done;
 for p in `cat git_repositories`; do mkdir -p $p/.github/workflows; done;
 for p in `cat git_repositories`; do cp build_linux.yml $p/.github/workflows/build.yml; done;
 for p in `cat mac_os_packages`; do cat build_mac.yml >> $p/.github/workflows/build.yml; done;
