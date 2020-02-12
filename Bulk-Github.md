@@ -8,14 +8,14 @@
 
 This is an example of how I dealt with many repositories at the same time. Honestly, each time I have done something different, so this is just an example. Some times I used more or less python/bash. In all cases, I first created a file called `git_repositories` that looks like this (but with more lines):
 ```
-Chandra.Maneuver
-Chandra.Time
-Quaternion
+sot/Chandra.Maneuver
+sot/Chandra.Time
+sot/Quaternion
 ```
 
 The following lines clone the repositories and make the changes. The [skare3-bulk](#skare3-bulk) script is basically the same as a `for` loop, nothing fancy.
 ```bash
-for p in `cat git_repositories`; do echo $p; git clone git@github.com:sot/${p}.git; done;
+for p in `cat git_repositories`; do echo $p; mkdir -p $(dirname ${p}); git clone git@github.com:sot/${p}.git ${p}; done;
 for p in `cat git_repositories`; do mkdir -p $p/.github/workflows; done;
 for p in `cat git_repositories`; do cp build_linux.yml $p/.github/workflows/build.yml; done;
 for p in `cat mac_os_packages`; do cat build_mac.yml >> $p/.github/workflows/build.yml; done;
@@ -32,8 +32,8 @@ skare3-bulk git push --set-upstream origin auto_build
 and this creates and merges the pull requests (this or some custom python script): 
 ```bash
 skare3-create-issue --user javierggt --repository sot/skare3 --title 'Add github actions to ska packages' --body 'As the title says: we will be adding automated actions to ska packages, and this is the uber-issue'
-for p in `cat git_repositories`; do skare3-create-pr --user javierggt --repository sot/${p} --title 'Setting up automated builds' --head auto_build --base master --body 'This PR implements what is described in sot/skare3/issues/295'; done;
-for p in `cat git_repositories`; do skare3-merge-pr --user javierggt --repository sot/${p} --head sot:auto_build; done;
+for p in `cat git_repositories`; do skare3-create-pr --user javierggt --repository ${p} --title 'Setting up automated builds' --head auto_build --base master --body 'This PR implements what is described in sot/skare3/issues/295'; done;
+for p in `cat git_repositories`; do skare3-merge-pr --user javierggt --repository ${p} --head sot:auto_build; done;
 ```
 
 # Creating releases
