@@ -324,7 +324,7 @@ Ideally, the actual update process should be very straightforward:
 
 First, notify the other maintainers that you are about to do the actual install (with email to aca@cfa).  Then
 
-For HEAD install login as aca user on presto, then (assuming bash)
+For HEAD ska3-flight update, login as aca user on presto, then (assuming bash)
 ```
 source /proj/sot/ska3/flight/bin/ska_envs.sh
 conda update ska3-flight 
