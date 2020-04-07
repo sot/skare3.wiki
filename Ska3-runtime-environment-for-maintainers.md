@@ -50,6 +50,7 @@ summarized below, with further details to be added.
 
 #### Ska3 conda build maintainer process
 
+1. Review the packages with merged PRs and/or new releases in the [skare3 dashboard](https://cxc.cfa.harvard.edu/mta/ASPECT/skare3/dashboard) .  Password available [here]( https://icxc.cfa.harvard.edu/aspect/skare3_dash_cred.txt)
 1. Review the skare3 issues with the `Package Update` tag and coordinate with developers to see which are ready for release.
 1. If the package updates will require recipe changes, do those recipe updates first in new PRs, approve, merge to skare3 master.
 1. Build conda packages for the individual packages from the skare3 repository at 'master'
