@@ -130,7 +130,7 @@ For the aca user this install has been done with the ${miniconda_install_prefix}
 
 #### OSX
 
-For OSX we could use newer packages in ska3-dev in the modern channels, but by default, we are using the same .condarc used in Linux.  This prevents getting carried away with features that we can't actually use on Linux production systems.  So, the .condarc is set as such on the skare3 osx build system, zero.
+For OSX we could use newer packages in ska3-dev in the modern channels, but by default, we are using the same .condarc used in Linux.  This prevents getting carried away with features that we can't actually use on Linux production systems.  So, the .condarc is set as such on the skare3 osx build system, zero. (zero is presently not available so this section of the directions is not up-to-date)
 ```
 binstar_upload: false
 channels:
