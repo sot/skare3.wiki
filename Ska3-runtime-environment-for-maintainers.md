@@ -252,7 +252,7 @@ conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/noarch/
 
 For production MacOSX builds, after building the packages as the aca user on the zero system, sync back to the HEAD LAN as  as the aca user on the zero system:
 ```
-ssh aca@unagi % can't be done from zero
+ssh aca@kady % can't be done from zero
 rsync -ruv aca@zero:/${build_root}/builds/osx-64/ \
           /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/osx-64/
 export PATH=/disk1/telmon/conda/bin:$PATH
@@ -262,7 +262,7 @@ conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/osx-64/
 For the test channel one would use
 
 ```
-ssh aca@unagi % can't be done from zero
+ssh aca@kady % can't be done from zero
 rsync -ruv aca@zero:/${build_root}/builds/osx-64/ \
           /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/osx-64/
 export PATH=/disk1/telmon/conda/bin:$PATH
