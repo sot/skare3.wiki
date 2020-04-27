@@ -144,3 +144,19 @@ To test that the data are really there make sure you can reproduce the following
 [ ('2011:100:11:53:12.378', '2011:101:00:26:01.434', 418823658.562, 418868827.618, 13255)
   ('2011:101:00:26:01.434', '2011:102:13:39:07.421', 418868827.618, 419002813.605, 12878)]
 ```
+
+### SOT MP install
+
+Josh maintains a ska3 environment to run yoshi for SOT MP.  These directions were the prototype for that.  The current update process Josh is using is to rsync the repos and update like:
+
+```
+From a machine at CfA:
+
+rsync -a --delete /proj/sot/ska/www/ASPECT_ICXC/ska3-conda jwing@hydra-login01.si.edu:/data/sao/jwing/ 
+rsync -a --delete /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/core-pkg-repo jwing@hydra-login01.si.edu:/data/sao/jwing/ 
+
+From hydra:
+
+source /data/sao/jwing/ska3/bin/ska_envs.csh
+conda update ska3-flight
+```
