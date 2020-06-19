@@ -13,6 +13,8 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 
 ### Migration hints
 
+See https://github.com/sot/xija/pull/87 for an example.
+
 #### Fixing times for the Chandra.Time default change
 
 Many instances of times like `2001:001`, especially those in regression tests, need to be changed to a fully-qualified value like `2001:001:12:00:00`. These commands will do the trick, *but only do this within a git-configured directory so you can easily see the changes*.  See 
