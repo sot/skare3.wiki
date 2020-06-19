@@ -10,3 +10,30 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 ### Package details
 
 `Chandra.Time` has a `shiny` branch that includes https://github.com/sot/Chandra.Time/pull/46 which changes the default behavior for times like `2001:001` (without hr/min/sec). Since this is likely to break some processing code, it is only being included in the shiny distribution.
+
+### Migration hints
+
+#### Fixing times for the Chandra.Time default change
+
+Many instances of times like `2001:001`, especially those in regression tests, need to be changed to a fully-qualified value like `2001:001:12:00:00`. These commands will do the trick, *but only do this within a git-configured directory so you can easily see the changes*.  See 
+```
+find . -name '*.py' | xargs perl -pi -e  "s/'([12]\d\d\d:\d\d\d)'/'\1:12:00:00'/g" 
+find . -name '*.py' | xargs perl -pi -e  's/"([12]\d\d\d:\d\d\d)"/"\1:12:00:00"/g'
+
+# For thermal model specs with an epoch built in
+find . -name '*.json' | xargs perl -pi -e  's/"([12]\d\d\d:\d\d\d)"/"\1:12:00:00"/g'
+```
+
+#### pytest.ini
+
+Modern pytest shows all warnings in the test logging by default. There are certain
+warnings that show up which are benign and should be ignored with the following in `pytest.ini`.
+```
+[pytest]
+filterwarnings =
+    # See https://github.com/numpy/numpy/issues/11788 for why this is benign
+    ignore:numpy.ufunc size changed:RuntimeWarning
+    ignore:the imp module is deprecated in favour of importlib:DeprecationWarning
+    ignore:parse functions are required to provide a named argument:PendingDeprecationWarning
+```
+Note that if there is a `pytest.ini` file then anything which was in `setup.cfg` is ignored. So check for that file and move any pytest-related config into `pytest.ini`.
