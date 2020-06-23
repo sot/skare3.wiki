@@ -39,3 +39,15 @@ filterwarnings =
     ignore:parse functions are required to provide a named argument:PendingDeprecationWarning
 ```
 Note that if there is a `pytest.ini` file then anything which was in `setup.cfg` is ignored. So check for that file and move any pytest-related config into `pytest.ini`.
+
+#### Namespace packages
+
+For namespace packages like Chandra.cmd_states, put something like below in at least one of the test modules.
+
+```
+# Check that this test file is in the same package as the imported Chandra.cmd_states.
+# Due to subtleties with pytest test collection and native namespace pacakges,
+# running `pytest Chandra/cmd_states` in the git repo will end up getting the installed
+# Chandra.cmd_states not the local one.  Use `python setup.py test` instead.
+assert Path(__file__).parent.parent == Path(Chandra.cmd_states.__file__).parent
+```
