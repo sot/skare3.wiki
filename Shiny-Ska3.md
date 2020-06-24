@@ -7,6 +7,13 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - Conda 4.8+
 - Includes distributions built for linux (CentOS-7), MacOS (Catalina), Windows (Windows 10).
 
+### Installing
+
+This is in flux, but the following should work to install the latest.  It will pull core packages from defaults, and currently only has packages for Mac (osx-64):
+```
+conda create -n ska3-shiny -c defaults -c astropy -c sherpa -c $ska3conda/shiny ska3-flight-latest
+```
+
 ### Package details
 
 `Chandra.Time` has a `shiny` branch that includes https://github.com/sot/Chandra.Time/pull/46 which changes the default behavior for times like `2001:001` (without hr/min/sec). Since this is likely to break some processing code, it is only being included in the shiny distribution.
