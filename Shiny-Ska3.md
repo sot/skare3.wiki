@@ -28,6 +28,14 @@ python ska_builder.py --tag shiny Chandra.Time
 python ska_builder.py --tag shiny-tests mica
 python ska_builder.py --tag shiny-tests xija
 python ska_builder.py --tag work-better cxotime
+
+# Sync to ICXC (TODO make sure the content gets to ASPECT/ska3-conda/shiny as well)
+rsync -av builds/ kady:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny/
+
+# On linux (CentOS-7) and Windows-10
+rm -rf builds
+python ska_builder.py --tag master --build-list ska3_flight_arch_specific.txt
+rsync -av builds/ kady:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny/
 ```
 
 ### Package details
