@@ -14,6 +14,22 @@ This is in flux, but the following should work to install the latest.  It will p
 conda create -n ska3-shiny -c defaults -c astropy -c sherpa -c $ska3conda/shiny ska3-flight-latest
 ```
 
+### Build process
+
+```
+cd ~/git/skare3
+git checkout shiny  # (or latest branch of shiny, e.g. shiny-pull-from-tag)
+
+# Build everything at master
+python ska_builder.py --tag master
+
+# Special cases
+python ska_builder.py --tag shiny Chandra.Time
+python ska_builder.py --tag shiny-tests mica
+python ska_builder.py --tag shiny-tests xija
+python ska_builder.py --tag work-better cxotime
+```
+
 ### Package details
 
 `Chandra.Time` has a `shiny` branch that includes https://github.com/sot/Chandra.Time/pull/46 which changes the default behavior for times like `2001:001` (without hr/min/sec). Since this is likely to break some processing code, it is only being included in the shiny distribution.
