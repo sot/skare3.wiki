@@ -26,7 +26,7 @@ python ska_builder.py --tag master
 # Special cases
 python ska_builder.py --tag shiny Chandra.Time
 python ska_builder.py --tag shiny-tests mica
-python ska_builder.py --tag shiny-tests xija
+python ska_builder.py --tag shiny xija
 python ska_builder.py --tag work-better cxotime
 
 # Sync to ICXC (TODO make sure the content gets to ASPECT/ska3-conda/shiny as well)
