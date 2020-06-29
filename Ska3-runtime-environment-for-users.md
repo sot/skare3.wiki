@@ -235,7 +235,7 @@ Wrote ska sync config file to /Users/aldcroft/ska/ska_sync_config
 
 Now you need to edit the file it just created and set the remote host for getting data and
 the remote host user name. Choose either kadi.cfa.harvard.edu (HEAD) or the IP address for
-chimchim (OCC) and edit accordingly. Likewise put in the corresonding user name:
+cheru (OCC) and edit accordingly. Likewise put in the corresponding user name:
 
 ```
 # Host machine to supply Ska data (could also be chimchim but kadi works
@@ -266,6 +266,10 @@ COPY and PASTE the following at your terminal command line prompt:
 As instructed copy and paste the rsync line, after which you will need to enter your
 password. At this point it will sync the relevant Ska data files into your local Ska root.
 
+**NOTE for Windows users (but not on FOT laptops)**: one possibility for running the `rsync`
+command is to use Windows Subsystem for Linux. This has been successfully demonstrated
+for a standalone Windows machine.
+
 As long as you don t change your config file, you can just re-run that same command to
 re-sync as needed.
 
@@ -291,202 +295,13 @@ To test that the data are really there make sure you can reproduce the following
 ```
 
 #### Syncing Ska engineering archive data
+
 Syncing Ska engineering data to your standalone installation (laptop) is feasible.  Circa
 mid-2019, the archive about 170 Gb.  Copying the entire archive over VPN network will
-take a while, but it has been done.  Once you have the whole archive on local disk,
-it typically takes 2-3 hours to bring up to date if you do this once a week.
+take a while, but it has been done.
 
-However, the preferred practice at this point is to sync only the MSIDs or content types
-that you need.  To do this read on.
-
-The archive files that you need are divided by so-called "content type", which is the
-CXCDS way of splitting telemetry into parts that are in the same subsystem and are sampled
-at the same rate.  The available content types are shown below.  This splitting is
-convenient because you can sync only particular subsystems, e.g. HRC data but not worry
-about PCAD telemetry.
-
-```
-kadi$ ls $SKA/data/eng_archive/data
-acis2eng/    dp_acispow128/  eps6eng/      obc3eng/      prop2eng/
-acis3eng/    dp_eps16/       eps7eng/      obc4eng/      sim1eng/
-acis4eng/    dp_eps8/        eps9eng/      obc5eng/      sim21eng/
-acisdeahk/   dp_orbit1280/   hrc0hk/       orbitephem0/  sim2eng/
-angleephem/  dp_pcad1/       hrc0ss/       orbitephem1/  sim3eng/
-ccdm10eng/   dp_pcad16/      hrc2eng/      pcad10eng/    simcoor/
-ccdm11eng/   dp_pcad32/      hrc4eng/      pcad11eng/    simdiag/
-ccdm12eng/   dp_pcad4/       hrc5eng/      pcad12eng/    sim_mrg/
-ccdm13eng/   dp_thermal1/    hrc7eng/      pcad13eng/    sms1eng/
-ccdm14eng/   dp_thermal128/  lunarephem0/  pcad14eng/    sms2eng/
-ccdm15eng/   ephhk/          lunarephem1/  pcad15eng/    solarephem0/
-ccdm1eng/    ephin1eng/      misc1eng/     pcad3eng/     solarephem1/
-ccdm2eng/    ephin2eng/      misc2eng/     pcad4eng/     tel1eng/
-ccdm3eng/    eps10eng/       misc3eng/     pcad5eng/     tel2eng/
-ccdm4eng/    eps1eng/        misc4eng/     pcad6eng/     tel3eng/
-ccdm5eng/    eps2eng/        misc5eng/     pcad7eng/     thm1eng/
-ccdm7eng/    eps3eng/        misc6eng/     pcad8eng/     thm2eng/
-ccdm8eng/    eps4eng/        misc7eng/     pcad9eng/     thm3eng/
-cpe1eng/     eps5eng/        misc8eng/     prop1eng/
-```
-
-If you are interested in a particular MSID, you can use `fetch` to
-determine the corresponding content type:
-```
-In [1]: from Ska.engarchive import fetch
-
-In [2]: fetch.content['1WRAT']
-Out[2]: 'acis4eng'
-
-In [3]: fetch.content['DP_ROLL']
-Out[3]: 'dp_pcad4'
-```
-
-You can reverse this to find all the MSIDs in a content type:
-```
-In [5]: [msid for msid in fetch.content if fetch.content[msid] == 'acis4eng']
-Out[5]:
-['1PIN1AT',
- '1SSMYT',
- '1SSPYT',
- '1VAHCAT',
- '1VAHCBT',
- '1VAHOAT',
- '1VAHOBT',
- '1WRAT',
- '1WRBT']
-```
-
-The example below shows how you can set up your `ska_sync_config` file
-to pull in various telemetry sets, ranging from everything in a content
-type down to individual MSIDs.
-
-```
-  # Example configuration to sync Ska engineering archive data
-  eng_archive:
-    # All HRC telemetry (full-resolution, 5-min, daily)
-    - data/hrc0hk
-    - data/hrc0ss
-    - data/hrc2eng
-    - data/hrc4eng
-    - data/hrc5eng
-    - data/hrc7eng
-
-    # Full resolution orbitephem0_{x,y,z}
-    - data/orbitephem0/colnames.pickle  # Always needed for each content type
-    - data/orbitephem0/archfiles.db3    # Required for full-res data for content
-    - data/orbitephem0/TIME.h5          # Required for full-res data
-    - data/orbitephem0/ORBITEPHEM0_X.h5 # Individual MSID data file
-    - data/orbitephem0/ORBITEPHEM0_Y.h5
-    - data/orbitephem0/ORBITEPHEM0_Z.h5
-
-    # Just the 5-minute roll and pitch derived parameters
-    - data/dp_pcad4/colnames.pickle     # Needed for content type
-    - data/dp_pcad4/5min/DP_ROLL.h5
-    - data/dp_pcad4/5min/DP_PITCH.h5
-
-    # Just 5-minute and daily AACCCDPT
-    - data/pcad5eng/5min/colnames.pickle
-    - data/pcad5eng/5min/AACCCDPT.h5
-    - data/pcad5eng/daily/AACCCDPT.h5
-```
-
-#### Size of engineering archive content types
-```
-kadi$ du -sh $SKA/data/eng_archive/data/*
-824M	/proj/sot/ska/data/eng_archive/data/acis2eng
-207M	/proj/sot/ska/data/eng_archive/data/acis3eng
-202M	/proj/sot/ska/data/eng_archive/data/acis4eng
-901M	/proj/sot/ska/data/eng_archive/data/acisdeahk
-680M	/proj/sot/ska/data/eng_archive/data/angleephem
-219M	/proj/sot/ska/data/eng_archive/data/ccdm10eng
-2.1G	/proj/sot/ska/data/eng_archive/data/ccdm11eng
-662M	/proj/sot/ska/data/eng_archive/data/ccdm12eng
-337M	/proj/sot/ska/data/eng_archive/data/ccdm13eng
-6.4M	/proj/sot/ska/data/eng_archive/data/ccdm14eng
-16M	/proj/sot/ska/data/eng_archive/data/ccdm15eng
-397M	/proj/sot/ska/data/eng_archive/data/ccdm1eng
-359M	/proj/sot/ska/data/eng_archive/data/ccdm2eng
-123M	/proj/sot/ska/data/eng_archive/data/ccdm3eng
-3.9G	/proj/sot/ska/data/eng_archive/data/ccdm4eng
-365M	/proj/sot/ska/data/eng_archive/data/ccdm5eng
-518M	/proj/sot/ska/data/eng_archive/data/ccdm7eng
-561M	/proj/sot/ska/data/eng_archive/data/ccdm8eng
-404M	/proj/sot/ska/data/eng_archive/data/cpe1eng
-240M	/proj/sot/ska/data/eng_archive/data/dp_acispow128
-863M	/proj/sot/ska/data/eng_archive/data/dp_eps16
-147M	/proj/sot/ska/data/eng_archive/data/dp_eps8
-357M	/proj/sot/ska/data/eng_archive/data/dp_orbit1280
-554M	/proj/sot/ska/data/eng_archive/data/dp_pcad1
-394M	/proj/sot/ska/data/eng_archive/data/dp_pcad16
-920M	/proj/sot/ska/data/eng_archive/data/dp_pcad32
-5.5G	/proj/sot/ska/data/eng_archive/data/dp_pcad4
-17G	/proj/sot/ska/data/eng_archive/data/dp_thermal1
-972M	/proj/sot/ska/data/eng_archive/data/dp_thermal128
-440M	/proj/sot/ska/data/eng_archive/data/ephhk
-50M	/proj/sot/ska/data/eng_archive/data/ephin1eng
-75M	/proj/sot/ska/data/eng_archive/data/ephin2eng
-2.7G	/proj/sot/ska/data/eng_archive/data/eps10eng
-667M	/proj/sot/ska/data/eng_archive/data/eps1eng
-191M	/proj/sot/ska/data/eng_archive/data/eps2eng
-625M	/proj/sot/ska/data/eng_archive/data/eps3eng
-181M	/proj/sot/ska/data/eng_archive/data/eps4eng
-104M	/proj/sot/ska/data/eng_archive/data/eps5eng
-622M	/proj/sot/ska/data/eng_archive/data/eps6eng
-435M	/proj/sot/ska/data/eng_archive/data/eps7eng
-4.8G	/proj/sot/ska/data/eng_archive/data/eps9eng
-151M	/proj/sot/ska/data/eng_archive/data/hrc0hk
-329M	/proj/sot/ska/data/eng_archive/data/hrc0ss
-108M	/proj/sot/ska/data/eng_archive/data/hrc2eng
-348M	/proj/sot/ska/data/eng_archive/data/hrc4eng
-94M	/proj/sot/ska/data/eng_archive/data/hrc5eng
-5.1M	/proj/sot/ska/data/eng_archive/data/hrc7eng
-1.5G	/proj/sot/ska/data/eng_archive/data/lunarephem0
-614M	/proj/sot/ska/data/eng_archive/data/lunarephem1
-237M	/proj/sot/ska/data/eng_archive/data/misc1eng
-307M	/proj/sot/ska/data/eng_archive/data/misc2eng
-112M	/proj/sot/ska/data/eng_archive/data/misc3eng
-556M	/proj/sot/ska/data/eng_archive/data/misc4eng
-76M	/proj/sot/ska/data/eng_archive/data/misc5eng
-99M	/proj/sot/ska/data/eng_archive/data/misc6eng
-217M	/proj/sot/ska/data/eng_archive/data/misc7eng
-803M	/proj/sot/ska/data/eng_archive/data/misc8eng
-224M	/proj/sot/ska/data/eng_archive/data/obc3eng
-1.6G	/proj/sot/ska/data/eng_archive/data/obc4eng
-303M	/proj/sot/ska/data/eng_archive/data/obc5eng
-1.6G	/proj/sot/ska/data/eng_archive/data/orbitephem0
-645M	/proj/sot/ska/data/eng_archive/data/orbitephem1
-126M	/proj/sot/ska/data/eng_archive/data/pcad10eng
-67M	/proj/sot/ska/data/eng_archive/data/pcad11eng
-569M	/proj/sot/ska/data/eng_archive/data/pcad12eng
-793M	/proj/sot/ska/data/eng_archive/data/pcad13eng
-239M	/proj/sot/ska/data/eng_archive/data/pcad14eng
-6.8G	/proj/sot/ska/data/eng_archive/data/pcad15eng
-55G	/proj/sot/ska/data/eng_archive/data/pcad3eng
-357M	/proj/sot/ska/data/eng_archive/data/pcad4eng
-736M	/proj/sot/ska/data/eng_archive/data/pcad5eng
-669M	/proj/sot/ska/data/eng_archive/data/pcad6eng
-20G	/proj/sot/ska/data/eng_archive/data/pcad7eng
-26G	/proj/sot/ska/data/eng_archive/data/pcad8eng
-8.8M	/proj/sot/ska/data/eng_archive/data/pcad9eng
-978M	/proj/sot/ska/data/eng_archive/data/prop1eng
-524M	/proj/sot/ska/data/eng_archive/data/prop2eng
-103M	/proj/sot/ska/data/eng_archive/data/sim1eng
-51M	/proj/sot/ska/data/eng_archive/data/sim21eng
-50M	/proj/sot/ska/data/eng_archive/data/sim2eng
-258M	/proj/sot/ska/data/eng_archive/data/sim3eng
-54M	/proj/sot/ska/data/eng_archive/data/simcoor
-106M	/proj/sot/ska/data/eng_archive/data/simdiag
-78M	/proj/sot/ska/data/eng_archive/data/sim_mrg
-168M	/proj/sot/ska/data/eng_archive/data/sms1eng
-66M	/proj/sot/ska/data/eng_archive/data/sms2eng
-1.4G	/proj/sot/ska/data/eng_archive/data/solarephem0
-548M	/proj/sot/ska/data/eng_archive/data/solarephem1
-474M	/proj/sot/ska/data/eng_archive/data/tel1eng
-228M	/proj/sot/ska/data/eng_archive/data/tel2eng
-536M	/proj/sot/ska/data/eng_archive/data/tel3eng
-616M	/proj/sot/ska/data/eng_archive/data/thm1eng
-151M	/proj/sot/ska/data/eng_archive/data/thm2eng
-168M	/proj/sot/ska/data/eng_archive/data/thm3eng
-```
+Keeping the archive up to date should be done using `cheta_sync`, which is documented
+in the [Cheta telemetry archive tutorial](https://github.com/sot/eng_archive/wiki/Tutorial:-install-and-maintain-cheta-telemetry-archive).
 
 ### Mission planning backstop and OR-lists
 
