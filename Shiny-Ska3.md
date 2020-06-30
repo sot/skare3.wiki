@@ -33,12 +33,20 @@ python ska_builder.py --tag shiny acis_thermal_check
 python ska_builder.py --tag shiny backstop_history
 
 # Sync to ICXC (TODO make sure the content gets to ASPECT/ska3-conda/shiny as well)
-rsync -av builds/ aca@kady:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny/
+rsync -av --exclude=.cache builds/ aca@kady:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny/
 
 # On linux (CentOS-7) and Windows-10
 rm -rf builds
 python ska_builder.py --tag master --build-list ska3_flight_arch_specific.txt
-rsync -av builds/ aca@kady:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny/
+rsync -av --exclude=.cache builds/ aca@kady:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny/
+
+# On kady as aca. I thought that it was not req'd to do all platforms individually
+# but it didn't seem to work otherwise.  BTW any conda 4.8+ should work.
+cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny
+/export/tom/miniconda3/bin/conda index osx-64
+/export/tom/miniconda3/bin/conda index linux-64
+/export/tom/miniconda3/bin/conda index win-64
+/export/tom/miniconda3/bin/conda index .
 ```
 
 ### Package details
