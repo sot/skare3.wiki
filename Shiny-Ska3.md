@@ -28,9 +28,9 @@ python ska_builder.py --tag shiny Chandra.Time
 python ska_builder.py --tag shiny mica
 python ska_builder.py --tag shiny xija
 python ska_builder.py --tag shiny cxotime
-python ska_builder.py -tag shiny kadi
-python ska_builder.py -tag shiny acis_thermal_check
-python ska_builder.py -tag shiny backstop_history
+python ska_builder.py --tag shiny kadi
+python ska_builder.py --tag shiny acis_thermal_check
+python ska_builder.py --tag shiny backstop_history
 
 # Sync to ICXC (TODO make sure the content gets to ASPECT/ska3-conda/shiny as well)
 rsync -av builds/ aca@kady:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny/
