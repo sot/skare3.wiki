@@ -29,16 +29,22 @@ python ska_builder.py --tag shiny mica
 python ska_builder.py --tag shiny xija
 python ska_builder.py --tag shiny cxotime
 python ska_builder.py --tag shiny kadi
-python ska_builder.py --tag shiny acis_thermal_check
-python ska_builder.py --tag shiny backstop_history
+python ska_builder.py --tag shiny --github-org sot acis_thermal_check
+python ska_builder.py --tag shiny --github-org sot backstop_history
+python ska_builder.py --tag shiny --github-org sot acisfp_check
 
 # Sync to ICXC (TODO make sure the content gets to ASPECT/ska3-conda/shiny as well)
-rsync -av --exclude=.cache builds/ aca@kady:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny/
+rsync -av --exclude=.cache --exclude=work builds/ aca@kady:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny/
 
 # On linux (CentOS-7) and Windows-10
 rm -rf builds
-python ska_builder.py --tag master --build-list ska3_flight_arch_specific.txt
-rsync -av --exclude=.cache builds/ aca@kady:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny/
+python ska_builder.py --tag shiny Chandra.Time
+python ska_builder.py --tag master Ska.Numpy
+python ska_builder.py --tag master ska3-core
+python ska_builder.py --tag master ska3-core-latest
+python ska_builder.py --tag master ska3-perl
+python ska_builder.py --tag shiny xija
+rsync -av --exclude=.cache --exclude=work builds/ aca@kady:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny/
 
 # On kady as aca. I thought that it was not req'd to do all platforms individually
 # but it didn't seem to work otherwise.  BTW any conda 4.8+ should work.
