@@ -15,6 +15,7 @@ conda create -n ska3-shiny -c defaults -c astropy -c sherpa -c $ska3conda/shiny 
 ```
 
 ### Build process
+On MacOSX Catalina:
 
 ```
 cd ~/git/skare3
