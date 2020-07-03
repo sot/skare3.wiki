@@ -17,8 +17,9 @@ conda create -n ska3-shiny -c defaults -c astropy -c sherpa -c $ska3conda/shiny 
 ### Build process
 
 #### Minimal build environment
-
+```
 conda install setuptools_scm gitpython conda-build
+```
 
 #### On MacOSX Catalina:
 
