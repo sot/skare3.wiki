@@ -7,6 +7,12 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - Conda 4.8+
 - Includes distributions built for linux (CentOS-7), MacOS (Catalina), Windows (Windows 10).
 
+### To do / notes
+
+- [ ] Console scripts don't work on Windows. Need to change packages with console scripts to be arch-specific.
+- [ ] Make ska3-flight and ska3-core with the right versions
+- [ ] Update `combine_arch.py` to work with Windows
+
 ### Installing
 
 This is in flux, but the following should work to install the latest.  It will pull core packages from defaults, astropy, and sherpa channels.
