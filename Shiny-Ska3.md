@@ -81,7 +81,7 @@ python ska_builder.py --tag shiny xija
 rsync -av --exclude=.cache --exclude=work builds/ aca@kady:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny/
 ```
 
-#### On kady as aca
+#### Refresh web package repo on kady as aca
 ```
 # I thought that it was not req'd to do all platforms individually
 # but it didn't seem to work otherwise.  BTW any conda 4.8+ should work.
