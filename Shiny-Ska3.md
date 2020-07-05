@@ -9,9 +9,21 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 
 ### Installing
 
-This is in flux, but the following should work to install the latest.  It will pull core packages from defaults, and currently only has packages for Mac (osx-64):
+This is in flux, but the following should work to install the latest.  It will pull core packages from defaults, astropy, and sherpa channels.
+
+#### Standalone
 ```
 conda create -n ska3-shiny -c defaults -c astropy -c sherpa -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny ska3-flight-latest ska3-core-latest
+```
+
+#### Production (HEAD / GRETA)
+
+```
+bash Miniconda3-latest-Linux-x86_64.sh
+# Enter /proj/sot/ska3/shiny for install directory
+
+setenv PATH /proj/sot/ska3/shiny/bin:$PATH  # or export PATH=
+conda install -c defaults -c astropy -c sherpa -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny ska3-flight-latest ska3-core-latest
 ```
 
 ### Build process
