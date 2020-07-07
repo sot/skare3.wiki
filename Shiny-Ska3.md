@@ -70,6 +70,8 @@ python ska_builder.py --tag shiny --github-org sot acis_thermal_check
 python ska_builder.py --tag shiny --github-org sot backstop_history
 python ska_builder.py --tag shiny --github-org sot acisfp_check
 
+# Make a temporary environment using external package repos to solve for
+# package configuration and download all necessary packages.
 conda create -n shiny-tmp -c defaults -c astropy -c sherpa -c conda-forge \
  -c file://$PWD/builds ska3-flight-latest ska3-core-latest
 
