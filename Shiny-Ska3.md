@@ -72,8 +72,30 @@ python ska_builder.py --tag shiny --github-org sot acis_thermal_check
 python ska_builder.py --tag shiny --github-org sot backstop_history
 python ska_builder.py --tag shiny --github-org sot acisfp_check
 
-# Sync to ICXC (TODO make sure the content gets to ASPECT/ska3-conda/shiny as well)
-rsync -av --exclude=.cache --exclude=work builds/ aca@kady:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny/
+conda create -n shiny-tmp -c defaults -c astropy -c sherpa -c conda-forge \
+ -c file://$PWD/builds ska3-flight-latest ska3-core-latest
+
+# Get into the environment and upload all the packages to the upstream
+# repository package provider. To be safer you can use your own username
+# and a local (user-owned) directory. Using the --dry-run option is a good
+# idea the first time through.
+conda activate shiny-tmp
+python upload_packages.py --user=aca --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
+
+# Now try creating environment using only the uploaded packages
+conda create -n shiny-tmp2 --override-channels \
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
+  ska3-flight-latest ska3-core-latest
+
+# If that fails, do:
+conda create -n shiny-tmp2 --override-channels \
+ -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c defaults \
+ ska3-flight-latest ska3-core-latest
+
+# Upload a few more packages
+conda activate shiny-tmp2
+python upload_packages.py --user=aca --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
+
 ```
 
 #### On linux (CentOS-7) and Windows-10
@@ -85,18 +107,37 @@ python ska_builder.py --tag master Ska.Numpy
 python ska_builder.py --tag ska3-core
 python ska_builder.py --tag ska3-core-latest
 python ska_builder.py --tag ska3-perl
-rsync -av --exclude=.cache --exclude=work builds/ aca@kady:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny/
+
+conda create -n ska3-tmp -c defaults -c astropy -c sherpa -c conda-forge \
+ -c file://$PWD/builds ska3-flight-latest ska3-core-latest
+
+conda activate shiny-tmp
+python upload_packages.py --user=aca --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
+
+# Now try creating environment using only the uploaded packages
+conda create -n shiny-tmp2 --override-channels \
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
+  ska3-flight-latest ska3-core-latest
+
+# If that fails, do:
+conda create -n shiny-tmp2 --override-channels \
+ -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c defaults \
+ ska3-flight-latest ska3-core-latest
+
+# Upload a few more packages
+conda activate shiny-tmp2
+python upload_packages.py --user=aca --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
+
 ```
 
 #### Refresh web package repo on kady as aca
 ```
-# I thought that it was not req'd to do all platforms individually
-# but it didn't seem to work otherwise.  BTW any conda 4.8+ should work.
-cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny
-/export/tom/miniconda3/bin/conda index osx-64
-/export/tom/miniconda3/bin/conda index linux-64
-/export/tom/miniconda3/bin/conda index win-64
-/export/tom/miniconda3/bin/conda index .
+cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/
+
+# Use any existing conda executable with a recent-enough version:
+# conda >= 4.8 and conda-build >= 3.18
+/proj/sot/ska3/shiny/bin/conda build --version
+conda index shiny
 ```
 
 ### Package details
