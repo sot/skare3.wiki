@@ -72,8 +72,9 @@ python ska_builder.py --tag shiny --github-org sot acisfp_check
 
 # Make a temporary environment using external package repos to solve for
 # package configuration and download all necessary packages.
-conda create -n shiny-tmp -c defaults -c astropy -c sherpa -c conda-forge \
- -c file://$PWD/builds ska3-flight-latest ska3-core-latest
+# Note that conda-forge contains a quaternion package, so channel order matters.
+conda create -n shiny-tmp  -c file://$PWD/builds -c defaults -c astropy -c sherpa -c conda-forge \
+ ska3-flight-latest ska3-core-latest
 
 # Get into the environment and upload all the packages to the upstream
 # repository package provider. To be safer you can use your own username
@@ -108,8 +109,8 @@ python ska_builder.py --tag ska3-core
 python ska_builder.py --tag ska3-core-latest
 python ska_builder.py --tag ska3-perl
 
-conda create -n ska3-tmp -c defaults -c astropy -c sherpa -c conda-forge \
- -c file://$PWD/builds ska3-flight-latest ska3-core-latest
+conda create -n ska3-tmp -c file://$PWD/builds -c defaults -c astropy -c sherpa -c conda-forge \
+ ska3-flight-latest ska3-core-latest
 
 conda activate shiny-tmp
 python upload_packages.py --user=aca --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
