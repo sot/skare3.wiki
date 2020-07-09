@@ -48,7 +48,7 @@ conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-co
 
 #### Minimal build environment
 ```
-conda install setuptools_scm gitpython conda-build jinja2 pyyaml
+conda create -n ska-builder setuptools_scm gitpython conda-build jinja2 pyyaml
 ```
 
 #### On MacOSX Catalina:
