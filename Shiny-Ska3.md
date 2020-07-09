@@ -102,12 +102,9 @@ python upload_packages.py --user=aca --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/sk
 #### On linux (CentOS-7) and Windows-10
 ```
 rm -rf builds
-python ska_builder.py --tag shiny Chandra.Time
-python ska_builder.py --tag shiny xija
-python ska_builder.py --tag master Ska.Numpy
-python ska_builder.py --tag ska3-core
-python ska_builder.py --tag ska3-core-latest
-python ska_builder.py --tag ska3-perl
+python ska_builder.py --github-https --tag shiny Chandra.Time xija
+python ska_builder.py --github-https --tag master Ska.Numpy 
+python ska_builder.py ska3-core ska3-core ska3-core-latest ska3
 
 conda create -n ska3-tmp -c file://$PWD/builds -c defaults -c astropy -c sherpa -c conda-forge \
  ska3-flight-latest ska3-core-latest
