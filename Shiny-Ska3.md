@@ -88,7 +88,7 @@ python upload_packages.py --user=aca --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/sk
 # conda >= 4.8 and conda-build >= 3.18
 cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/
 /export/tom/miniconda3/bin/conda build --version
-conda index shiny
+/export/tom/miniconda3/bin/conda index shiny
 
 # Now try creating environment using only the uploaded packages
 conda create -n shiny-tmp2 --override-channels \
@@ -119,6 +119,12 @@ conda create -n ska3-tmp -c file://$PWD/builds -c defaults -c astropy -c sherpa 
 
 conda activate shiny-tmp
 python upload_packages.py --user=aca --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
+
+# As aca on kady
+# Use any existing conda executable with a recent-enough version:
+# conda >= 4.8 and conda-build >= 3.18
+cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/
+/export/tom/miniconda3/bin/conda index shiny
 
 # Now try creating environment using only the uploaded packages
 conda create -n shiny-tmp2 --override-channels \
