@@ -114,6 +114,7 @@ python ska_builder.py --github-https --tag master Ska.Numpy
 python ska_builder.py ska3-core ska3-core-latest ska3-perl
 
 conda create -n ska3-tmp -c file://$PWD/builds -c defaults -c astropy -c sherpa -c conda-forge \
+ -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
  ska3-flight-latest ska3-core-latest
 
 conda activate shiny-tmp
