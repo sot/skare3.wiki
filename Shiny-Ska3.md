@@ -146,7 +146,7 @@ setenv PATH /proj/sot/ska3/shiny/bin:$PATH
 conda install -c https://repo.anaconda.com/pkgs/main/linux-64 \
       -c https://repo.anaconda.com/pkgs/main/noarch \
       --override-channels \
-      conda=4.8.3 python=3.6.10
+      conda=4.8.3 python=3.6.10 conda-build=3.18
 
 conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
       ska3-flight-latest ska3-core-latest
