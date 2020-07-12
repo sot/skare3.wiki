@@ -14,8 +14,9 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [ ] Update `combine_arch.py` to work with Windows
 - [ ] Remove Ska.Table
 - [ ] Ska.Shell tcsh test failing on Mac
-- [ ] Perl
+- [ ] Perl for linux and OSX
 - [ ] Full tests on HEAD
+- [ ] Deprecation warning in bleach that causes proseco post_check fail
 
 ### Installing
 
