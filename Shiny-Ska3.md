@@ -1,7 +1,7 @@
 This describes notes and actions related to development of the `Shiny` Ska3 distribution. The current definition of `shiny` is:
 
-- Python 3.6.10
-- Contains the latest releases of all the core dependencies. Currently numpy is at 1.18 but numpy 1.19rc1 is out and there will probably be a 1.19 release soon.
+- Python 3.7.7
+- Contains the latest releases of all the core dependencies. Currently numpy is at 1.18.5.  Numpy 1.19rc1 is out but plan to stick with 1.18 here.
 - Adds:
   - bootstrap-astropy for docs building
 - Conda 4.8+
