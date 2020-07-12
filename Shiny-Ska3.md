@@ -123,19 +123,10 @@ git checkout shiny
 
 As `aca` user:
 ```
-# Version 4.5.4 is the last miniconda3 with Python 3.6
-wget https://repo.anaconda.com/miniconda/Miniconda3-4.5.4-Linux-x86_64.sh
-bash Miniconda3-4.5.4-Linux-x86_64.sh -b -p /proj/sot/ska3/shiny  
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh -b -p /proj/sot/ska3/shiny  
 
 setenv PATH /proj/sot/ska3/shiny/bin:$PATH
-
-# Need to upgrade conda and Python.
-# Always use --override-channels since aca has defaults in .condarc that are wrong
-# and potentially confusing now.
-conda install -c https://repo.anaconda.com/pkgs/main/linux-64 \
-      -c https://repo.anaconda.com/pkgs/main/noarch \
-      --override-channels \
-      conda=4.8.3 python=3.6.10 conda-build=3.18
 
 conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
       ska3-flight-latest ska3-core-latest
