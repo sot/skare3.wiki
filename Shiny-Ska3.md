@@ -97,7 +97,7 @@ conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy -c sherpa
  ska3-flight-latest ska3-core-latest
 
 conda activate shiny-tmp
-python upload_packages.py repo-shiny
+python upload_packages.py --repo-dir repo-shiny
 conda index repo-shiny
 python fix_repodata.py repo-shiny
 
