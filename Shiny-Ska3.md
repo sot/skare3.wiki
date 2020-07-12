@@ -66,8 +66,7 @@ python fix_repodata.py repo-shiny
 
 # Now create environment using only the uploaded packages.
 # --override-channels is important to avoid accidentally getting defaults packages.
-conda create -n ska3-shiny --override-channels \
-  -c file://$PWD/repo-shiny ska3-flight-latest ska3-core-latest
+conda create -n ska3-shiny --override-channels -c file://$PWD/repo-shiny ska3-flight-latest ska3-core-latest
 
 # Put them up on the server.  Note that the output directory (shiny) along with the
 # subdirs noarch, {win,osx,linux}-64 need to all exist already.
@@ -96,6 +95,8 @@ python ska_builder.py ska3-core ska3-core-latest ska3-perl
 conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy -c sherpa -c conda-forge \
  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
  ska3-flight-latest ska3-core-latest
+# Windows
+conda create -n shiny-tmp -c file:///Users/aldcroft/git/skare3/builds -c defaults -c astropy -c sherpa -c conda-forge -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny ska3-flight-latest ska3-core-latest
 
 conda activate shiny-tmp
 python upload_packages.py --repo-dir repo-shiny
@@ -104,11 +105,12 @@ python fix_repodata.py repo-shiny
 
 conda create -n ska3-shiny --override-channels \
   -c file://$PWD/repo-shiny ska3-flight-latest ska3-core-latest
+# Windows
+conda create -n ska3-shiny --override-channels -c file:///Users/aldcroft/git/skare3/repo-shiny ska3-flight-latest ska3-core-latest
 
 # Upload packages to kady server
 conda activate ska3-shiny
-python upload_packages.py --user=aca --host=kady \
- --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
+python upload_packages.py --user=aca --host=kady --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
 
 # As aca on kady
 # Use any existing conda executable with a recent-enough version:
