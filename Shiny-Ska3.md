@@ -12,6 +12,7 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [ ] Console scripts don't work on Windows. Need to change packages with console scripts to be arch-specific.
 - [ ] Make ska3-flight and ska3-core with the right versions
 - [ ] Update `combine_arch.py` to work with Windows
+- [ ] Remove Ska.Table
 
 ### Installing
 
