@@ -77,8 +77,7 @@ python upload_packages.py --user=aca --host=kady \
 # As aca on kady
 # Use any existing conda executable with a recent-enough version:
 # conda >= 4.8 and conda-build >= 3.18
-cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/
-/export/tom/miniconda37/bin/conda index shiny
+/export/tom/miniconda37/bin/conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny
 
 cd ~/git/skare3
 git checkout shiny
@@ -115,8 +114,7 @@ python upload_packages.py --user=aca --host=kady --repo-dir=/proj/sot/ska/www/AS
 # As aca on kady
 # Use any existing conda executable with a recent-enough version:
 # conda >= 4.8 and conda-build >= 3.18
-cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/
-/export/tom/miniconda37/bin/conda index shiny
+/export/tom/miniconda37/bin/conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny
 cd ~/git/skare3
 git checkout shiny
 /export/tom/miniconda37/bin/python fix_repodata.py /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny
