@@ -26,7 +26,7 @@ conda create -n ska3-shiny -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shi
 
 #### Minimal build environment
 ```
-conda create -n ska-builder setuptools_scm gitpython conda-build jinja2 pyyaml
+conda create -n ska-builder setuptools_scm gitpython conda-build conda-verify jinja2 pyyaml
 ```
 
 #### On MacOSX Catalina:
@@ -51,52 +51,58 @@ python ska_builder.py --tag shiny --repo-url https://github.com/sot/acisfp_check
 # Make a temporary environment using external package repos to solve for
 # package configuration and download all necessary packages.
 # Note that conda-forge contains a quaternion package, so channel order matters.
-conda create -n shiny-tmp  -c file://$PWD/builds -c defaults -c astropy -c sherpa -c conda-forge \
+conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy -c sherpa -c conda-forge \
  ska3-flight-latest ska3-core-latest
 
 # Get into the environment and upload all the packages to the upstream
-# repository package provider. To be safer you can use your own username
-# and a local (user-owned) directory. Using the --dry-run option is a good
-# idea the first time through.
+# repository package provider.
 conda activate shiny-tmp
-python upload_packages.py --user=aca --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
+python upload_packages.py --repo-dir=repo-shiny
+conda index repo-shiny
+
+# Fix local repodata files so dependencies match those in upstream repodata.json files
+python fix_repodata.py repo-shiny
+
+# Now create environment using only the uploaded packages.
+# --override-channels is important to avoid accidentally getting defaults packages.
+conda create -n ska3-shiny --override-channels \
+  -c file://$PWD/repo-shiny ska3-flight-latest ska3-core-latest
+
+# Put them up on the server.  Note that the output directory (shiny) along with the
+# subdirs noarch, {win,osx,linux}-64 need to all exist already.
+conda activate ska3-shiny
+python upload_packages.py --user=aca --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny37 [--dry-run]
 
 # As aca on kady
 # Use any existing conda executable with a recent-enough version:
 # conda >= 4.8 and conda-build >= 3.18
 cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/
-/export/tom/miniconda3/bin/conda build --version
-/export/tom/miniconda3/bin/conda index shiny
+/export/tom/miniconda37/bin/conda index shiny
 
-# Now try creating environment using only the uploaded packages
-conda create -n shiny-tmp2 --override-channels \
-  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
-  ska3-flight-latest ska3-core-latest
-
-# If that fails, do:
-conda create -n shiny-tmp2 --override-channels \
- -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c defaults \
- ska3-flight-latest ska3-core-latest
-
-# Upload a few more packages
-conda activate shiny-tmp2
-python upload_packages.py --user=aca --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
-
+cd ~/git/skare3
+git checkout shiny
+python fix_repodata.py /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny37
 ```
 
 #### On linux (CentOS-7) and Windows-10
 ```
 rm -rf builds
-python ska_builder.py --github-https --tag shiny Chandra.Time xija
-python ska_builder.py --github-https --tag master Ska.Numpy 
+python ska_builder.py --tag shiny Chandra.Time xija
+python ska_builder.py --tag master Ska.Numpy 
 python ska_builder.py ska3-core ska3-core-latest ska3-perl
 
-conda create -n ska3-tmp -c file://$PWD/builds -c defaults -c astropy -c sherpa -c conda-forge \
+conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy -c sherpa -c conda-forge \
  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
  ska3-flight-latest ska3-core-latest
 
 conda activate shiny-tmp
-python upload_packages.py --user=aca --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
+python upload_packages.py repo-shiny
+conda index repo-shiny
+python fix_repodata.py repo-shiny
+
+conda create -n ska3-shiny --override-channels \
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
+  ska3-flight-latest ska3-core-latest
 
 # As aca on kady
 # Use any existing conda executable with a recent-enough version:
