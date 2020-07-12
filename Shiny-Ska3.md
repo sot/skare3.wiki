@@ -71,7 +71,8 @@ conda create -n ska3-shiny --override-channels \
 # Put them up on the server.  Note that the output directory (shiny) along with the
 # subdirs noarch, {win,osx,linux}-64 need to all exist already.
 conda activate ska3-shiny
-python upload_packages.py --user=aca --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny37 [--dry-run]
+python upload_packages.py --user=aca --host=kady \
+  --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
 
 # As aca on kady
 # Use any existing conda executable with a recent-enough version:
@@ -81,7 +82,7 @@ cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/
 
 cd ~/git/skare3
 git checkout shiny
-python fix_repodata.py /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny37
+/export/tom/miniconda37/bin/python fix_repodata.py /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny
 ```
 
 #### On linux (CentOS-7) and Windows-10
@@ -101,39 +102,21 @@ conda index repo-shiny
 python fix_repodata.py repo-shiny
 
 conda create -n ska3-shiny --override-channels \
-  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
-  ska3-flight-latest ska3-core-latest
+  -c file://$PWD/repo-shiny ska3-flight-latest ska3-core-latest
+
+# Upload packages to kady server
+conda activate ska3-shiny
+python upload_packages.py --user=aca --host=kady \
+ --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
 
 # As aca on kady
 # Use any existing conda executable with a recent-enough version:
 # conda >= 4.8 and conda-build >= 3.18
 cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/
-/export/tom/miniconda3/bin/conda index shiny
-
-# Now try creating environment using only the uploaded packages
-conda create -n shiny-tmp2 --override-channels \
-  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
-  ska3-flight-latest ska3-core-latest
-
-# If that fails, do:
-conda create -n shiny-tmp2 --override-channels \
- -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c defaults \
- ska3-flight-latest ska3-core-latest
-
-# Upload a few more packages
-conda activate shiny-tmp2
-python upload_packages.py --user=aca --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
-
-```
-
-#### Refresh web package repo on kady as aca
-```
-cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/
-
-# Use any existing conda executable with a recent-enough version:
-# conda >= 4.8 and conda-build >= 3.18
-/proj/sot/ska3/shiny/bin/conda build --version
-conda index shiny
+/export/tom/miniconda37/bin/conda index shiny
+cd ~/git/skare3
+git checkout shiny
+/export/tom/miniconda37/bin/python fix_repodata.py /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny
 ```
 
 #### Production (HEAD / GRETA)
