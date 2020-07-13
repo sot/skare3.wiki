@@ -16,6 +16,7 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [ ] Perl for linux and OSX
 - [ ] Full tests on HEAD
 - [ ] Deprecation warning in bleach that causes proseco post_check fail
+- [ ] Check xija_gui_fit
 
 ### Installing
 
