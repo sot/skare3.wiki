@@ -47,7 +47,6 @@ python ska_builder.py --tag master
 python ska_builder.py --tag shiny Chandra.Time
 python ska_builder.py --tag shiny mica
 python ska_builder.py --tag shiny xija
-python ska_builder.py --tag shiny cxotime
 python ska_builder.py --tag shiny kadi
 python ska_builder.py --tag shiny --repo-url https://github.com/sot/acis_thermal_check.git  acis_thermal_check
 python ska_builder.py --tag shiny --repo-url https://github.com/sot/backstop_history.git  backstop_history
