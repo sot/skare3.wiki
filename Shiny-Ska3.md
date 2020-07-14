@@ -17,6 +17,7 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [ ] Full tests on HEAD
 - [ ] Deprecation warning in bleach that causes proseco post_check fail
 - [ ] Check xija_gui_fit
+- [ ] Check aca_view
 
 ### Installing
 
