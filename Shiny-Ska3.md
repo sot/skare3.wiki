@@ -1,6 +1,6 @@
 This describes notes and actions related to development of the `Shiny` Ska3 distribution. The current definition of `shiny` is:
 
-- Python 3.7.7
+- Python 3.8.3
 - Contains the latest releases of all the core dependencies. Currently numpy is at 1.18.5.  Numpy 1.19rc1 is out but plan to stick with 1.18 here.
 - Adds:
   - bootstrap-astropy for docs building
@@ -12,11 +12,11 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [ ] Console scripts don't work on Windows. Need to change packages with console scripts to be arch-specific.
 - [ ] Make ska3-flight and ska3-core with the right versions
 - [ ] Update `combine_arch.py` to work with Windows
-- [ ] Remove Ska.Table
+- [x] Remove Ska.Table
 - [ ] Perl for linux and OSX
 - [ ] Full tests on HEAD
 - [ ] Deprecation warning in bleach that causes proseco post_check fail
-- [ ] Check xija_gui_fit
+- [x] Check xija_gui_fit
 - [ ] Check aca_view
 
 ### Installing
