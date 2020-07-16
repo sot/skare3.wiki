@@ -71,7 +71,7 @@ python fix_repodata.py repo-shiny
 # Now do a dry run to create environment using only the uploaded packages. If this
 # succeeds to resolve packages then move on to next step.
 # --override-channels is important to avoid accidentally getting defaults packages.
-conda create -n shiny-test --dry-run --override-channels -c file://$PWD/repo-shiny ska3-flight-latest ska3-core-latest
+conda create -n test-test --dry-run --override-channels -c file://$PWD/repo-shiny ska3-flight-latest ska3-core-latest
 
 # Put them up on the server.  Note that the output directory (shiny) along with the
 # subdirs noarch, {win,osx,linux}-64 need to all exist already.
@@ -116,10 +116,10 @@ conda index repo-shiny
 python fix_repodata.py repo-shiny
 
 # Linux
-conda create -n ska3-shiny --dry-run --override-channels \
+conda create -n test-test  --dry-run --override-channels \
   -c file://$PWD/repo-shiny ska3-flight-latest ska3-core-latest
 # Windows
-conda create -n ska3-shiny --dry-run --override-channels -c file:///Users/aldcroft/git/skare3/repo-shiny ska3-flight-latest ska3-core-latest
+conda create -n test-test  --dry-run --override-channels -c file:///Users/aldcroft/git/skare3/repo-shiny ska3-flight-latest ska3-core-latest
 
 # Upload packages to kady server
 python upload_packages.py --user=aca --host=kady --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
