@@ -147,8 +147,8 @@ conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/a
 
 As `aca` user:
 ```
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
-bash Miniconda3-latest-Linux-x86_64.sh -b -p /proj/sot/ska3/shiny  
+wget https://repo.anaconda.com/miniconda/Miniconda3-py38_4.8.3-Linux-x86_64.sha
+bash Miniconda3-py38_4.8.3-Linux-x86_64.sh -b -p /proj/sot/ska3/shiny  
 
 setenv PATH /proj/sot/ska3/shiny/bin:$PATH
 
