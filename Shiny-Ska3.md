@@ -103,7 +103,7 @@ rm -r -fo builds  # Window
 
 conda activate ska-builder
 
-python ska_builder.py --arch-specific --exclude Chandra.Time --exclude xija --exclude Ska.Numpy
+python ska_builder.py --tag master --arch-specific --exclude Chandra.Time --exclude xija --exclude Ska.Numpy
 python ska_builder.py --tag shiny Chandra.Time xija
 python ska_builder.py --tag master Ska.Numpy 
 
