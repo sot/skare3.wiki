@@ -9,7 +9,7 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 
 ### To do / notes
 
-- [ ] Console scripts don't work on Windows. Need to change packages with console scripts to be arch-specific.
+- [x] Console scripts don't work on Windows. Need to change packages with console scripts to be arch-specific.
 - [ ] Make ska3-flight and ska3-core with the right versions
 - [ ] Update `combine_arch.py` to work with Windows
 - [x] Remove Ska.Table
@@ -41,22 +41,22 @@ conda create -n ska-builder setuptools_scm gitpython conda-build conda-verify ji
 cd ~/git/skare3
 git checkout shiny  # (or latest branch of shiny, e.g. shiny-pull-from-tag)
 
-# Build everything at master
-python ska_builder.py --tag master
+# Build everything at master. Need to exclude sherpa because it is newer than 4.12.1.
+python ska_builder.py --tag master --exclude sherpa --exclude Chandra.Time --exclude mica \
+ --exclude xija --exclude kadi \
+ --exclude acis_thermal_check --exclude backstop_history --exclude acisfp_check
 
 # Special cases
-python ska_builder.py --tag shiny Chandra.Time
-python ska_builder.py --tag shiny mica
-python ska_builder.py --tag shiny xija
-python ska_builder.py --tag shiny kadi
-python ska_builder.py --tag shiny --repo-url https://github.com/sot/acis_thermal_check.git  acis_thermal_check
-python ska_builder.py --tag shiny --repo-url https://github.com/sot/backstop_history.git  backstop_history
-python ska_builder.py --tag shiny --repo-url https://github.com/sot/acisfp_check.git  acisfp_check
+python ska_builder.py --tag 4.12.1 sherpa
+python ska_builder.py --tag shiny Chandra.Time mica xija kadi
+python ska_builder.py --tag shiny --repo-url https://github.com/sot/acis_thermal_check.git acis_thermal_check
+python ska_builder.py --tag shiny --repo-url https://github.com/sot/backstop_history.git backstop_history
+python ska_builder.py --tag shiny --repo-url https://github.com/sot/acisfp_check.git acisfp_check
 
 # Make a temporary environment using external package repos to solve for
 # package configuration and download all necessary packages.
 # Note that conda-forge contains a quaternion package, so channel order matters.
-conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy -c sherpa -c conda-forge \
+conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy -c conda-forge \
  ska3-flight-latest ska3-core-latest
 
 # Get into the environment and upload all the packages to the upstream
@@ -91,21 +91,23 @@ git checkout shiny
 #### On linux (CentOS-7) and Windows-10
 ```
 rm -rf builds
+python ska_builder.py --arch-specific --exclude Chandra.Time --exclude xija --exclude Ska.Numpy
 python ska_builder.py --tag shiny Chandra.Time xija
 python ska_builder.py --tag master Ska.Numpy 
-python ska_builder.py ska3-core ska3-core-latest ska3-perl
 
-conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy -c sherpa -c conda-forge \
+# Linux
+conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy -c conda-forge \
  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
  ska3-flight-latest ska3-core-latest
 # Windows
-conda create -n shiny-tmp -c file:///Users/aldcroft/git/skare3/builds -c defaults -c astropy -c sherpa -c conda-forge -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny ska3-flight-latest ska3-core-latest
+conda create -n shiny-tmp -c file:///Users/aldcroft/git/skare3/builds -c defaults -c astropy -c conda-forge -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny ska3-flight-latest ska3-core-latest
 
 conda activate shiny-tmp
 python upload_packages.py --repo-dir repo-shiny
 conda index repo-shiny
 python fix_repodata.py repo-shiny
 
+# Linux
 conda create -n ska3-shiny --override-channels \
   -c file://$PWD/repo-shiny ska3-flight-latest ska3-core-latest
 # Windows
