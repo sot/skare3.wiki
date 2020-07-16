@@ -108,7 +108,8 @@ python ska_builder.py --tag shiny Chandra.Time xija
 python ska_builder.py --tag master Ska.Numpy 
 
 # Linux
-conda create -n shiny-tmp -c file://$PWD/builds -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny 
+conda create -n shiny-tmp -c file://$PWD/builds \
+ -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
  -c defaults -c astropy -c conda-forge \
  ska3-flight-latest ska3-core-latest
 # Windows
