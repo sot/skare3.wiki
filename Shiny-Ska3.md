@@ -88,11 +88,11 @@ python upload_packages.py --user=aca --host=kady \
 cd ~/git/skare3
 git checkout shiny
 /export/tom/miniconda37/bin/python fix_repodata.py /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny
-```
 
 # Final install, back as user on CentOS-7 or Windows
 conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
   ska3-flight-latest ska3-core-latest
+```
 
 #### On linux (CentOS-7) and Windows-10
 ```
@@ -133,11 +133,11 @@ python upload_packages.py --user=aca --host=kady --repo-dir=/proj/sot/ska/www/AS
 cd ~/git/skare3
 git checkout shiny
 /export/tom/miniconda37/bin/python fix_repodata.py /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny
-```
 
 # Final install, back as user on CentOS-7 or Windows
 conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
   ska3-flight-latest ska3-core-latest
+```
 
 #### Production (HEAD / GRETA)
 
