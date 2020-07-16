@@ -103,7 +103,8 @@ rm -r -fo builds  # Window
 
 conda activate ska-builder
 
-python ska_builder.py --tag master --arch-specific --exclude Chandra.Time --exclude xija --exclude Ska.Numpy
+python ska_builder.py --tag 4.12.1 sherpa  # Not Windows, but OK to run command since build is skipped
+python ska_builder.py --tag master --arch-specific --exclude Chandra.Time --exclude xija --exclude Ska.Numpy --exclude sherpa
 python ska_builder.py --tag shiny Chandra.Time xija
 python ska_builder.py --tag master Ska.Numpy 
 
