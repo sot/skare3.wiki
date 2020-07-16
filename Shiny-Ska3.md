@@ -111,12 +111,15 @@ python ska_builder.py --tag shiny Chandra.Time xija
 python ska_builder.py --tag master Ska.Numpy 
 
 # Linux
+# Note: cannot put conda-forge in front of shiny because then it picks up the other 
+# quaternion package instead of our Quaternion.
 conda create -n shiny-tmp -c file://$PWD/builds \
+ -c defaults -c astropy \
  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
- -c defaults -c astropy -c conda-forge \
+ -c conda-forge \
  ska3-flight-latest ska3-core-latest
 # Windows
-conda create -n shiny-tmp -c file:///Users/aldcroft/git/skare3/builds -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c defaults -c astropy -c conda-forge ska3-flight-latest ska3-core-latest
+conda create -n shiny-tmp -c file:///Users/aldcroft/git/skare3/builds -c defaults -c astropy -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c conda-forge ska3-flight-latest ska3-core-latest
 
 conda activate shiny-tmp
 python upload_packages.py --repo-dir repo-shiny
