@@ -96,7 +96,9 @@ conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/a
 
 #### On linux (CentOS-7) and Windows-10
 ```
-rm -rf builds
+rm -rf builds  # linux
+rm -r -fo builds  # Window
+
 python ska_builder.py --arch-specific --exclude Chandra.Time --exclude xija --exclude Ska.Numpy
 python ska_builder.py --tag shiny Chandra.Time xija
 python ska_builder.py --tag master Ska.Numpy 
