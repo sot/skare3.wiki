@@ -32,7 +32,7 @@ conda create -n ska3-shiny -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shi
 
 #### Minimal build environment
 ```
-conda create -n ska-builder setuptools_scm gitpython conda-build conda-verify jinja2 pyyaml
+conda create -n ska-builder setuptools_scm gitpython conda-build conda-verify jinja2 pyyaml python=3.8
 ```
 
 #### On MacOSX Catalina:
