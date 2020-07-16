@@ -105,10 +105,12 @@ rm -r -fo builds  # Window
 
 conda activate ska-builder
 
-python ska_builder.py --tag 4.12.1 sherpa  # Not Windows, but OK to run command since build is skipped
-python ska_builder.py --tag master --arch-specific --exclude Chandra.Time --exclude xija --exclude Ska.Numpy --exclude sherpa
-python ska_builder.py --tag shiny Chandra.Time xija
-python ska_builder.py --tag master Ska.Numpy 
+python ska_builder.py --arch-specific --tag master --exclude sherpa --exclude Chandra.Time --exclude mica --exclude xija --exclude kadi --exclude acis_thermal_check --exclude backstop_history --exclude acisfp_check
+python ska_builder.py --arch-specific --tag 4.12.1 sherpa
+python ska_builder.py --arch-specific --tag shiny Chandra.Time mica xija kadi
+python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/sot/acis_thermal_check.git acis_thermal_check
+python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/sot/backstop_history.git backstop_history
+python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/sot/acisfp_check.git acisfp_check
 
 # Linux
 # Note: cannot put conda-forge in front of shiny because then it picks up the other 
