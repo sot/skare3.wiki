@@ -41,6 +41,7 @@ conda create -n ska-builder setuptools_scm gitpython conda-build conda-verify ji
 ```
 cd ~/git/skare3
 git checkout shiny  # (or latest branch of shiny, e.g. shiny-pull-from-tag)
+conda activate ska-builder
 
 # Build everything at master. Need to exclude sherpa because it is newer than 4.12.1.
 python ska_builder.py --tag master --exclude sherpa --exclude Chandra.Time --exclude mica \
@@ -99,6 +100,8 @@ conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/a
 ```
 rm -rf builds  # linux
 rm -r -fo builds  # Window
+
+conda activate ska-builder
 
 python ska_builder.py --arch-specific --exclude Chandra.Time --exclude xija --exclude Ska.Numpy
 python ska_builder.py --tag shiny Chandra.Time xija
