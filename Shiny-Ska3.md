@@ -18,6 +18,7 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [ ] Deprecation warning in bleach that causes proseco post_check fail
 - [x] Check xija_gui_fit
 - [ ] Check aca_view
+- [ ] sherpa version reverted back to None for reasons unknown
 
 ### Installing
 
