@@ -1,10 +1,11 @@
 This describes notes and actions related to development of the `Shiny` Ska3 distribution. The current definition of `shiny` is:
 
 - Python 3.8.3
-- Contains the latest releases of all the core dependencies. Currently numpy is at 1.18.5.  Numpy 1.19rc1 is out but plan to stick with 1.18 here.
+- Contains the latest releases of all the core dependencies. Currently numpy is at 1.18.5.
 - Adds:
+  - [Jupyterlab](https://jupyterlab.readthedocs.io/en/stable/)
   - bootstrap-astropy for docs building
-- Conda 4.8+
+- Conda 4.8.3
 - Includes distributions built for linux (CentOS-7), MacOS (Catalina), Windows (Windows 10).
 
 ### To do / notes
@@ -18,7 +19,7 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [ ] Deprecation warning in bleach that causes proseco post_check fail
 - [x] Check xija_gui_fit
 - [ ] Check aca_view
-- [ ] sherpa version reverted back to None for reasons unknown
+- [x] sherpa version reverted back to None for reasons unknown (fixed)
 
 ### Installing
 
