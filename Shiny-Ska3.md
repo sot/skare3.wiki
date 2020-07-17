@@ -122,7 +122,7 @@ conda create -n shiny-tmp -c file://$PWD/builds \
  -c conda-forge \
  ska3-flight-latest ska3-core-latest
 # Windows
-conda create -n shiny-tmp -c file:///Users/aldcroft/git/skare3/builds -c defaults -c astropy -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c conda-forge ska3-flight-latest ska3-core-latest
+conda create -n shiny-tmp -c file:///Users/aldcroft/git/skare3/builds -c defaults -c astropy -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c conda-forge ska3-flight-latest ska3-core-latest "mkl<2020.0a0" "zstd<1.4.5.0a0"
 
 conda activate shiny-tmp
 python upload_packages.py --repo-dir repo-shiny
