@@ -339,7 +339,7 @@ Commit the `ska3-core` changes. Update `ska3-flight` with the new ska3-core vers
 
 ## Updating production and test environments
 
-First, notify the other maintainers that you are about to do the actual install (with email to aca@cfa).  Then
+First, notify the other maintainers that you are about to do the actual install (with email to aca@cfa).
 
 #### HEAD
 
@@ -354,6 +354,8 @@ source /proj/sot/ska3/flight/bin/ska_envs.sh
 conda update ska3-flight 
 ```
 #### GRETA
+
+Coordinate with FOT-matlab before proceeding.
 
 ska3-flight and ska3-matlab environments GRETA follow similar naming convention:
 ```
