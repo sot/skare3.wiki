@@ -82,14 +82,9 @@ summarized below, with further details to be added.
 1. Install any update of ska3-core metapackage to flight repository
 1. Make a tag or release against skare3 master corresponding to a ska3-flight or ska3-matlab release
 1. Get approval on the `ska3-flight` skare3 update(s) at LR board or controlling authority.
-1. Install updated `ska3-flight` package to **flight** ska3conda repository.
+1. [Install updated `ska3-flight` package to **flight** ska3conda repository.](#updating-the-ska3-conda-channel)
    1. This process is to copy the package into the flight channel and update the conda index.
-1. Install the updated package with `conda update ska3-flight` into the production environments.
-   1. for ska3-flight on HEAD, this install process is:
-      1. opening a new session on presto as aca user
-      1. sourcing into /proj/sot/ska3/flight
-      1. running 'conda list ska3-flight' to check current version
-      1. running 'conda update ska3-flight' (and confirming package update looks right)
+1. [Install the updated package into the production environments](#updating-production-and-test-environments).
 1. Sanity check testing, e.g. run package unit tests from IPython.  If this fails then start over and issue a bug fix release.  This will most likely have revealed some process error that needs to be corrected or prevented in the future.
 1. Notify community as needed
 
@@ -351,7 +346,8 @@ ska3-flight is installed on HEAD at
 Login as aca user on presto, then (assuming bash)
 ```
 source /proj/sot/ska3/flight/bin/ska_envs.sh
-conda update ska3-flight 
+conda list ska3-flight  # check version
+conda update ska3-flight  # confirm package update looks right
 ```
 #### GRETA
 
@@ -365,11 +361,14 @@ ska3-flight and ska3-matlab environments GRETA follow similar naming convention:
 /proj/sot/ska3/matlab32
 /proj/sot/ska3/matlab32/test
 ```
-Logged in as SOT user on chimchim and cheru (assuming bash):
+
+To install ska3-matlab, login as SOT user on chimchim and cheru and do the following (assuming bash):
 ```
-source /proj/sot/ska3/[flight|matlab]/bin/ska_envs.sh
-conda update ska3-[flight|matlab] 
+source /proj/sot/ska3/matlab/bin/ska_envs.sh
+conda list ska3-matlab  # check version
+conda update ska3-matlab  # confirm package update looks right
 ```
+Same thing with flight, mutatis mutandi.
 
 For ska3-matlab 32 bit, logged in as SOT user on chimchim (assuming bash):
 ```
