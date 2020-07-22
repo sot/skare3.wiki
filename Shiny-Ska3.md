@@ -21,6 +21,7 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [ ] Check aca_view [FAIL]
 - [x] sherpa version reverted back to None for reasons unknown (fixed)
 - [ ] Ensure rebased xija shiny (with step-function update) is included
+- [ ] Add acispy
 
 ### Installing
 
