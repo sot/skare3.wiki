@@ -13,6 +13,9 @@ This document provides a desired interface and outlines the process for building
     * [OSX](#OSX)
   * [Building locally](#building-locally)
   * [Updating the ska3-conda channel](#updating-the-ska3-conda-channel)
+* [Updating the core conda packages](#updating-the-core-conda-packages). (Still needs work)
+* [Updating production and test environments](#updating-production-and-test-environments)
+* [Setting up a New Production Environment](#Setting-up-a-new-production-environment)
 
 **Resources**
 
@@ -297,7 +300,9 @@ cd ..
 conda index osx-64
 ```
 
-### Update the "core" conda packages (still needs work)
+### Updating the core conda packages
+
+(still needs work)
 
 The `ska3-core` package should be updated once or twice a year to prevent core conda packages from getting too stale.  The process is to 
 
@@ -332,21 +337,50 @@ There is a defunct script, `ska_conda/pkg_defs/ska3-core/combine_arch.py`, that 
 Commit the `ska3-core` changes. Update `ska3-flight` with the new ska3-core version in the run requirements.  Tag the changes in skare3.  Then, rebuild ska3_builder, ska3-core, and ska3-flight.  Install the updated ska3-flight to a test area and test.  If all tests look good put updated packages in the web-accessible repository.
 
 
-## Package update process (Note: Do we want this here or is the "production" environment a special case of the runtime for users?)
-
-### Update
-Ideally, the actual update process should be very straightforward:
+## Updating production and test environments
 
 First, notify the other maintainers that you are about to do the actual install (with email to aca@cfa).  Then
 
-For HEAD ska3-flight update, login as aca user on presto, then (assuming bash)
+#### HEAD
+
+ska3-flight is installed on HEAD at
+* /proj/sot/ska3/flight
+
+Login as aca user on presto, then (assuming bash)
 ```
 source /proj/sot/ska3/flight/bin/ska_envs.sh
 conda update ska3-flight 
 ```
-For GRETA install, repeat as SOT user on machines chimchim and cheru.
+#### GRETA
 
-Finally, for a ska3-flight update, notify chandracode and mpweekly about the update.
+ska3-flight and ska3-matlab environments GRETA follow similar naming convention:
+* /proj/sot/ska3/flight
+* /proj/sot/ska3/matlab
+* /proj/sot/ska3/matlab/test
+* /proj/sot/ska3/matlab32
+* /proj/sot/ska3/matlab32/test
+
+Logged in as SOT user on chimchim and cheru (assuming bash):
+```
+source /proj/sot/ska3/[flight|matlab]/bin/ska_envs.sh
+conda update ska3-flight 
+```
+
+For ska3-matlab 32 bit, logged in as SOT user on chimchim (assuming bash):
+```
+source /proj/sot/ska3/matlab32/bin/ska_envs.sh
+conda update ska3-flight 
+```
+
+A special case is the 32 bit environment on cheru.
+Logged in as SOT user on cheru:
+```
+rsync -av --dry-run --delete chimchim:/proj/sot/ska3/matlab32/flight/ /proj/sot/ska3/matlab32/flight/
+```
+
+Finally:
+* notify chandracode about the update
+* for a ska3-flight update, also notify mpweekly about the update.
 
 ## Setting up a New Production Environment
 
