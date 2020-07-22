@@ -344,7 +344,9 @@ First, notify the other maintainers that you are about to do the actual install 
 #### HEAD
 
 ska3-flight is installed on HEAD at
-* /proj/sot/ska3/flight
+```
+/proj/sot/ska3/flight
+```
 
 Login as aca user on presto, then (assuming bash)
 ```
@@ -354,22 +356,23 @@ conda update ska3-flight
 #### GRETA
 
 ska3-flight and ska3-matlab environments GRETA follow similar naming convention:
-* /proj/sot/ska3/flight
-* /proj/sot/ska3/matlab
-* /proj/sot/ska3/matlab/test
-* /proj/sot/ska3/matlab32
-* /proj/sot/ska3/matlab32/test
-
+```
+/proj/sot/ska3/flight
+/proj/sot/ska3/matlab
+/proj/sot/ska3/matlab/test
+/proj/sot/ska3/matlab32
+/proj/sot/ska3/matlab32/test
+```
 Logged in as SOT user on chimchim and cheru (assuming bash):
 ```
 source /proj/sot/ska3/[flight|matlab]/bin/ska_envs.sh
-conda update ska3-flight 
+conda update ska3-[flight|matlab] 
 ```
 
 For ska3-matlab 32 bit, logged in as SOT user on chimchim (assuming bash):
 ```
 source /proj/sot/ska3/matlab32/bin/ska_envs.sh
-conda update ska3-flight 
+conda update ska3-matlab 
 ```
 
 A special case is the 32 bit environment on cheru.
