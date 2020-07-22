@@ -1,5 +1,19 @@
 This document provides a desired interface and outlines the process for building and maintaining Ska3 environments and the associated packages.
 
+## Contents
+
+* [Package update, testing and control process](#package-update-testing-and-control-process)
+  * [Package developer process](#package-developer-process)
+  * [Ska3 conda build maintainer process](#ska3-conda-build-maintainer-process)
+* [Creating and maintaining conda package builds](#creating-and-maintaining-conda-package-builds)
+  * [GitHub process](#github-process)
+  * [Metapackages](#metapackages)
+  * [Setting up build environments](#setting-up-build-environments)
+    * [Linux](#Linux)
+    * [OSX](#OSX)
+  * [Building locally](#building-locally)
+  * [Updating the ska3-conda channel](#updating-the-ska3-conda-channel)
+
 **Resources**
 
 - Ska and Ska3 environment planning doc (on google drive)
