@@ -16,12 +16,12 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [x] Remove Ska.Table
 - [ ] Perl for linux and OSX
 - [ ] Full tests on HEAD
-- [ ] Deprecation warning in bleach that causes proseco post_check fail
+- [ ] Deprecation warning in bleach that causes sparkles post_check fail
 - [x] Check xija_gui_fit
 - [ ] Check aca_view [FAIL]
 - [x] sherpa version reverted back to None for reasons unknown (fixed)
-- [ ] Ensure rebased xija shiny (with step-function update) is included
-- [ ] Add acispy
+- [x] Ensure rebased xija shiny (with step-function update) is included
+- [x] Add acispy
 
 ### Installing
 
