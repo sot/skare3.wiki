@@ -69,6 +69,7 @@ conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy -c conda-
 # Get into the environment and upload all the packages to the upstream
 # repository package provider.
 conda activate shiny-tmp
+rm -rf repo-shiny
 python upload_packages.py --repo-dir=repo-shiny
 conda index repo-shiny
 
@@ -92,10 +93,6 @@ python upload_packages.py --user=aca --host=kady \
 #################
 /export/tom/miniconda37/bin/conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny
 
-cd ~/git/skare3
-git checkout shiny
-/export/tom/miniconda37/bin/python fix_repodata.py /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny
-
 # Final install, back as user on CentOS-7 or Windows
 conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
   ska3-flight-latest ska3-core-latest
@@ -118,18 +115,12 @@ python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/
 # Linux
 # Note: cannot put conda-forge in front of shiny because then it picks up the other 
 # quaternion package instead of our Quaternion.
-conda create -n shiny-tmp -c file://$PWD/builds \
- -c defaults -c astropy \
- -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
- -c conda-forge \
- ska3-flight-latest ska3-core-latest
-# Windows
-conda create -n shiny-tmp -c file:///Users/aldcroft/git/skare3/builds -c defaults -c astropy -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c conda-forge ska3-flight-latest ska3-core-latest "mkl<2020.0a0" "zstd<1.4.5.0a0"
+conda create -n shiny-tmp -c file:///Users/aldcroft/git/skare3/builds -c defaults -c astropy -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c conda-forge ska3-flight-latest ska3-core-latest
 
 conda activate shiny-tmp
+rm -rf repo-shiny  # use -r -fo on Windows powershell
 python upload_packages.py --repo-dir repo-shiny
 conda index repo-shiny
-python fix_repodata.py repo-shiny
 
 # Linux
 conda create -n test-test  --dry-run --override-channels \
@@ -146,9 +137,6 @@ python upload_packages.py --user=aca --host=kady --repo-dir=/proj/sot/ska/www/AS
 # conda >= 4.8 and conda-build >= 3.18
 #################
 /export/tom/miniconda37/bin/conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny
-cd ~/git/skare3
-git checkout shiny
-/export/tom/miniconda37/bin/python fix_repodata.py /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny
 
 # Final install, back as user on CentOS-7 or Windows
 conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
