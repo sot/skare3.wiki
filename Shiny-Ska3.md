@@ -73,9 +73,6 @@ rm -rf repo-shiny
 python upload_packages.py --repo-dir=repo-shiny
 conda index repo-shiny
 
-# Fix local repodata files so dependencies match those in upstream repodata.json files
-python fix_repodata.py repo-shiny
-
 # Now do a dry run to create environment using only the uploaded packages. If this
 # succeeds to resolve packages then move on to next step.
 # --override-channels is important to avoid accidentally getting defaults packages.
