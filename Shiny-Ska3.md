@@ -22,7 +22,8 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [x] sherpa version reverted back to None for reasons unknown (fixed)
 - [x] Ensure rebased xija shiny (with step-function update) is included
 - [x] Add acispy
-- [ ] Build package for latest `testr` with disable-caching (already installed to HEAD)
+- [ ] Latest `testr` with disable-caching (already installed to HEAD)
+- [ ] Latest `Ska.engarchive` with remote eng_archive path splitting
 
 ### Installing
 
