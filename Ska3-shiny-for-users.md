@@ -22,6 +22,7 @@ and tested binary conda distribution for Windows 10. This will be the basis for 
 
 1. [Installing ska3-shiny runtime environment](#installing-ska3-runtime-environment)
 1. [Testing Ska3](#testing-ska3)
+1. [Installing Ska3 flight distribution with conda 4.8](#installing-ska3-flight-distribution-with-conda-48)
 
 ## Installing Ska3-shiny runtime environment
 
@@ -50,7 +51,7 @@ with version 4.8 or higher (`conda --version`), then you can skip these steps an
 **Important note about older conda**
 
 If you have installed standalone Ska3 previously and have an version of conda older than 4.8, this is
-not compatible with ska3-shiny. See 
+not compatible with ska3-shiny. See [Installing Ska3 flight distribution with conda 4.8](#installing-ska3-flight-distribution-with-conda-48).
 
 **The steps for creating a new conda environment are as follows:**
 
@@ -113,13 +114,6 @@ could have called it `my-ska` or whatever you want.
 If you make a new shell window then you need to `conda activate ska3-shiny` to get into Ska3-shiny
 again.
 
-## Installing Ska3 flight distribution with conda 4.8
-
-The official flight distribution of Ska3 can be installed with conda 4.8 with this command:
-```
-conda create -n ska3 -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-flight
-```
-
 ## Testing Ska3-shiny
 
 Congratulations, you should now have all the Ska3 packages installed!
@@ -170,3 +164,10 @@ python -c "import xija; xija.test()"
 ```
 
 If you scroll up through the outputs there should not be any errors. Warnings are generally OK.
+
+## Installing Ska3 flight distribution with conda 4.8
+
+The official flight distribution of Ska3 can be installed with conda 4.8 with this command:
+```
+conda create -n ska3 -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-flight
+```
