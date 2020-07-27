@@ -21,12 +21,21 @@ source /proj/sot/ska3/shiny/bin/ska_envs.csh  # or ska_envs.sh for bash users
 ### Installing conda
 
 The basis for using and managing Ska3 is the [Conda package
-manager](https://conda.io/docs/).  So this needs to be installed before anything
+manager](https://conda.io/docs/) and this needs to be installed before anything
 else can be done.  If you already have the conda package manager installed
 with version 4.8 or higher (`conda --version`), then you can skip these steps and go to the 
 [Create Ska3 environment](#create-ska3-environment) section.
 
-The steps for creating a new conda environment are as follows:
+**Important note about older conda**
+
+If you have installed standalone Ska3 previously and have an version of conda older than 4.8, this is
+not compatible with ska3-shiny. To deal
+with this you will need to reinstall ska3-flight using conda 4.8 as follows:
+```
+conda create -n ska3 -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-flight
+```
+
+**The steps for creating a new conda environment are as follows:**
 
 1. Get one of the following files by URL:
 ```
@@ -35,9 +44,13 @@ https://repo.continuum.io/miniconda/Miniconda3-py38_4.8.3-MacOSX-x86_64.sh
 https://repo.continuum.io/miniconda/Miniconda3-py38_4.8.3-Windows-x86_64.exe
 ```
 
+**For Windows** follow the instructions for [Installing on Windows](https://docs.conda.io/projects/conda/en/latest/user-guide/install/windows.html) or consult your local Windows expert.
+
+**For linux and MacOSX** proceed with the following steps.
+
 2. Open a terminal window and change to the downloads directory for your browser.
 
-3. The installer is called something like `Miniconda--py38_<version>-<OS>.sh`. Find it and then
+3. The installer is called something like `Miniconda--py38_4.8.3-<OS>.sh`. Find it and then
    enter the following (without the `%`, which is used as the linux prompt in all these
    examples):
 
