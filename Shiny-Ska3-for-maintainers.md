@@ -24,6 +24,7 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [x] Add acispy
 - [ ] Latest `testr` with disable-caching (already installed to HEAD)
 - [ ] Latest `Ska.engarchive` with remote eng_archive path splitting
+- [ ] Latest Chandra.Time in shiny branch with IERS download disable
 
 ### Installing
 
