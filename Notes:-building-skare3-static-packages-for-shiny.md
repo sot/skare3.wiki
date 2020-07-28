@@ -184,5 +184,5 @@ To build the skare3-static packages for the shiny release on an OSX Catalina mac
 1. get a copy of the MacOS SDK per [Anaconda compiler notes](https://docs.conda.io/projects/conda-build/en/latest/resources/compiler-tools.html#macos-sdk)
    1. I used the MacOSX10.9.sdk
    1. I just tried to follow the directions here but am not entirely sure this SDK is used/respected.
-1. put the SDK in the path that matches the conda_build_config.yaml path (or update path in those files in xtime, perl-core-deps, and perl-chandra-time recipe directories)
+
 
