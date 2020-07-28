@@ -201,15 +201,61 @@ conda activate shiny-tmp
 
 # Install the perl pieces from the load build repo while also verifying the set is reasonable
 conda install -c file://$PWD/builds perl-core-deps perl-ska-classic perl-app-cpanminus
-Collecting package metadata (current_repodata.json): doneSolving environment: - Warning: 8 possible package resolutions (only showing differing packages):  - https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::ca-certificates-2020.6.24-0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::certifi-2020.6.20-py38_0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::openssl-1.1.1g-h1de35cc_0  - defaults/osx-64::ca-certificates-2020.6.24-0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::certifi-2020.6.20-py38_0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::openssl-1.1.1g-h1de35cc_0  - defaults/osx-64::openssl-1.1.1g-h1de35cc_0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::ca-certificates-2020.6.24-0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::certifi-2020.6.20-py38_0  - defaults/osx-64::ca-certificates-2020.6.24-0, defaults/osx-64::openssl-1.1.1g-h1de35cc_0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::certifi-2020.6.20-py38_0  - defaults/osx-64::certifi-2020.6.20-py38_0, defaults/osx-64::openssl-1.1.1g-h1de35cc_0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::ca-certificates-2020.6.24-0  - defaults/osx-64::ca-certificates-2020.6.24-0, defaults/osx-64::certifi-2020.6.20-py38_0, defaults/osx-64::openssl-1.1.1g-h1de35cc_0  - defaults/osx-64::certifi-2020.6.20-py38_0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::ca-certificates-2020.6.24-0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::openssl-1.1.1g-h1de35cc_0  - defaults/osx-64::ca-certificates-2020.6.24-0, defaults/osx-64::certifi-2020.6.20-py38_0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::openssl-1.1.1g-h1de35ccdone
+```
+
+Output looks like
+
+```
+Collecting package metadata (current_repodata.json): done
+Solving environment: 
+- Warning: 8 possible package resolutions (only showing differing packages):  
+- https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::ca-certificates-2020.6.24-0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::certifi-2020.6.20-py38_0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::openssl-1.1.1g-h1de35cc_0  - defaults/osx-64::ca-certificates-2020.6.24-0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::certifi-2020.6.20-py38_0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::openssl-1.1.1g-h1de35cc_0  
+- defaults/osx-64::openssl-1.1.1g-h1de35cc_0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::ca-certificates-2020.6.24-0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::certifi-2020.6.20-py38_0  
+- defaults/osx-64::ca-certificates-2020.6.24-0, defaults/osx-64::openssl-1.1.1g-h1de35cc_0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::certifi-2020.6.20-py38_0  - defaults/osx-64::certifi-2020.6.20-py38_0, defaults/osx-64::openssl-1.1.1g-h1de35cc_0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::ca-certificates-2020.6.24-0  
+- defaults/osx-64::ca-certificates-2020.6.24-0, defaults/osx-64::certifi-2020.6.20-py38_0, defaults/osx-64::openssl-1.1.1g-h1de35cc_0  - defaults/osx-64::certifi-2020.6.20-py38_0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::ca-certificates-2020.6.24-0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::openssl-1.1.1g-h1de35cc_0  
+- defaults/osx-64::ca-certificates-2020.6.24-0, defaults/osx-64::certifi-2020.6.20-py38_0, https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny/osx-64::openssl-1.1.1g-h1de35ccdone
 
 ## Package Plan ##
   environment location: /Users/jean/miniconda3/envs/shiny-tmp
-  added / updated specs:    - perl-app-cpanminus    - perl-core-deps    - perl-ska-classic
+  added / updated specs:    
+- perl-app-cpanminus    
+- perl-core-deps    
+- perl-ska-classic
 
 The following packages will be downloaded:
-    package                    |            build    ---------------------------|-----------------    perl-5.26.2                |       h4e221da_0         9.5 MB    perl-app-cpanminus-1.7044  |          pl526_0         237 KB  file:///Users/jean/git/skare3-static/builds    perl-core-deps-0.3         |py38pl526h0a44026_0         1.2 MB  file:///Users/jean/git/skare3-static/builds    perl-ska-classic-0.6       |          pl526_0         7.8 MB  file:///Users/jean/git/skare3-static/builds    pkg-config-0.29.2          |       h3efe00b_8         228 KB    zip-3.0                    |       hd605571_0         102 KB    ------------------------------------------------------------                                           Total:        19.1 MB
+    package                    |            build    
+    ---------------------------|-----------------    
+    perl-5.26.2                |       h4e221da_0         9.5 MB    
+    perl-app-cpanminus-1.7044  |          pl526_0         237 KB  file:///Users/jean/git/skare3-static/builds    
+    perl-core-deps-0.3         |py38pl526h0a44026_0       1.2 MB  file:///Users/jean/git/skare3-static/builds    
+    perl-ska-classic-0.6       |          pl526_0         7.8 MB  file:///Users/jean/git/skare3-static/builds    
+    pkg-config-0.29.2          |       h3efe00b_8         228 KB    
+    zip-3.0                    |       hd605571_0         102 KB    
+    ------------------------------------------------------------                                                      
+                                           Total:        19.1 MB
+
 The following NEW packages will be INSTALLED:
-  perl               pkgs/main/osx-64::perl-5.26.2-h4e221da_0  perl-app-cpanminus builds/osx-64::perl-app-cpanminus-1.7044-pl526_0  perl-core-deps     builds/osx-64::perl-core-deps-0.3-py38pl526h0a44026_0  perl-ska-classic   builds/osx-64::perl-ska-classic-0.6-pl526_0  pkg-config         pkgs/main/osx-64::pkg-config-0.29.2-h3efe00b_8  zip                pkgs/main/osx-64::zip-3.0-hd605571_0
+  perl               pkgs/main/osx-64::perl-5.26.2-h4e221da_0  
+  perl-app-cpanminus builds/osx-64::perl-app-cpanminus-1.7044-pl526_0  
+  perl-core-deps     builds/osx-64::perl-core-deps-0.3-py38pl526h0a44026_0  
+  perl-ska-classic   builds/osx-64::perl-ska-classic-0.6-pl526_0  
+  pkg-config         pkgs/main/osx-64::pkg-config-0.29.2-h3efe00b_8  zip                
+  pkgs/main/osx-64::zip-3.0-hd605571_0
 
 ```
+Then
+```
+# Make a local repo with the shiny stuff plus Perl pieces
+cd ~/git/skare3
+rm -rf repo-shiny
+python upload_packages.py --repo-dir=repo-shiny
+conda index repo-shiny
+
+# Test it is complete
+conda create -n test-test --dry-run --override-channels -c file://$PWD/repo-shiny ska3-flight-latest ska3-core-latest perl-core-deps perl-ska-classic perl-app-cpanminus
+
+# Upload.  
+python upload_packages.py --user aca --host kady.cfa.harvard.edu --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny_plus_perl
+
+# Make a full ska3-shiny with the Perl pieces from the new repo
+conda create -n ska3-shiny --override-channels -c https://icxc.harvard.edu/aspect/ska3-conda/shiny_plus_perl ska3-flight-latest ska3-core-latest perl-core-deps perl-ska-classic 
