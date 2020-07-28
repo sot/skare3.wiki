@@ -21,12 +21,12 @@ conda create -n shiny-tmp -c file://$PWD/localbuild/builds -c https://icxc.cfa.h
 
 cd ~/skare3
 conda activate shiny-tmp
-(at this point, not sure why conda was mad at me, but I couldn't get the shiny-tmp python in my path:(shiny-tmp) 
-jeanconn-fido> echo $CONDA_PREFIX
-/fido.real/conda_4.8.3_py38/envs/shiny-tmp
-(shiny-tmp) jeanconn-fido> which python
-/fido.real/conda_4.8.3_py38/bin/python
-But python clearly in my shiny-tmp environment.  So I started a new terminal)
+#(at this point, not sure why conda was mad at me, but I couldn't get the shiny-tmp python in my path:
+#(shiny-tmp) jeanconn-fido> echo $CONDA_PREFIX
+#/fido.real/conda_4.8.3_py38/envs/shiny-tmp
+#(shiny-tmp) jeanconn-fido> which python
+#/fido.real/conda_4.8.3_py38/bin/python
+#But python clearly in my shiny-tmp environment.  So I started a new terminal)
 
 rm -rf repo-shiny  
 python upload_packages.py --repo-dir repo-shiny
