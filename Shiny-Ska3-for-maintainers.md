@@ -25,6 +25,21 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [ ] Latest `testr` with disable-caching (already installed to HEAD)
 - [ ] Latest `Ska.engarchive` with remote eng_archive path splitting
 - [ ] Latest Chandra.Time in shiny branch with IERS download disable
+- [ ] Latest `ska_testr` with kadi regress improvement
+
+### Testing
+
+Set up local `data` and `share` directories.
+
+- Install arc from master and run.
+- Copy a subset of cheta content directories (probably same as used for cheta_sync and/or the ska_testr regression) and run shadow update process via task_schedule.
+- Copy kadi data and run shadow update process.
+
+#### Forward and fix
+
+Some packages are not that easy to test on the side but can tolerate a downtime of a week or so.
+
+- Mica?
 
 ### Installing
 
