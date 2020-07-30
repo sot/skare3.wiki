@@ -78,11 +78,15 @@ python ska_builder.py --tag shiny --repo-url https://github.com/sot/acis_thermal
 python ska_builder.py --tag shiny --repo-url https://github.com/sot/backstop_history.git backstop_history
 python ska_builder.py --tag shiny --repo-url https://github.com/sot/acisfp_check.git acisfp_check
 
+# Ska3-static (perl)
+cd ~/git/skare3-static
+python build.py --build-root=../skare
+
 # Make a temporary environment using external package repos to solve for
 # package configuration and download all necessary packages.
 # Note that conda-forge contains a quaternion package, so channel order matters.
 conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy -c conda-forge \
- ska3-flight-latest ska3-core-latest
+ ska3-flight-latest ska3-core-latest ska3-perl-latest
 
 # Get into the environment and upload all the packages to the upstream
 # repository package provider.
@@ -94,7 +98,8 @@ conda index repo-shiny
 # Now do a dry run to create environment using only the uploaded packages. If this
 # succeeds to resolve packages then move on to next step.
 # --override-channels is important to avoid accidentally getting defaults packages.
-conda create -n test-test --dry-run --override-channels -c file://$PWD/repo-shiny ska3-flight-latest ska3-core-latest
+conda create -n test-test --dry-run --override-channels -c file://$PWD/repo-shiny \
+ ska3-flight-latest ska3-core-latest ska3-perl-latest
 
 # Put them up on the server.  Note that the output directory (shiny) along with the
 # subdirs noarch, {win,osx,linux}-64 need to all exist already.
