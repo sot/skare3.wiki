@@ -145,7 +145,6 @@ python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/
 python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/sot/backstop_history.git backstop_history
 python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/sot/acisfp_check.git acisfp_check
 
-
 # Perl packages [ linux ONLY ]
 cd ../skare3-static
 python build.py all --build-root=../skare
