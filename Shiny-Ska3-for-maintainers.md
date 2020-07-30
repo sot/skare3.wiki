@@ -81,8 +81,9 @@ python ska_builder.py --tag shiny --repo-url https://github.com/sot/backstop_his
 python ska_builder.py --tag shiny --repo-url https://github.com/sot/acisfp_check.git acisfp_check
 
 # Ska3-static (perl)
-cd ~/git/skare3-static
+cd ../skare3-static
 python build.py --build-root=../skare
+cd ../skare3
 
 # Make a temporary environment using external package repos to solve for
 # package configuration and download all necessary packages.
