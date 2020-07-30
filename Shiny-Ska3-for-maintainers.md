@@ -135,21 +135,36 @@ python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/
 python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/sot/backstop_history.git backstop_history
 python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/sot/acisfp_check.git acisfp_check
 
-# Linux
+# Ska3-static (perl)
+cd ../skare3-static
+python build.py all --build-root=../skare
+cd ../skare3
+
 # Note: cannot put conda-forge in front of shiny because then it picks up the other 
 # quaternion package instead of our Quaternion.
-conda create -n shiny-tmp -c file:///Users/aldcroft/git/skare3/builds -c defaults -c astropy -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c conda-forge ska3-flight-latest ska3-core-latest
+# linux
+conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy \
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c conda-forge \
+  ska3-flight-latest ska3-core-latest ska3-perl-latest
+# Windows
+conda create -n shiny-tmp -c file:///Users/aldcroft/git/skare3/builds -c defaults -c astropy `
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c conda-forge `
+  ska3-flight-latest ska3-core-latest
 
 conda activate shiny-tmp
-rm -rf repo-shiny  # use -r -fo on Windows powershell
+rm -rf repo-shiny  # linux
+rm -r -fo repo-shiny  # Windows
 python upload_packages.py --repo-dir repo-shiny
 conda index repo-shiny
 
-# Linux
+# linux
 conda create -n test-test  --dry-run --override-channels \
-  -c file://$PWD/repo-shiny ska3-flight-latest ska3-core-latest
+  -c file://$PWD/repo-shiny \
+  ska3-flight-latest ska3-core-latest ska3-perl-latest
 # Windows
-conda create -n test-test  --dry-run --override-channels -c file:///Users/aldcroft/git/skare3/repo-shiny ska3-flight-latest ska3-core-latest
+conda create -n test-test  --dry-run --override-channels `
+  -c file:///Users/aldcroft/git/skare3/repo-shiny `
+  ska3-flight-latest ska3-core-latest
 
 # Upload packages to kady server
 python upload_packages.py --user=aca --host=kady --repo-dir=/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny [--dry-run]
