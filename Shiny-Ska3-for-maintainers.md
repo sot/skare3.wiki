@@ -118,7 +118,7 @@ python upload_packages.py --user=aca --host=kady \
 
 # Final install, back as user on CentOS-7 or Windows
 conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
-  ska3-flight-latest ska3-core-latest
+  ska3-flight-latest ska3-core-latest ska3-perl-latest
 ```
 
 #### On linux (CentOS-7) and Windows-10
@@ -185,7 +185,11 @@ python upload_packages.py --user=aca --host=kady --repo-dir=/proj/sot/ska/www/AS
 /export/tom/miniconda37/bin/conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/shiny
 
 # Final install, back as user on CentOS-7 or Windows
+# linux
 conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
+  ska3-flight-latest ska3-core-latest ska3-perl-latest
+# Windows
+conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny `
   ska3-flight-latest ska3-core-latest
 ```
 
@@ -199,7 +203,7 @@ bash Miniconda3-py38_4.8.3-Linux-x86_64.sh -b -p /proj/sot/ska3/shiny
 setenv PATH /proj/sot/ska3/shiny/bin:$PATH
 
 conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
-      ska3-flight-latest ska3-core-latest
+  ska3-flight-latest ska3-core-latest ska3-perl-latest
 ```
 
 ### Package details
