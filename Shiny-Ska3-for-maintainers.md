@@ -135,10 +135,18 @@ python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/
 python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/sot/backstop_history.git backstop_history
 python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/sot/acisfp_check.git acisfp_check
 
-# Ska3-static (perl)
+
+# Perl packages [ linux ONLY ]
 cd ../skare3-static
 python build.py all --build-root=../skare
 cd ../skare3
+
+# Need to force using the conda-forge version of perl because the defaults linux
+# build appears to be broken. Do this by putting this build into our builds/ area
+# where it gets priority in subsequent `conda create` commands.
+wget https://conda.anaconda.org/conda-forge/linux-64/perl-5.26.2-h516909a_1006.tar.bz2
+mv perl-5.26.2-*.tar.bz2 builds/linux-64
+conda index builds
 
 # Note: cannot put conda-forge in front of shiny because then it picks up the other 
 # quaternion package instead of our Quaternion.
