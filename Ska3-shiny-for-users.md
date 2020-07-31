@@ -10,12 +10,13 @@ associated applications. The `shiny` distribution is a major update to Ska3 that
   - [very handy debug print format](https://docs.python.org/3/whatsnew/3.8.html#f-strings-support-for-self-documenting-expressions-and-debugging)
    
 - Latest release of every core dependency, often including several years of new development / bug fixes
-  - Numpy 1.12 (Jan-2017) => 1.18: stricter in many ways for more reliable code but may cause breakage.
-  - Matplotlib 2.0 (Jan-2017) => 3.2
-  - Scipy 0.19 (Mar-2017) => 1.5
+  - `Numpy` 1.12 (Jan-2017) => 1.18: stricter in many ways for more reliable code but may cause breakage.
+  - `Matplotlib` 2.0 (Jan-2017) => 3.2
+  - `Scipy` 0.19 (Mar-2017) => 1.5
 - Adds [Jupyterlab](https://jupyterlab.readthedocs.io/en/stable/): next generation Jupyter notebook environment
-- Update Chandra.Time 3.20 =>  4.0 with change that `2020:001` => `2020:001:00:00:00` instead of `2020:001:12:00:00`. This
+- Update `Chandra.Time` 3.20 =>  4.0 with change that `2020:001` => `2020:001:00:00:00` instead of `2020:001:12:00:00`. This
   can break code (especially tests) that use the shorthand YYYY:DDD notation for dates.
+- Includes `CxoTime` which is now ready for production use.
 
 In addition to distributions built for linux (CentOS-7+) and MacOSX (Catalina), `shiny` adds a fully-functional
 and tested binary conda distribution for Windows 10. This will be the basis for FOT MATLAB tools in a future release.
