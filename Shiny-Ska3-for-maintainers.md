@@ -19,13 +19,8 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [ ] Deprecation warning in bleach that causes sparkles post_check fail
 - [x] Check xija_gui_fit
 - [ ] Check aca_view [FAIL]
-- [x] sherpa version reverted back to None for reasons unknown (fixed)
-- [x] Ensure rebased xija shiny (with step-function update) is included
-- [x] Add acispy
 - [ ] Latest `testr` with ignoring bleach ABC warnings
-- [x] Latest `Ska.engarchive` with remote eng_archive path splitting
-- [x] Latest Chandra.Time in shiny branch with IERS download disable
-- [x] Latest `ska_testr` with kadi regress improvement
+- [ ] Latest `cxotime` with better now functionality.
 
 ### Installing
 
