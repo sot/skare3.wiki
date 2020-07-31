@@ -221,30 +221,6 @@ Set up local `data` directories.
 
 #### Known issues
 
-The kadi regression test writes into the distribution tree, which fails when running as a user without permissions:
-```
-Traceback (most recent call last):
-  File "./manage.py", line 11, in <module>
-    execute_from_command_line(sys.argv)
-  File "/proj/sot/ska3/shiny/lib/python3.8/site-packages/django/core/management/__init__.py", line 401, in execute_from_command_line
-    utility.execute()
-  File "/proj/sot/ska3/shiny/lib/python3.8/site-packages/django/core/management/__init__.py", line 395, in execute
-    self.fetch_command(subcommand).run_from_argv(self.argv)
-  File "/proj/sot/ska3/shiny/lib/python3.8/site-packages/django/core/management/base.py", line 328, in run_from_argv
-    self.execute(*args, **cmd_options)
-  File "/proj/sot/ska3/shiny/lib/python3.8/site-packages/django/core/management/base.py", line 369, in execute
-    output = self.handle(*args, **options)
-  File "/proj/sot/ska3/shiny/lib/python3.8/site-packages/django/core/management/base.py", line 83, in wrapped
-    res = handle_func(*args, **kwargs)
-  File "/proj/sot/ska3/shiny/lib/python3.8/site-packages/django/core/management/commands/makemigrations.py", line 182, in handle
-    self.write_migration_files(changes)
-  File "/proj/sot/ska3/shiny/lib/python3.8/site-packages/django/core/management/commands/makemigrations.py", line 213, in write_migration_files
-    os.makedirs(migrations_directory, exist_ok=True)
-  File "/proj/sot/ska3/shiny/lib/python3.8/os.py", line 223, in makedirs
-    mkdir(name, mode)
-PermissionError: [Errno 13] Permission denied: '/proj/sot/ska3/shiny/lib/python3.8/site-packages/kadi/events/migrations'
-```
-
 #### Forward and fix
 
 Some packages are not that easy to test on the side but can tolerate a downtime of a week or so.
