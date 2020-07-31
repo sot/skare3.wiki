@@ -22,7 +22,7 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [x] sherpa version reverted back to None for reasons unknown (fixed)
 - [x] Ensure rebased xija shiny (with step-function update) is included
 - [x] Add acispy
-- [x] Latest `testr` with disable-caching (already installed to HEAD)
+- [ ] Latest `testr` with ignoring bleach ABC warnings
 - [x] Latest `Ska.engarchive` with remote eng_archive path splitting
 - [x] Latest Chandra.Time in shiny branch with IERS download disable
 - [x] Latest `ska_testr` with kadi regress improvement
