@@ -104,6 +104,7 @@ named `ska3-shiny` by copy-pasting this long command:
 ```
 conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny ska3-core-latest ska3-flight-latest
 ```
+On linux and MacOSX you can optionally install `ska3-perl-latest` as well. This is mostly for aspect-specific apps like starcheck.
 
 After you see the list of packages, accept, and see that the install finished.  Then you
 can get into the Ska3-shiny environment
@@ -112,6 +113,7 @@ can get into the Ska3-shiny environment
 ```
 It's done and now you have a `ska3-shiny` environment!  The name `ska3-shiny` is not magic, and you
 could have called it `my-ska` or whatever you want.  
+
 
 If you make a new shell window then you need to `conda activate ska3-shiny` to get into Ska3-shiny
 again.
