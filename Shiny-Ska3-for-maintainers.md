@@ -16,11 +16,11 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [x] Remove Ska.Table
 - [ ] Perl for linux and OSX
 - [ ] Full tests on HEAD
-- [ ] Deprecation warning in bleach that causes sparkles post_check fail
+- [x] Deprecation warning in bleach that causes sparkles post_check fail
 - [x] Check xija_gui_fit
 - [ ] Check aca_view [FAIL]
-- [ ] Latest `testr` with ignoring bleach ABC warnings
-- [ ] Latest `cxotime` with better now functionality.
+- [x] Latest `testr` with ignoring bleach ABC warnings
+- [x] Latest `cxotime` with better now functionality.
 
 ### Installing
 
