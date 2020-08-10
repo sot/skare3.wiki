@@ -14,7 +14,7 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [ ] Make ska3-flight and ska3-core with the right versions
 - [ ] Update `combine_arch.py` to work with Windows
 - [x] Remove Ska.Table
-- [ ] Perl for linux and OSX
+- [x] Perl for linux and OSX
 - [ ] Full tests on HEAD
 - [x] Deprecation warning in bleach that causes sparkles post_check fail
 - [x] Check xija_gui_fit
