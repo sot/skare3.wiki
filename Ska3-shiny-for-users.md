@@ -14,6 +14,7 @@ associated applications. The `shiny` distribution is a major update to Ska3 that
   - `Matplotlib` 2.0 (Jan-2017) => 3.2
   - `Scipy` 0.19 (Mar-2017) => 1.5
 - Adds [Jupyterlab](https://jupyterlab.readthedocs.io/en/stable/): next generation Jupyter notebook environment
+  - See https://towardsdatascience.com/jupyter-lab-evolution-of-the-jupyter-notebook-5297cacde6b
 - Update `Chandra.Time` 3.20 =>  4.0 with change that `2020:001` => `2020:001:00:00:00` instead of `2020:001:12:00:00`. This
   can break code (especially tests) that use the shorthand YYYY:DDD notation for dates.
 - Includes `CxoTime` which is now ready for production use.
