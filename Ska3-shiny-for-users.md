@@ -6,6 +6,7 @@ associated applications. The `shiny` distribution is a major update to Ska3 that
 - Python 3.6 => 3.8: many very useful new features ([What's New 3.7](https://docs.python.org/3/whatsnew/3.7.html), [What's New 3.8](https://docs.python.org/3/whatsnew/3.8.html)).  Highlights:
   - `dict` is now ordered by insertion order
   - [dataclasses](https://docs.python.org/3/library/dataclasses.html#module-dataclasses)
+     - [A gentler way of classes in Python](https://realpython.com/python-data-classes/)
   - ["walrus" operator](https://docs.python.org/3/whatsnew/3.8.html#assignment-expressions)
   - [very handy debug print format](https://docs.python.org/3/whatsnew/3.8.html#f-strings-support-for-self-documenting-expressions-and-debugging)
    
