@@ -14,6 +14,12 @@ associated applications. The `shiny` distribution is a major update to Ska3 that
   - `Numpy` 1.12 (Jan-2017) => 1.18: stricter in many ways for more reliable code but may cause breakage.
   - `Matplotlib` 2.0 (Jan-2017) => 3.2
   - `Scipy` 0.19 (Mar-2017) => 1.5
+  - `Astropy` 4.0.1 (hopefully 4.1 to be released soon)
+    - https://docs.astropy.org/en/v4.0.1/whatsnew/4.0.html#whatsnew-4-0-time-ymdhms
+    - https://docs.astropy.org/en/v4.0.1/whatsnew/4.0.html#whatsnew-4-0-table-new
+    - https://docs.astropy.org/en/v4.0.1/whatsnew/4.0.html#improvements-to-performance-for-tables
+    - https://docs.astropy.org/en/v3.1.2/whatsnew/3.1.html#whatsnew-3-1-table
+    - https://docs.astropy.org/en/v3.1.2/whatsnew/3.1.html#improvements-and-new-features-in-time
 - Adds [Jupyterlab](https://jupyterlab.readthedocs.io/en/stable/): next generation Jupyter notebook environment
   - See https://towardsdatascience.com/jupyter-lab-evolution-of-the-jupyter-notebook-5297cacde6b
 - Update `Chandra.Time` 3.20 =>  4.0 with change that `2020:001` => `2020:001:00:00:00` instead of `2020:001:12:00:00`. This
