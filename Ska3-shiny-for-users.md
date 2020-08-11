@@ -24,7 +24,11 @@ associated applications. The `shiny` distribution is a major update to Ska3 that
   - See https://towardsdatascience.com/jupyter-lab-evolution-of-the-jupyter-notebook-5297cacde6b
 - Update `Chandra.Time` 3.20 =>  4.0 with change that `2020:001` => `2020:001:00:00:00` instead of `2020:001:12:00:00`. This
   can break code (especially tests) that use the shorthand YYYY:DDD notation for dates.
-- Includes `CxoTime` which is now ready for production use.
+- Includes `CxoTime` which is now ready for production use (planning tutorial next AoC)
+- `Chandra.cmd_states` deprecated in favor of `kadi.commands.states`, `Ska.ParseCM` deprecated in favor of `parse_cm`.
+```
+FutureWarning: Ska.ParseCM is deprecated, use parse_cm instead
+```
 - Other new packages of note:
   - `acispy`: Enhanced Ska data collection and plotting [local guru: John Z].
   - `python-docx` and `docxtpl`: Python library for creating and updating Microsoft Word (.docx) files [local guru: Misty].
@@ -199,3 +203,15 @@ The official flight distribution of Ska3 can be installed with conda 4.8 with th
 ```
 conda create -n ska3 -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-flight
 ```
+
+## Community testing
+
+The Ska3 shiny distribution is passing all unit tests and regression tests (except for perl dependencies like starcheck, which is still in work). This means that the environment should mostly just work without major problems. 
+
+However, because of the major core package updates we need to have members of the community doing three things:
+
+- Carefully testing all flight critical code that uses Ska3 and documenting your test results.
+- Using Ska3 shiny for day to day analysis work and taking note (and reporting) anything unexpected. For myself, I changed my usual "ska3" alias to bring up ska3-shiny instead.
+- Have fun exploring all the new features and let us know what you found at a DAWG. Contest for the best use of the walrus operator!
+
+If you have any questions or find the instructions on how to use Ska3 shiny unclear, please let us know and you will get help.  Send email to aca@cfa.harvard.edu or go on Slack.
