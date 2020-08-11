@@ -18,6 +18,18 @@ associated applications. The `shiny` distribution is a major update to Ska3 that
 - Update `Chandra.Time` 3.20 =>  4.0 with change that `2020:001` => `2020:001:00:00:00` instead of `2020:001:12:00:00`. This
   can break code (especially tests) that use the shorthand YYYY:DDD notation for dates.
 - Includes `CxoTime` which is now ready for production use.
+- Other new packages of note:
+  - `acispy`: Enhanced Ska data collection and plotting [local guru: John Z].
+  - `python-docx` and `docxtpl`: Python library for creating and updating Microsoft Word (.docx) files [local guru: Misty].
+  - `filelock`: Platform independent file lock that supports the with-statement.
+  - `jira`: Python library to work with Jira APIs [local guru: Steve M].
+  - `mpld3`: Make live browser or notebook plots using matplotlib (https://mpld3.github.io/)
+  - `pandoc`: Universal document converter (https://pandoc.org/)
+  - `pycosat`: SAT solver for computer geeks.
+
+- Updated packages of note:
+  - `conda` 4.8.3: not compatible with previous Ska3 conda (4.3) or any conda < 4.7
+  - `pytest` 5.4.3: much improved and stricter than previous pytest 3.2.1; shows warnings by default.
 
 In addition to distributions built for linux (CentOS-7+) and MacOSX (Catalina), `shiny` adds a fully-functional
 and tested binary conda distribution for Windows 10. This will be the basis for FOT MATLAB tools in a future release.
