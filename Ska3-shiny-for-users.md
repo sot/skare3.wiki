@@ -31,12 +31,12 @@ FutureWarning: Ska.ParseCM is deprecated, use parse_cm instead
 ```
 - Other new packages of note:
   - `acispy`: Enhanced Ska data collection and plotting [local guru: John Z].
-  - `python-docx` and `docxtpl`: Python library for creating and updating Microsoft Word (.docx) files [local guru: Misty].
+  - `python-docx` and `docxtpl`: Python library for creating and updating Microsoft Word (.docx) files [local guru: John S].
   - `filelock`: Platform independent file lock that supports the with-statement.
   - `jira`: Python library to work with Jira APIs [local guru: Steve M].
   - `libarchive`: One-stop compressed archive creation and extraction (zip, tar, bz2, bstd) (https://github.com/dsoprea/PyEasyArchive)
   - `mpld3`: Make live browser or notebook plots using matplotlib (https://mpld3.github.io/)
-  - `pandoc`: Universal document converter (https://pandoc.org/)
+  - `pandoc`: Universal document converter (https://pandoc.org/) [local guru: Misty]
   - `pycosat`: SAT solver for computer geeks.
   - `ruamel_yaml`: Newer YAML interface with support for YAML 1.2 (https://yaml.readthedocs.io/en/latest/overview.html).
   - `snappy`: Fast compression library from Google.
