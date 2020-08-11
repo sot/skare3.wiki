@@ -23,11 +23,14 @@ associated applications. The `shiny` distribution is a major update to Ska3 that
   - `python-docx` and `docxtpl`: Python library for creating and updating Microsoft Word (.docx) files [local guru: Misty].
   - `filelock`: Platform independent file lock that supports the with-statement.
   - `jira`: Python library to work with Jira APIs [local guru: Steve M].
+  - `libarchive`: One-stop compressed archive creation and extraction (zip, tar, bz2, bstd) (https://github.com/dsoprea/PyEasyArchive)
   - `mpld3`: Make live browser or notebook plots using matplotlib (https://mpld3.github.io/)
   - `pandoc`: Universal document converter (https://pandoc.org/)
   - `pycosat`: SAT solver for computer geeks.
+  - `ruamel_yaml`: Newer YAML interface with support for YAML 1.2 (https://yaml.readthedocs.io/en/latest/overview.html).
+  - `snappy`: Fast compression library from Google.
 
-- Updated packages of note:
+- Other updated packages of note:
   - `conda` 4.8.3: not compatible with previous Ska3 conda (4.3) or any conda < 4.7
   - `pytest` 5.4.3: much improved and stricter than previous pytest 3.2.1; shows warnings by default.
 
