@@ -19,8 +19,7 @@ This describes notes and actions related to development of the `Shiny` Ska3 dist
 - [x] Deprecation warning in bleach that causes sparkles post_check fail
 - [x] Check xija_gui_fit
 - [ ] Check aca_view [FAIL]
-- [x] Latest `testr` with ignoring bleach ABC warnings
-- [x] Latest `cxotime` with better now functionality.
+- [x] Latest `kadi` with continuity fix
 
 ### Installing
 
