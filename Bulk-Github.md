@@ -36,6 +36,64 @@ for p in `cat git_repositories`; do skare3-create-pr --user javierggt --reposito
 for p in `cat git_repositories`; do skare3-merge-pr --user javierggt --repository ${p} --head sot:auto_build; done;
 ```
 
+In some one-of cases, I have made a script. For example, to append an issue at the end of a collection of PRs:
+
+```python
+pulls = [['sot/Chandra.Time', '49'],
+         ['sot/Ska.Numpy', '10'],
+         ['sot/aca_view', '52'],
+         ['sot/acdc', '54'],
+         ['sot/eng_archive', '199'],
+         ['sot/kadi', '188'],
+         ['sot/ska_sync', '19'],
+         ['sot/skare3_tools', '45'],
+         ['sot/sparkles', '145'],
+         ['sot/testr', '26']]
+
+for owner_repo, pull_number in pulls:
+    try:
+        repository = github.Repository(owner_repo)
+        r = repository.pull_requests(pull_number=pull_number)[0]
+        if not r['response']['ok']:
+            print(f'{owner_repo} pull not found')
+            continue
+        body = r['body']+'\n\nIssue sot/skare3/issues/433'
+        r = repository.pull_requests.edit(pull_number=pull_number, body=body)
+        if not r['response']['ok']:
+            print(f'could not edit {owner_repo}')
+    except:
+        print(f'{owner_repo} failed')
+```
+
+and to merge them:
+```python
+for owner_repo, pull_number in pulls:
+    try:
+        repository = github.Repository(owner_repo)
+        r = repository.pull_requests(pull_number=pull_number)[0]
+        if not r['response']['ok']:
+            print(f'{owner_repo} pull not found')
+            continue
+        if r['state'] == 'closed':
+            print(f'{owner_repo} pull is already closed')
+            continue
+        if r['state'] == 'merged':
+            print(f'{owner_repo} pull is already merged')
+            continue
+
+        sha = repository.branches(branch='workflow')['commit']['sha']
+        commit_title = f"Merge pull request #{r['number']} from sot/workflow"
+        r = repository.pull_requests.merge(pull_number=pull_number,
+                                           commit_title=commit_title,
+                                           commit_message=commit_title,
+                                           sha=sha
+        )
+        if not r['response']['ok']:
+            print(f'could not close {owner_repo}')
+    except:
+        print(f'{owner_repo} failed')
+```
+
 # Creating releases
 
 Making a release is as simple as this:
