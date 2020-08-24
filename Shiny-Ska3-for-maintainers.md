@@ -53,14 +53,10 @@ conda activate ska-builder
 rm -rf builds
 
 # Build everything at master. Need to exclude sherpa because it is newer than 4.12.1.
-python ska_builder.py --tag master --exclude sherpa \
- --exclude acis_thermal_check --exclude backstop_history --exclude acisfp_check
+python ska_builder.py --tag master --exclude sherpa
 
 # Special cases
 python ska_builder.py --tag 4.12.1 sherpa
-python ska_builder.py --tag shiny --repo-url https://github.com/sot/acis_thermal_check.git acis_thermal_check
-python ska_builder.py --tag shiny --repo-url https://github.com/sot/backstop_history.git backstop_history
-python ska_builder.py --tag shiny --repo-url https://github.com/sot/acisfp_check.git acisfp_check
 
 # Ska3-static (perl)
 cd ../skare3-static
@@ -117,11 +113,8 @@ rm -r -fo builds  # Window
 
 conda activate ska-builder
 
-python ska_builder.py --arch-specific --tag master --exclude sherpa --exclude acis_thermal_check --exclude backstop_history --exclude acisfp_check
+python ska_builder.py --arch-specific --tag master --exclude sherpa
 python ska_builder.py --arch-specific --tag 4.12.1 sherpa
-python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/sot/acis_thermal_check.git acis_thermal_check
-python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/sot/backstop_history.git backstop_history
-python ska_builder.py --arch-specific --tag shiny --repo-url https://github.com/sot/acisfp_check.git acisfp_check
 
 # Perl packages [ linux ONLY ]
 cd ../skare3-static
