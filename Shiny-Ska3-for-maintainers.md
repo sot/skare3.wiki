@@ -46,7 +46,7 @@ conda create -n ska-builder setuptools_scm gitpython conda-build conda-verify ji
 
 ```
 cd ~/git/skare3
-git checkout shiny  # (or latest branch of shiny, e.g. shiny-pull-from-tag)
+git checkout master
 git pull
 conda activate ska-builder
 
