@@ -250,14 +250,14 @@ rsync -ruv ${build_root}/builds/noarch/ \
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/noarch/
 ```
 
-For the test channel one would use
+For the test channel one would use (note that these are on the public web and not ICXC, they are rsync'd to ICXC from public web):
 ```
 rsync -ruv ${build_root}/builds/linux-64/ \
-          /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/linux-64/
-conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/linux-64/
+          /proj/sot/ska/www/ASPECT/ska3-conda/test/linux-64/
+conda index /proj/sot/ska/www/ASPECT/ska3-conda/test/linux-64/
 rsync -ruv ${build_root}/builds/noarch/ \
-          /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/noarch/
-conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/noarch/
+          /proj/sot/ska/www/ASPECT/ska3-conda/test/noarch/
+conda index /proj/sot/ska/www/ASPECT/ska3-conda/test/noarch/
 ```
 
 #### MacOSX
@@ -271,14 +271,14 @@ export PATH=/disk1/telmon/conda/bin:$PATH
 conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/osx-64/
 ```
 
-For the test channel one would use
+For the test channel one would use (note that these are on public web.  A cronjob syncs to ICXC)
 
 ```
 ssh aca@kady % can't be done from zero
 rsync -ruv aca@zero:/${build_root}/builds/osx-64/ \
-          /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/osx-64/
+          /proj/sot/ska/www/ASPECT/ska3-conda/test/osx-64/
 export PATH=/disk1/telmon/conda/bin:$PATH
-conda index /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/test/osx-64/
+conda index /proj/sot/ska/www/ASPECT/ska3-conda/test/osx-64/
 ```
 #### Sherpa package (linux and MacOSX)
 
