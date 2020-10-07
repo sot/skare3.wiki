@@ -3,9 +3,9 @@
 This includes an initial disposition for some packages.  Ones that are blank or ??
 have not been assessed.
 
-- `Ska.DBI`: modify to allow reading from CXC sybase databases (e.g. OCAT, APstat),
+- ~~`Ska.DBI`~~: ~~modify to allow reading from CXC sybase databases (e.g. OCAT, APstat),
   perhaps just calling a standalone perl script on the fly to interface with server.  
-  Slow, but likely adequate for existing use cases.
+  Slow, but likely adequate for existing use cases.~~ Fixed.
 - ~~`aca_dark_cal`~~: no longer used
 - ~~`aca_lts_eval`~~: superceded by yoshi
 - ~~`aca_required_temp`~~: superceded by `aca_lts_eval`
