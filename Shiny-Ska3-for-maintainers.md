@@ -256,3 +256,19 @@ For namespace packages like Chandra.cmd_states, put something like below in at l
 # Chandra.cmd_states not the local one.  Use `python setup.py test` instead.
 assert Path(__file__).parent.parent == Path(Chandra.cmd_states.__file__).parent
 ```
+
+### Assembling Package Meta
+
+To produce a list of meta.yml files for ska3-flight/core that is valid for all platforms, first create a pristine environment with ska3-flight and ska3-core, but using the masters channel as well:
+
+```
+conda create -n ska3-shiny-2 --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny ska3-flight-latest ska3-core-latest
+```
+
+Then run the following command, saving the output in a file named `ska3-shiny-<platform>.json` (where `platform` is one of osx-64, linux-64, or win):
+
+```
+conda list --json
+```
+
+Then run the script in this gist, with all the json filesjust produced in the same directory. This results in two yaml files (ska3-core.yml, ska3-flight.yml) that still need tweaking (but almost there).
