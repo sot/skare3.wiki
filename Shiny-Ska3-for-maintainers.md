@@ -271,4 +271,4 @@ Then run the following command, saving the output in a file named `ska3-shiny-<p
 conda list --json
 ```
 
-Then run the script in [this gist](https://gist.github.com/javierggt/f64fd5300c1e946e9f3f52f483195e8c), with all the json filesjust produced in the same directory. This results in two yaml files (ska3-core.yml, ska3-flight.yml) that still need tweaking (but almost there).
+Then run the script in [this gist](https://gist.github.com/javierggt/f64fd5300c1e946e9f3f52f483195e8c), with all the json filesjust produced in the same directory. This results in two yaml files (ska3-core.yaml, ska3-flight.yaml) that still need tweaking (but almost there).
