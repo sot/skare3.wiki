@@ -265,7 +265,7 @@ To produce a list of meta.yml files for ska3-flight/core that is valid for all p
 conda create -n ska3-shiny-2 --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny ska3-flight-latest ska3-core-latest
 ```
 
-Then run the following command, saving the output in a file named `ska3-shiny-<platform>.json` (where `platform` is one of osx-64, linux-64, or win):
+Then run the following command, saving the output in a file named `ska3-shiny-<platform>.json` (where `platform` is one of osx, linux, or win):
 
 ```
 conda list --json
