@@ -37,7 +37,7 @@ python -c "import xija; xija.test()"
 
 #### ACIS ops
 
-- Load review tools pass tests
+- Load review tools pass all tests (unit/regression)
 - Functional verification of other important tools (as identified by ACIS ops)
 
 #### HRC ops and IPI teams
@@ -51,7 +51,7 @@ python -c "import xija; xija.test()"
 
 #### ACA
 
-- Load review tools pass tests
+- Load review tools pass all tests (unit/regression)
 
 #### FOT engineering
 
