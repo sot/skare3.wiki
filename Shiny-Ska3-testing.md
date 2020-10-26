@@ -72,6 +72,11 @@ python -c "import xija; xija.test()"
 - arc3: must test in a shiny install
 - attitude_error_mon: FaF?
 - eng_archive: test
+- fss_check3: ?
+- kadi: ?
+- mica: ?
+- skawatch3: daily, hourly ?
+- twiki-wg: ?
 
 
 ## Test results
