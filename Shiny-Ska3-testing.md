@@ -4,34 +4,8 @@
 
 ### Basics
 
-- Pass ska_testr on linux (all tests run)
-- Pass ska_testr on Mac Catalina (`run_testr --test-spec test_spec_SKA3`)
-- Pass unit tests on Windows for all packages that have unit tests):
-```
-python -c "import acis_taco; acis_taco.test()"
-python -c "import agasc; agasc.test()"
-python -c "import annie; annie.test()"
-python -c "import Chandra.cmd_states; Chandra.cmd_states.test()"
-python -c "import Chandra.Maneuver; Chandra.Maneuver.test()"
-python -c "import Chandra.Time; Chandra.Time.test()"
-python -c "import chandra_aca; chandra_aca.test()"
-python -c "import cxotime; cxotime.test()"
-python -c "import kadi; kadi.test()"
-python -c "import maude; maude.test()"
-python -c "import mica; mica.test()"
-python -c "import parse_cm; parse_cm.test()"
-python -c "import proseco; proseco.test()"
-python -c "import pyyaks; pyyaks.test()"
-python -c "import Quaternion; Quaternion.test()"
-python -c "import Ska.DBI; Ska.DBI.test()"
-python -c "import Ska.engarchive; Ska.engarchive.test()"
-python -c "import Ska.ftp; Ska.ftp.test()"
-python -c "import Ska.Numpy; Ska.Numpy.test()"
-python -c "import Ska.Shell; Ska.Shell.test()"
-python -c "import Ska.tdb; Ska.tdb.test()"
-python -c "import sparkles; sparkles.test()"
-python -c "import xija; xija.test()"
-```
+- Pass ska_testr on linux (all tests run via `run_testr`)
+- Pass ska_testr on Mac Catalina, Windows 10 (`run_testr --test-spec test_spec_standalone`)
 
 ### Community
 
