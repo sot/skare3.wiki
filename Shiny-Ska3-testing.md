@@ -88,16 +88,42 @@ dat2.ravel()[812785]
 ```
 #### acis_taco
 
+Reprocess NOV0220 with Ska3-flight and Ska3-shiny:
+```
+cd ~/git/acis_taco
+mkdir regress_shiny
+cd regress_shiny
+mkdir flight
+mkdir shiny
+ska3
+/proj/sot/ska3/flight/share/acis_taco/make_esaview_data.py --nweeks=1 --data-root=flight
+ska3-shiny-kady$ /proj/sot/ska3/shiny/share/acis_taco/make_esaview_data.py --nweeks=1 --data-root=shiny
+```
+Then from `ipython --matplotlib`:
+```
+In [2]: import pickle                                                                                                 
+In [3]: dat1 = pickle.load(open('kady/tmp/acis_taco/flight/NOV0220.pkl', 'rb'))                                         
+In [4]: dat2 = pickle.load(open('kady/tmp/acis_taco/shiny/NOV0220.pkl', 'rb'))                                              
+```
+Then compare outputs.
 
+#### Cheta
+
+Regression and unit tests provide full coverage of package user functionality and daily cron updates.
+
+Remote access testing:
+- Does shiny server work with a remote client?  If not then we'll need a `/proj/sot/ska3/ska36` install (maybe `flight36`?) on GRETA for MATLAB support until shiny gets promoted to MATLAB.
+
+#### kadi
+
+Regression and unit tests provide full coverage of package user functionality and daily cron updates.
       
 #### Others
 - aca_hi_bgd (currently running from a private `skare3` install on fido)
 - aca_lts_eval: delete?
 - arc3: must test in a shiny install
 - attitude_error_mon: FaF?
-- eng_archive: regression and unit tests provide full coverage
 - fss_check3: ?
-- kadi: regression and unit tests provide full coverage
 - mica: ?
 - skawatch3: daily, hourly ?
 - twiki-wg: ?
