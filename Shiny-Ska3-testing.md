@@ -91,21 +91,24 @@ dat2.ravel()[812785]
 Reprocess NOV0220 with Ska3-flight and Ska3-shiny:
 ```
 cd ~/git/acis_taco
-mkdir regress_shiny
-cd regress_shiny
+mkdir tmp/acis_taco
+cd cd tmp/acis_taco
 mkdir flight
 mkdir shiny
 ska3
 /proj/sot/ska3/flight/share/acis_taco/make_esaview_data.py --nweeks=1 --data-root=flight
+ska3-shiny
 ska3-shiny-kady$ /proj/sot/ska3/shiny/share/acis_taco/make_esaview_data.py --nweeks=1 --data-root=shiny
 ```
-Then from `ipython --matplotlib`:
+Then from `ipython --matplotlib` (on my Mac with sshfs):
 ```
-In [2]: import pickle                                                                                                 
-In [3]: dat1 = pickle.load(open('kady/tmp/acis_taco/flight/NOV0220.pkl', 'rb'))                                         
-In [4]: dat2 = pickle.load(open('kady/tmp/acis_taco/shiny/NOV0220.pkl', 'rb'))                                              
+import pickle                                                                                                 
+dat1 = pickle.load(open('kady/tmp/acis_taco/flight/NOV0220.pkl', 'rb'))                                         
+dat2 = pickle.load(open('kady/tmp/acis_taco/shiny/NOV0220.pkl', 'rb')) 
+np.all(dat1['illums'] == dat2['illums'])  # True
+np.all(dat1['times'] == dat2['times'])  # True
 ```
-Then compare outputs.
+
 
 #### aca_hi_bgd (JC)
 
