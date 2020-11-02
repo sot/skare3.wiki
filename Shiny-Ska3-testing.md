@@ -37,25 +37,36 @@
 
 #### acdc
 
-**VC2 to L0**
+Run with 
 ```
 c3po-v$ mkdir -p ~/git/acdc/regress_shiny/VC2
 c3po-v$ cd ~/git/acdc/regress_shiny/
 c3po-v$ cp /dsops/GOT/input/2020_2??_VC2* VC2/
 c3po-v$ rm VC2/2020_201_VC2_Replica0_SFDU_64140.gz   # So dark cals align with flight
-ska3-shiny-c3po-v$ acdc_process_vc2_to_l0 --vc2-root=VC2
-******************************************
-Running /proj/sot/ska3/shiny/lib/python3.8/site-packages/acdc/process_vc2_to_l0.py
-acdc version: 4.5.1.dev8+g9416aad
-Time: Mon Nov  2 04:54:20 2020
-User: aldcroft
-Machine: c3po-v.cfa.harvard.edu
-Processing args:
-{'data_root': '.',
- 'log_level': 20,
- 'vc2_glob': '????_???_VC2_Replica?_SFDU_*',
- 'vc2_root': 'VC2'}
-******************************************
+ska3-shiny-c3po-v$ python -m acdc.process_vc2_to_l0 --vc2-root=regress_shiny/VC2
+ska3-shiny-c3po-v$ python -m acdc.process_l0_to_quads --data-root=regress_shiny --start 2020:205
+ska3-shiny-c3po-v$ python -m acdc.process_quads_to_cals --data-root=regress_shiny
+ska3-shiny-c3po-v$ python -m acdc.make_reports --data-root=regress_shiny
+```
+
+**Check results:**
+
+- [x] All processing runs successfully with reasonable outputs
+- [x] Output report for 2020:281 cal looks reasonable
+- [x] Output calibration image is consistent with flight (with note)
+
+**Note on comparing outputs:**
+
+The temperature values assigned to cals varied in this process by up to 0.07 C compared to flight.
+This is likely because flight processing is done soon after the cal and can be using
+available MAUDE telemetry from realtime. This will generate differences because the
+temperatures are not available during the VC2 readout interval.
+
+In any case the temperature difference and associated dark cal image differences are
+well within the uncertainties. For the 2020:281 cal the diffs are:
+- Mean: 0.003 e-/sec
+- Stddev: 0.26 e-/sec
+- Max: 27 e-/sec for a pixel with dark cal 16350 e-/sec
 
 #### Others
 - aca_hi_bgd (currently running from a private `skare3` install on fido)
