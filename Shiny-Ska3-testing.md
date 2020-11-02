@@ -86,17 +86,18 @@ dat1.ravel()[812785]
 dat2.ravel()[812785]                                                                                         
 16342.6875
 ```
+#### acis_taco
+
+
       
 #### Others
 - aca_hi_bgd (currently running from a private `skare3` install on fido)
 - aca_lts_eval: delete?
-- acdc: test, but maybe forward-and-fix (FaF)
-- acis_taco: test, but FaF?
 - arc3: must test in a shiny install
 - attitude_error_mon: FaF?
-- eng_archive: test
+- eng_archive: regression and unit tests provide full coverage
 - fss_check3: ?
-- kadi: ?
+- kadi: regression and unit tests provide full coverage
 - mica: ?
 - skawatch3: daily, hourly ?
 - twiki-wg: ?
