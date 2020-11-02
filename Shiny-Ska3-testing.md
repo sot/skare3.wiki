@@ -57,6 +57,8 @@ ska3-shiny-c3po-v$ python -m acdc.make_reports --data-root=regress_shiny
 
 *Note on comparing outputs:*
 
+The date of the cals changed by about a minute because of this bug fix: https://github.com/sot/acdc/commit/d92991c.
+
 The temperature values assigned to cals varied in this process by up to 0.07 C compared to flight.
 This is likely because flight processing is done soon after the cal and can be using
 available MAUDE telemetry from realtime. This will generate differences because the
@@ -67,7 +69,24 @@ well within the uncertainties. For the 2020:281 cal the diffs are:
 - Mean: 0.003 e-/sec
 - Stddev: 0.26 e-/sec
 - Max: 27 e-/sec for a pixel with dark cal 16350 e-/sec
-
+```
+dat1 = fits.open('cals/flight/2020/281/cal_2020_281_20_30_48.fits.gz')[0].data
+dat2 = fits.open('/proj/sot/ska/data/acdc/cals/flight/2020/281/cal_2020_281_20_31_22.fits.gz')[0].data
+diff = dat1 - dat2                                                                                            
+np.max(np.abs(diff))                                                                                          
+27.182617
+np.mean(diff)                                                                                                 
+0.003512515
+np.std(diff)                                                                                                 
+0.26346657
+np.argmax(np.abs(diff))                                                                                      
+812785
+dat1.ravel()[812785]                                                                                         
+16369.87
+dat2.ravel()[812785]                                                                                         
+16342.6875
+```
+      
 #### Others
 - aca_hi_bgd (currently running from a private `skare3` install on fido)
 - aca_lts_eval: delete?
