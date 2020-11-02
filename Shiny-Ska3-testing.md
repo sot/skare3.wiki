@@ -49,13 +49,13 @@ ska3-shiny-c3po-v$ python -m acdc.process_quads_to_cals --data-root=regress_shin
 ska3-shiny-c3po-v$ python -m acdc.make_reports --data-root=regress_shiny
 ```
 
-**Check results:**
+*Check results:*
 
 - [x] All processing runs successfully with reasonable outputs
 - [x] Output report for 2020:281 cal looks reasonable
 - [x] Output calibration image is consistent with flight (with note)
 
-**Note on comparing outputs:**
+*Note on comparing outputs:*
 
 The temperature values assigned to cals varied in this process by up to 0.07 C compared to flight.
 This is likely because flight processing is done soon after the cal and can be using
