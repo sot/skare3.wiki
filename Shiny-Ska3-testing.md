@@ -107,24 +107,42 @@ In [4]: dat2 = pickle.load(open('kady/tmp/acis_taco/shiny/NOV0220.pkl', 'rb'))
 ```
 Then compare outputs.
 
-#### Cheta
+#### aca_hi_bgd (JC)
+
+Currently running from a private `skare3` install on fido. When this gets into shiny then Jean will test, and then change the cron job.
+
+#### arc (JC)
+
+Jean will set up to run in a cron job out of shiny with results put into a shiny subdir for eval.
+
+Consider packaging this.
+
+#### attitude_error_mon (JC)
+
+Installed by Makefile now. Forward and Fix. Probably make into an installable package.
+
+#### Cheta (TA)
 
 Regression and unit tests provide full coverage of package user functionality and daily cron updates.
 
 Remote access testing:
 - Does shiny server work with a remote client?  If not then we'll need a `/proj/sot/ska3/ska36` install (maybe `flight36`?) on GRETA for MATLAB support until shiny gets promoted to MATLAB.
 
+#### fss_check3 (TA)
+
+Forward and fix. Make into a package? 
+
 #### kadi
 
 Regression and unit tests provide full coverage of package user functionality and daily cron updates.
+
+#### mica
+
+Jean will review and write a test plan and execute.
       
-#### Others
-- aca_hi_bgd (currently running from a private `skare3` install on fido)
-- aca_lts_eval: delete?
-- arc3: must test in a shiny install
-- attitude_error_mon: FaF?
-- fss_check3: ?
-- mica: ?
+#### Others (ska3 cron processing now)
+
+- aca_lts_eval: delete cron job. (Installed to /proj/sot/ska/share as far as we know).
 - skawatch3: daily, hourly ?
 - twiki-wg: ?
 
