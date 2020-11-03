@@ -259,16 +259,12 @@ assert Path(__file__).parent.parent == Path(Chandra.cmd_states.__file__).parent
 
 ### Assembling Package Meta
 
-To produce a list of meta.yml files for ska3-flight/core that is valid for all platforms, first create a pristine environment with ska3-flight and ska3-core, but using the masters channel as well:
+There is a [Github workflow](https://github.com/sot/skare3/blob/master/.github/workflows/conda_meta.yml) that creates the meta.yaml for the ska3 meta-packages. To run it, first make sure you have skare3_tools installed and run:
 
 ```
-conda create -n ska3-shiny-2 --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny ska3-flight-latest ska3-core-latest
+from skare3_tools import github
+repository = github.Repository('sot/skare3')
+repository.dispatch_event('conda-meta-yaml', client_payload={'skare3_branch': '2020.13+shiny', 'version': '2020.13+shiny'})
 ```
 
-Then run the following command, saving the output in a file named `ska3-shiny-<platform>.json` (where `platform` is one of osx, linux, or win):
-
-```
-conda list --json
-```
-
-Then run the script in [this gist](https://gist.github.com/javierggt/f64fd5300c1e946e9f3f52f483195e8c), with all the json filesjust produced in the same directory. This results in two yaml files (ska3-core.yaml, ska3-flight.yaml) that still need tweaking (but almost there).
+Upon success, got to the corresponding workflow page in [the actions tab](https://github.com/sot/skare3/actions), and you can download a zip file containing the generated meta.yaml files.
