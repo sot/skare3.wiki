@@ -28,7 +28,7 @@ This is in flux, but the following should work to install the latest.  It will p
 
 #### Standalone
 ```
-conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny ska3-flight-latest ska3-core-latest
+conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny ska3-flight
 ```
 
 On linux and MacOSX you can optionally install `ska3-perl-latest` as well. This is mostly for aspect-specific apps like `starcheck`.
