@@ -142,6 +142,11 @@ Regression and unit tests provide full coverage of package user functionality an
 #### mica
 
 Jean will review and write a test plan and execute.
+
+#### xija
+
+https://github.com/sot/xija/pull/103 has been merged to master but needs formal review and approval
+via the standard TWG process prior to *promotion* of shiny to flight.
       
 #### Others (ska3 cron processing now)
 
