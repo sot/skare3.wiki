@@ -53,10 +53,7 @@ conda activate ska-builder
 rm -rf builds
 
 # Build everything at master. Need to exclude sherpa because it is newer than 4.12.1.
-python ska_builder.py --tag master --exclude sherpa
-
-# Special cases
-python ska_builder.py --tag 4.12.1 sherpa
+python ska_builder.py --tag master
 
 # Ska3-static (perl)
 cd ../skare3-static
@@ -66,7 +63,7 @@ cd ../skare3
 # Make a temporary environment using external package repos to solve for
 # package configuration and download all necessary packages.
 # Note that conda-forge contains a quaternion package, so channel order matters.
-conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy -c conda-forge \
+conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy -c sherpa -c conda-forge \
  ska3-flight-latest ska3-core-latest ska3-perl-latest
 
 # Get into the environment and upload all the packages to the upstream
@@ -113,8 +110,7 @@ rm -r -fo builds  # Window
 
 conda activate ska-builder
 
-python ska_builder.py --arch-specific --tag master --exclude sherpa
-python ska_builder.py --arch-specific --tag 4.12.1 sherpa
+python ska_builder.py --arch-specific --tag master
 
 # Perl packages [ linux ONLY ]
 cd ../skare3-static
@@ -131,11 +127,11 @@ conda index builds
 # Note: cannot put conda-forge in front of shiny because then it picks up the other 
 # quaternion package instead of our Quaternion.
 # linux
-conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy \
+conda create -n shiny-tmp -c file://$PWD/builds -c defaults -c astropy -c sherpa \
   -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c conda-forge \
   ska3-flight-latest ska3-core-latest ska3-perl-latest
 # Windows
-conda create -n shiny-tmp -c file:///Users/aldcroft/git/skare3/builds -c defaults -c astropy `
+conda create -n shiny-tmp -c file:///Users/aldcroft/git/skare3/builds -c defaults -c sherpa -c astropy `
   -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c conda-forge `
   ska3-flight-latest ska3-core-latest
 
