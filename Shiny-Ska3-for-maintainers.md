@@ -37,9 +37,8 @@ On linux and MacOSX you can optionally install `ska3-perl-latest` as well. This 
 
 #### Minimal build environment
 
-Note that `numpy` is required only for `sherpa`.
 ```
-conda create -n ska-builder setuptools_scm gitpython conda-build conda-verify jinja2 pyyaml python=3.8 numpy
+conda create -n ska-builder setuptools_scm gitpython conda-build conda-verify jinja2 pyyaml python=3.8
 ```
 
 #### On MacOSX Catalina:
@@ -52,7 +51,7 @@ conda activate ska-builder
 
 rm -rf builds
 
-# Build everything at master. Need to exclude sherpa because it is newer than 4.12.1.
+# Build everything at master.
 python ska_builder.py --tag master
 
 # Ska3-static (perl)
