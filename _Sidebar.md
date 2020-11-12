@@ -10,6 +10,7 @@
 * [[Package update and metapackage update example | Package-update-and-metapackage-update-example]]
 * [[Sybase dependencies in sot org repos | Sybase-dependencies-in-sot-org-repos]]
 * [[Bulk Github | Bulk-Github]]
+* [[Documentation Guide | Documentation-Guide]]
 # Continuous Integration
 * [[Ska3 RE package development flowchart | Ska3-RE-package-development-flowchart]]
 * [[Thoughts on Continuous Integration | Thoughts-on-Continuous-Integration]]
