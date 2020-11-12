@@ -132,11 +132,11 @@ named `ska3-shiny` by copy-pasting this long command:
 ```
 # Linux / Mac
 conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
- ska3-core ska3-flight
+ ska3-flight
 
 # Windows
 conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny `
- ska3-core ska3-flight
+ ska3-flight
 ```
 On linux and MacOSX you can optionally install `ska3-perl` as well. This is mostly for aspect-specific apps like starcheck.
 
