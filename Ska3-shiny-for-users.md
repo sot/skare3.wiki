@@ -61,7 +61,7 @@ The installation and update of these packages is done using the
 package manager](https://conda.io/docs/). This allows simple installation on linux CentOS-7+, 
 MacOSX, and Windows 10.
 
-**Note**: if you want to use ska3-shiny on the HEAD or GRETA computational machines (chimchim81 or cheru) then it is already installed. Just do:
+**Note**: if you want to use ska3-shiny on the HEAD or GRETA computational machines (chimchim or cheru) then it is already installed. Just do:
 ```
 # Put this in your .cshrc or .bashrc
 alias ska3-shiny  'source /proj/sot/ska3/shiny/bin/ska_envs.csh; set prompt="ska3-shiny-$prompt:q"'  # csh or tcsh
