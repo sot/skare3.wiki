@@ -10,8 +10,9 @@ Current results for 2020.13rc10:
   - ACIS load review checks (Ska.ParseCM deprecation)
   - Mica (?)
 
-- Pass ska_testr on Mac Catalina (`run_testr --test-spec test_spec_standalone`):
-  - Tests in progress
+- Pass ska_testr on Mac Catalina (`run_testr --test-spec test_spec_standalone`) except:
+  - ACIS load review checks (Ska.ParseCM deprecation)
+  - starcheck regression (to be investigated but not a flight requirement)
 
 - Pass ska_testr on Windows 10 (`run_testr --test-spec test_spec_standalone`)
   - Tests in progress
