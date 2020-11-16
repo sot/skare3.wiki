@@ -178,10 +178,12 @@ bash Miniconda3-py38_4.8.3-Linux-x86_64.sh -b -p /proj/sot/ska3/shiny
 setenv PATH /proj/sot/ska3/shiny/bin:$PATH
 
 conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
-  ska3-flight-latest ska3-core-latest ska3-perl-latest
+  ska3-flight ska3-perl
 
 cd /proj/sot/ska3/shiny
-ln -s /proj/sot/ska/data ./
+# (final production environment will have these links, but shiny environment will have some links and some real directories in checkout phase).
+#ln -s /proj/sot/ska/data ./
+#ln -s /proj/sot/ska/www ./
 ```
 
 #### Production GRETA
