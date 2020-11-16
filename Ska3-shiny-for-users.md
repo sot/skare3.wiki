@@ -130,13 +130,7 @@ hat this is working by doing:
 Now you can install all the Ska3 packages and required dependencies to an environment 
 named `ska3-shiny` by copy-pasting this long command:
 ```
-# Linux / Mac
-conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
- ska3-flight
-
-# Windows
-conda create -n ska3-shiny --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny `
- ska3-flight
+% conda create -n ska3-shiny --override-channels -c https://icxc.harvard.edu/aspect/ska3-conda/shiny ska3-flight
 ```
 On linux and MacOSX you can optionally install `ska3-perl` as well. This is mostly for aspect-specific apps like starcheck.
 
@@ -161,11 +155,10 @@ As a quick smoke test that things are working, confirm that the following works 
 ```
 % ipython --matplotlib
 >>> import matplotlib.pyplot as plt
->>> from Chandra.Time import DateTime
->>> import ska_path
+>>> from cxotime import CxoTime
 >>>
 >>> plt.plot([1, 2])
->>> DateTime(100).date
+>>> CxoTime(100).date
 '1998:001:00:00:36.816'
 ```
 
