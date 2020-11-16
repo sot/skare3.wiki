@@ -1,41 +1,50 @@
 # Shiny Ska3 testing
 
-## Test plan
+This document describes testing plans and results for the transition to Ska3-shiny.
 
-### Basics
+## Core functionality (Ska3 team responsibility)
 
-- Pass ska_testr on linux (all tests run via `run_testr`)
-- Pass ska_testr on Mac Catalina, Windows 10 (`run_testr --test-spec test_spec_standalone`)
+Current results for 2020.13rc10:
 
-### ACIS ops
+- Pass ska_testr on linux (all tests run via `run_testr`) except:
+  - ACIS load review checks (Ska.ParseCM deprecation)
+  - Mica (?)
+
+- Pass ska_testr on Mac Catalina (`run_testr --test-spec test_spec_standalone`):
+  - Tests in progress
+
+- Pass ska_testr on Windows 10 (`run_testr --test-spec test_spec_standalone`)
+  - Tests in progress
+
+## ACIS ops
 
 - Load review tools pass all tests (unit/regression)
 - Functional verification of other important tools (as identified by ACIS ops)
 
-### HRC ops and IPI teams
+## HRC ops and IPI teams
 
 - Load review tools pass tests (Ska3 dependence?)
 - Functional verification of other important tools (as identified by HRC ops / IPI)
 
-### MTA
+## MTA
 
 - Functional verification of flight-critical or important tools
 
-### ACA
+## ACA
 
 - Load review tools pass all tests (unit/regression)
 
-### FOT engineering
+## FOT engineering
 
 - Functional verification of important tools
 
-### FOT MP
+## FOT MP
 
 - Functional verification of important tools (note: the MATLAB tools distribution ska3-matlab is not affected)
 
-### Ska3 cron processing
+## Ska3 cron processing
 
-#### acdc
+### acdc
 
 Run with 
 ```
@@ -86,7 +95,7 @@ dat1.ravel()[812785]
 dat2.ravel()[812785]                                                                                         
 16342.6875
 ```
-#### acis_taco
+### acis_taco
 
 Reprocess NOV0220 with Ska3-flight and Ska3-shiny:
 ```
@@ -110,56 +119,48 @@ np.all(dat1['times'] == dat2['times'])  # True
 ```
 
 
-#### aca_hi_bgd (JC)
+### aca_hi_bgd (JC)
 
 Currently running from a private `skare3` install on fido. When this gets into shiny then Jean will test, and then change the cron job.
 
-#### arc (JC)
+### arc (JC)
 
 Jean will set up to run in a cron job out of shiny with results put into a shiny subdir for eval.
 
 Consider packaging this.
 
-#### attitude_error_mon (JC)
+### attitude_error_mon (JC)
 
 Installed by Makefile now. Forward and Fix. Probably make into an installable package.
 
-#### Cheta (TA)
+### cheta (TA)
 
 Regression and unit tests provide full coverage of package user functionality and daily cron updates.
 
 Remote access testing:
 - Does shiny server work with a remote client?  If not then we'll need a `/proj/sot/ska3/ska36` install (maybe `flight36`?) on GRETA for MATLAB support until shiny gets promoted to MATLAB.
 
-#### fss_check3 (TA)
+### fss_check3 (TA)
 
 Forward and fix. Make into a package? 
 
-#### kadi
+### kadi
 
 Regression and unit tests provide full coverage of package user functionality and daily cron updates.
 
-#### mica
+### mica
 
 Jean will review and write a test plan and execute.
 
-#### perigee_health_plots
+### perigee_health_plots
 
 * Made a /proj/sot/ska3/shiny/www/ASPECT directory and linked back /proj/sot/ska/www/ASPECT/perigee_health_plots into it.
 * Set shiny perigee_health_plots job to run directly into that flight www area.
 * This code was recently modernized for ska3 but might as well run directly out of shiny.
 * Looks fine except for some findfont text at console.
 
-#### xija
-
-https://github.com/sot/xija/pull/103 has been merged to master but needs formal review and approval
-via the standard TWG process prior to *promotion* of shiny to flight.
-      
-#### Others (ska3 cron processing now)
+### Others (ska3 cron processing now)
 
 - aca_lts_eval: delete cron job. (Installed to /proj/sot/ska/share as far as we know).
 - skawatch3: daily, hourly ?
 - twiki-wg: ?
-
-
-## Test results
