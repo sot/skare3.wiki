@@ -143,6 +143,13 @@ Regression and unit tests provide full coverage of package user functionality an
 
 Jean will review and write a test plan and execute.
 
+#### perigee_health_plots
+
+* Made a /proj/sot/ska3/shiny/www/ASPECT directory and linked back /proj/sot/ska/www/ASPECT/perigee_health_plots into it.
+* Set shiny perigee_health_plots job to run directly into that flight www area.
+* This code was recently modernized for ska3 but might as well run directly out of shiny.
+* Looks fine except for some findfont text at console.
+
 #### xija
 
 https://github.com/sot/xija/pull/103 has been merged to master but needs formal review and approval
