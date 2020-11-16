@@ -196,16 +196,9 @@ python -c "import xija; xija.test()"
 
 If you scroll up through the outputs there should not be any errors. Warnings are generally OK.
 
-## Installing Ska3 flight distribution with conda 4.8
-
-The official flight distribution of Ska3 can be installed with conda 4.8 with this command:
-```
-conda create -n ska3 -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-flight
-```
-
 ## Community testing
 
-The Ska3 shiny distribution is passing all unit tests and regression tests (except for perl dependencies like starcheck, which is still in work). This means that the environment should mostly just work without major problems. 
+The Ska3 shiny distribution is passing all unit tests and regression tests. This means that the environment should mostly just work without major problems. 
 
 However, because of the major core package updates we need to have members of the community doing three things:
 
