@@ -15,7 +15,7 @@ Even in these cases it is important to identify in advance such tools along with
 
 ## Core functionality (Ska3 team responsibility)
 
-Core testing is done via the [Ska3 integration testing package](https://github.com/sot/ska_testr) which consists of running available package unit tests along with regression test scripts for a few packages. This is done with the `run_testr` command, where some tests may be skipped on standalone platforms.
+Core testing is done via the [Ska3 integration testing package](https://github.com/sot/ska_testr) which consists of running available package unit tests and regression test scripts using machinery in the [testr package](https://github.com/sot/testr). This is done with the `run_testr` command, where some tests may be skipped on standalone platforms.
 
 Current results for 2020.13rc10:
 
