@@ -30,29 +30,31 @@ Current results for 2020.13rc10:
 - Tests run via `run_testr --test-spec test_spec_standalone`, all pass except:
   - ACIS load review checks (Ska.ParseCM deprecation)
 
-## ACA
+## Teams
+
+### ACA
 
 - Load review tools pass all tests (unit/regression)
 
-## ACIS ops
+### ACIS ops
 
 - Load review tools pass all tests (unit/regression)
 - Functional verification of other important tools (as identified by ACIS ops)
 
-## FOT engineering
+### FOT engineering
 
 - Functional verification of important tools
 
-## FOT Mission Planning
+### FOT Mission Planning
 
 - Functional verification of important tools (note: the MATLAB tools distribution ska3-matlab is not affected)
 
-## HRC ops and IPI teams
+### HRC ops and IPI teams
 
 - Load review tools pass tests (Ska3 dependence?)
 - Functional verification of other important tools (as identified by HRC ops / IPI)
 
-## MTA
+### MTA
 
 - Functional verification of flight-critical or important tools
 
