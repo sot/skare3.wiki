@@ -60,7 +60,7 @@ Current results for 2020.13rc10:
 
 ## Ska3 cron processing
 
-### acdc
+### acdc (TA)
 
 Run with 
 ```
@@ -111,7 +111,7 @@ dat1.ravel()[812785]
 dat2.ravel()[812785]                                                                                         
 16342.6875
 ```
-### acis_taco
+### acis_taco (TA)
 
 Reprocess NOV0220 with Ska3-flight and Ska3-shiny:
 ```
@@ -133,7 +133,6 @@ dat2 = pickle.load(open('kady/tmp/acis_taco/shiny/NOV0220.pkl', 'rb'))
 np.all(dat1['illums'] == dat2['illums'])  # True
 np.all(dat1['times'] == dat2['times'])  # True
 ```
-
 
 ### aca_hi_bgd (JC)
 
@@ -160,15 +159,15 @@ Remote access testing:
 
 Forward and fix. Make into a package? 
 
-### kadi
+### kadi (TA)
 
 Regression and unit tests provide full coverage of package user functionality and daily cron updates.
 
-### mica
+### mica (JC)
 
 Jean will review and write a test plan and execute.
 
-### perigee_health_plots
+### perigee_health_plots (JC)
 
 * Made a /proj/sot/ska3/shiny/www/ASPECT directory and linked back /proj/sot/ska/www/ASPECT/perigee_health_plots into it.
 * Set shiny perigee_health_plots job to run directly into that flight www area.
