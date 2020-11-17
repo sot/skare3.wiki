@@ -1,6 +1,6 @@
 This document describes testing plans and results for the transition to Ska3-shiny.
 
-Teams that use Ska3 as part of flight operations are responsible for:
+Because of the significant and sweeping changes in the core packages that comprise Ska3, teams that use Ska3 as part of flight operations are responsible for the following:
 - Performing an audit to identify critical tools or software that depend on Ska3
 - Testing those tools using the [[Ska3 shiny environment | Ska3-shiny-for-users]]
 - Reporting results by directly editing this page, either with the results in full or by inserting a permanent link to a separate test results page.
