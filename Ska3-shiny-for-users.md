@@ -1,4 +1,11 @@
-**Overview**
+## Contents
+
+1. [Overview](#overview)
+1. [Installing Ska3-shiny runtime environment](#installing-ska3-runtime-environment)
+1. [Testing Ska3](#testing-ska3)
+1. [Community testing](#community-testing)
+
+## Overview
 
 The Ska3 runtime environment consists of an integrated suite of Python-3 packages and
 associated applications. The `shiny` distribution is a major update to Ska3 that includes:
@@ -48,31 +55,21 @@ FutureWarning: Ska.ParseCM is deprecated, use parse_cm instead
 In addition to distributions built for linux (CentOS-7+) and MacOSX (Catalina), `shiny` adds a fully-functional
 and tested binary conda distribution for Windows 10. This will be the basis for FOT MATLAB tools in a future release.
 
-**Contents**
-
-1. [Installing ska3-shiny runtime environment](#installing-ska3-runtime-environment)
-1. [Testing Ska3](#testing-ska3)
-1. [Installing Ska3 flight distribution with conda 4.8](#installing-ska3-flight-distribution-with-conda-48)
-
 ## Installing Ska3-shiny runtime environment
 
-The installation and update of these packages is done using the
-[Anaconda Python distribution](https://www.anaconda.com/what-is-anaconda/) and the [Conda
-package manager](https://conda.io/docs/). This allows simple installation on linux CentOS-7+, 
-MacOSX, and Windows 10.
-
-**Note**: if you want to use ska3-shiny on the HEAD or GRETA computational machines (chimchim or cheru) then it is already installed. Just do:
+**Note**: if you want to use ska3-shiny on the HEAD network or GRETA computational machines (chimchim or cheru) then it is already installed. Just do:
 ```
 # Put this in your .cshrc or .bashrc
 alias ska3-shiny  'source /proj/sot/ska3/shiny/bin/ska_envs.csh; set prompt="ska3-shiny-$prompt:q"'  # csh or tcsh
 alias ska3-shiny='source /proj/sot/ska3/shiny/bin/ska_envs.sh; export PS1="ska3-shiny-$PS1"'  # bash
 
+# Type this in a new window
 ska3-shiny
 ```
 
-### Installing conda
+### Installing conda on linux CentOS-7+, MacOSX, or Windows 10
 
-The basis for using and managing Ska3 is the [Conda package
+The basis for installing, managing, and using Ska3 is the [Conda package
 manager](https://conda.io/docs/) and this needs to be installed before anything
 else can be done.  If you already have the conda package manager installed
 with version 4.8 or higher (`conda --version`), then you can skip these steps and go to the 
@@ -204,6 +201,8 @@ However, because of the major core package updates we need to have members of th
 
 - Carefully testing all flight critical code that uses Ska3 and documenting your test results.
 - Using Ska3 shiny for day to day analysis work and taking note (and reporting) anything unexpected. For myself, I changed my usual "ska3" alias to bring up ska3-shiny instead.
-- Have fun exploring all the new features and let us know what you found at a DAWG. Contest for the best use of the walrus operator!
+- Have fun exploring all the new features and let us know what you found at a DAWG.
+
+Prior to promotion of Ska3-shiny for flight operations, there will be a formal test results review that covers operational use of Ska3 (with the exception of MATLAB tools, which is handled separately). Please see [[Ska3 shiny testing | ska3-shiny-testing]].
 
 If you have any questions or find the instructions on how to use Ska3 shiny unclear, please let us know and you will get help.  Send email to aca@cfa.harvard.edu or go on Slack.
