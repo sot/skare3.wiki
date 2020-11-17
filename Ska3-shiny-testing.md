@@ -1,9 +1,17 @@
-This document describes testing plans and results for the transition to Ska3-shiny.
+## Summary
+
+This document describes testing plans and results for the transition to [[Ska3-shiny | Ska3-shiny-for-users]].
 
 Because of the significant and sweeping changes in the core packages that comprise Ska3, teams that use Ska3 as part of flight operations are responsible for the following:
 - Performing an audit to identify critical tools or software that depend on Ska3
-- Testing those tools using the [[Ska3 shiny environment | Ska3-shiny-for-users]]
+- Testing those tools using the Ska3 shiny environment
 - Reporting results by directly editing this page, either with the results in full or by inserting a permanent link to a separate test results page.
+
+**Forward and Fix**
+
+It is worth noting that many tools are not flight critical and being broken for a week or two is tolerable.  In those cases the most efficient path may be "forward and fix". In other words, plan to wait until the promotion of Ska3 shiny to flight and then test at that time. This can be a useful strategy for tools where it is difficult to perform independent testing, e.g. if there are hardwired data paths.
+
+Even in these cases it is important to identify in advance such tools along with a post-promotion test plan. "Testing" will likely consist of running the tool and evaluating the outputs for correctness.
 
 ## Core functionality (Ska3 team responsibility)
 
