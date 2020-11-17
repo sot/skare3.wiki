@@ -4,16 +4,26 @@ This document describes testing plans and results for the transition to Ska3-shi
 
 Current results for 2020.13rc10:
 
-- Pass ska_testr on linux (all tests run via `run_testr`) except:
-  - ACIS load review checks (Ska.ParseCM deprecation)
-  - Mica (?)
+**HEAD linux CentOS-7**
 
-- Pass ska_testr on Mac Catalina (`run_testr --test-spec test_spec_standalone`) except:
+- Tests run via `run_testr`, all pass except:
+  - ACIS load review checks (Ska.ParseCM deprecation)
+
+**GRETA (cheru) linux CentOS-8**
+
+- Tests run via `run_testr --test-spec test_spec_standalone`, all pass except:
+  - ACIS load review checks (Ska.ParseCM deprecation)
+
+**Mac Catalina**
+
+- Tests run via `run_testr --test-spec test_spec_standalone`), all pass except:
   - ACIS load review checks (Ska.ParseCM deprecation)
   - starcheck regression (to be investigated but not a flight requirement)
 
-- Pass ska_testr on Windows 10 (`run_testr --test-spec test_spec_standalone`)
-  - Tests in progress
+**Windows 10**
+
+- Tests run via `run_testr --test-spec test_spec_standalone`, all pass except:
+  - ACIS load review checks (Ska.ParseCM deprecation)
 
 ## ACIS ops
 
