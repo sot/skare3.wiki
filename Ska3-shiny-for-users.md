@@ -130,7 +130,7 @@ hat this is working by doing:
 Now you can install all the Ska3 packages and required dependencies to an environment 
 named `ska3-shiny` by copy-pasting this long command:
 ```
-% conda create -n ska3-shiny --override-channels -c https://icxc.harvard.edu/aspect/ska3-conda/shiny ska3-flight
+% conda create -n ska3-shiny ska3-flight --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny
 ```
 On linux and MacOSX you can optionally install `ska3-perl` as well. This is mostly for aspect-specific apps like starcheck.
 
