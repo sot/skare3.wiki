@@ -1,5 +1,3 @@
-# Shiny Ska3 testing
-
 This document describes testing plans and results for the transition to Ska3-shiny.
 
 ## Core functionality (Ska3 team responsibility)
