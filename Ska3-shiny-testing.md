@@ -146,7 +146,7 @@ np.all(dat1['times'] == dat2['times'])  # True
 
 ### aca_hi_bgd (JC)
 
-Currently running from a private `skare3` install on fido. When this gets into shiny then Jean will test, and then change the cron job.
+Running on the side now as shiny job.  Results look appropriate.  Ready for use as "flight".
 
 ### arc (JC)
 
@@ -175,7 +175,7 @@ Regression and unit tests provide full coverage of package user functionality an
 
 ### mica (JC)
 
-Jean will review and write a test plan and execute.
+Test plan is to just run the individual archive components in test area.  Check for process errors.  Promote to run on shiny on the side.
 
 ### perigee_health_plots (JC)
 
@@ -183,6 +183,7 @@ Jean will review and write a test plan and execute.
 * Set shiny perigee_health_plots job to run directly into that flight www area.
 * This code was recently modernized for ska3 but might as well run directly out of shiny.
 * Looks fine except for some findfont text at console.
+* Looks good.
 
 ### Others (ska3 cron processing now)
 
