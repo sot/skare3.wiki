@@ -59,10 +59,13 @@ Current results for 2020.13rc10:
 
 - Functional verification of important tools (note: the MATLAB tools distribution ska3-matlab is not affected)
 
-### HRC ops and IPI teams
+### HRC IPI
 
-- Load review tools pass tests (Ska3 dependence?)
-- Functional verification of other important tools (as identified by HRC ops / IPI)
+- ??
+
+### HRC ops
+
+- No HRC ops operational dependence on Ska3 (email from D. Patnaude 11/23/2020).
 
 ### MTA
 
