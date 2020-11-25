@@ -49,7 +49,12 @@ Current results for 2020.13rc10:
 ### ACIS ops
 
 - Load review tools pass all tests (unit/regression)
-- Functional verification of other important tools (as identified by ACIS ops)
+  - `acis_thermal_check` dependent packages pass testing suite, which includes regression tests for legacy and ACIS state builders, and functional tests for violations reporting:
+    - Including tests for `dpa_check`, `dea_check`, `psmc_check`, `acisfp_check`, `fep1_mong_check`, `fep1_actel_check`, and `bep_pcb_check`
+  - Functional and regression testing for `backstop_history` package
+- Functional verification of other important tools (as identified by ACIS ops):
+  - `Check_Power_Commands`
+  - `Window_Check`
 
 ### FOT engineering
 
