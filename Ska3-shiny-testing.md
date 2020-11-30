@@ -168,7 +168,46 @@ Status: Test complete.  Good to be promoted as flight.
 
 ### arc (JC)
 
-Jean will set up to run in a cron job out of shiny with results put into a shiny subdir for eval.
+Setup:
+```
+# Removed the /proj/sot/ska3/shiny/data/arc3 symlink to /proj/sot/ska/data/arc3.
+rm /proj/sot/ska3/shiny/data/arc3
+# Made a new /proj/sot/ska3/shiny/data/arc3 directory
+mkdir /proj/sot/ska3/shiny/data/arc3
+# Copied the /proj/sot/ska/data/arc3 contents into that directory
+rsync -aruvz /proj/sot/ska/data/arc3/* /proj/sot/ska3/shiny/data/arc3/
+
+mkdir /proj/sot/ska/www/ASPECT/arc3_shiny_test/
+ln -s /proj/sot/ska/www/ASPECT/arc3_shiny_test/ /proj/sot/ska3/shiny/www/ASPECT/arc3
+
+cd ~/git/arc
+# as aca user installed from c5c15d063db1cf1b5be06aacc3d2066414d347b9
+make install
+```
+
+Then ran the task pieces by hand to look for errors at the console:
+```
+jeanconn-fido> /proj/sot/ska3/shiny/share/arc3/get_iFOT_events.pl
+jeanconn-fido> /proj/sot/ska3/shiny/share/arc3/get_web_content.pl
+jeanconn-fido> /proj/sot/ska3/shiny/share/arc3/get_goes_x.py --h5=/proj/sot/ska3/shiny/data/arc3/GOES_X.h5
+jeanconn-fido> /proj/sot/ska3/shiny/share/arc3/plot_goes_x.py --h5=/proj/sot/ska3/shiny/data/arc3/GOES_X.h5 --out=/proj/sot/ska3/shiny/www/ASPECT/arc3/goes_x.png
+jeanconn-fido> /proj/sot/ska3/shiny/share/arc3/get_ace.py --h5=/proj/sot/ska3/shiny/data/arc3/ACE.h5
+jeanconn-fido> /proj/sot/ska3/shiny/share/arc3/get_hrc.py --h5=/proj/sot/ska3/shiny/data/arc3/hrc_shield.h5 --data-dir=/proj/sot/ska3/shiny/data/arc3
+jeanconn-fido> /proj/sot/ska3/shiny/share/arc3/plot_hrc.py --h5=/proj/sot/ska3/shiny/data/arc3/hrc_shield.h5 --out=/proj/sot/ska3/shiny/www/ASPECT/arc3/hrc_shield.png
+jeanconn-fido> /proj/sot/ska3/shiny/share/arc3/make_timeline.py --data-dir=/proj/sot/ska3/shiny/data/arc3
+jeanconn-fido> /proj/sot/ska3/shiny/share/arc3/arc.pl 
+jeanconn-fido> /proj/sot/ska3/shiny/share/arc3/arc.pl -config arc3:arc_ops
+jeanconn-fido> /proj/sot/ska3/shiny/share/arc3/arc_time_machine.pl 
+```
+Examined output at https://cxc.cfa.harvard.edu/mta/ASPECT/arc3_shiny_test/ and checked:
+ * [x] HTML has right dates
+ * [x] snapshot content appears correct
+ * [x] plots match flight bye eye
+ * [x] differences acceptable (looks like the tagging/labels above the timeline are better/less overlap in shiny output)
+
+Set as a cronjob running as jeanconn on the side to soak.
+
+
 
 ### attitude_error_mon (JC)
 
