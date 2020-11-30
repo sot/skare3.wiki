@@ -191,8 +191,10 @@ Test plan is to just run the individual archive components in test area.  Check 
 * Looks fine except for some findfont text at console.
 * Looks good.
 
-### Others (ska3 cron processing now)
+### skawatch3 (JC)
 
-- aca_lts_eval: delete cron job. (Installed to /proj/sot/ska/share as far as we know).
-- skawatch3: daily, hourly ?
-- twiki-wg: ?
+* daily, hourly.
+
+### twiki-wg
+
+* Not critical, forward and fix.
