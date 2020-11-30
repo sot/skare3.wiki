@@ -160,8 +160,6 @@ Running on the side now as shiny job.  Results look appropriate.  Ready for use 
 
 Jean will set up to run in a cron job out of shiny with results put into a shiny subdir for eval.
 
-Consider packaging this.
-
 ### attitude_error_mon (JC)
 
 Installed by Makefile now. Forward and Fix. Probably make into an installable package.
