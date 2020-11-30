@@ -211,6 +211,37 @@ Set as a cronjob running as jeanconn on the side to soak.
 
 ### attitude_error_mon (JC)
 
+On-the-side testing:
+
+```
+# remove symlink
+rm /proj/sot/ska3/shiny/data/attitude_error_mon
+# make test directory
+mkdir /proj/sot/ska3/shiny/data/attitude_error_mon
+# seed with flight data
+cp -Ruva /proj/sot/ska/data/attitude_error_mon/* /proj/sot/ska3/shiny/data/attitude_error_mon
+# make web test link to a new shiny area
+ln -s /proj/sot/ska/www/ASPECT/attitude_error_mon_shiny /proj/sot/ska3/shiny/www/ASPECT/attitude_error_mon
+```
+Install as aca user in shiny
+```
+aca-fido% make install
+mkdir -p /proj/sot/ska3/shiny/www/ASPECT/attitude_error_mon
+mkdir -p /proj/sot/ska3/shiny/data/attitude_error_mon
+mkdir -p /proj/sot/ska3/shiny/share/attitude_error_mon
+rsync --times --cvs-exclude att_err_mon.py index_template.html task_schedule.cfg /proj/sot/ska3/shiny/share/attitude_error_mon/
+```
+Test at command line for no errors
+```
+jeanconn-fido> python att_err_mon.py --outdir ${SKA}/www/ASPECT/attitude_error_mon --datadir ${SKA}/data/attitude_error_mon
+```
+There were errors so this isn't done yet.
+
+
+
+
+
+
 Installed by Makefile now. Forward and Fix. Probably make into an installable package.
 
 ### cheta (TA)
