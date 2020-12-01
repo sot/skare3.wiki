@@ -244,6 +244,7 @@ Works to make reasonable output from `shiny` branch of attitude_error_mon:
 * [x] script runs without error
 * [x] plots are reasonable when compared to current "flight" plots
 
+Also running as an on-the-side cron task for soak test.
 
 ### cheta (TA)
 
