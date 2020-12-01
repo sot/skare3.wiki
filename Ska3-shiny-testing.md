@@ -240,14 +240,10 @@ Test at command line for no errors
 ```
 jeanconn-fido> python att_err_mon.py --outdir ${SKA}/www/ASPECT/attitude_error_mon --datadir ${SKA}/data/attitude_error_mon
 ```
-There were errors so this isn't done yet.
+Works to make reasonable output from `shiny` branch of attitude_error_mon:
+* [x] script runs without error
+* [x] plots are reasonable when compared to current "flight" plots
 
-
-
-
-
-
-Installed by Makefile now. Forward and Fix. Probably make into an installable package.
 
 ### cheta (TA)
 
