@@ -270,7 +270,7 @@ Test plan is to just run the individual archive components in test area.  Check 
 * Made a /proj/sot/ska3/shiny/www/ASPECT directory and linked back /proj/sot/ska/www/ASPECT/perigee_health_plots into it.
 * Set shiny perigee_health_plots job to run directly into that flight www area.
 * This code was recently modernized for ska3 but might as well run directly out of shiny.
-* Looks fine except for some findfont text at console.
+* Looks fine except for some findfont text at console. - this might be due to logging.DEBUG.  will soak less verbose.
 * Looks good.
 
 ### skawatch3 (JC)
