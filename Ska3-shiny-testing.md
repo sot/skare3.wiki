@@ -46,6 +46,11 @@ Current results for 2020.13rc10:
 
 - Load review tools pass all tests (unit/regression)
 
+sparkles/proseco pass all unit tests.
+
+starcheck - ran full regression test set at starcheck commit 1a4ca6a5bee3a05df7b636d6b25599842bce1255 (includes shiny changes but does not include ACA limit increase) .  No diffs.
+
+
 ### ACIS ops
 
 - Load review tools pass all tests (unit/regression)
