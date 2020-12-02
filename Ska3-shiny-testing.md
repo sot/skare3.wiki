@@ -256,7 +256,12 @@ Remote access testing:
 
 ### fss_check3 (TA)
 
-Forward and fix. Make into a package? 
+Ran the key task `daily_fss.py` in Ska3-shiny and Ska3-flight. This generates a set of plots
+showing the FSS performance over a period of time.
+
+- [x] No errors reported.
+- [x] Visually compared the output trending plots and confirmed that shiny and flight appeared identical.
+- [x] Good for promotion.
 
 ### kadi (TA)
 
