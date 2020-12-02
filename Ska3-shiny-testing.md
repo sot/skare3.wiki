@@ -57,7 +57,8 @@ starcheck - ran full regression test set at starcheck commit 1a4ca6a5bee3a05df7b
   - `acis_thermal_check` dependent packages pass testing suite, which includes regression tests for legacy and ACIS state builders, and functional tests for violations reporting:
     - Including tests for `dpa_check`, `dea_check`, `psmc_check`, `acisfp_check`, `fep1_mong_check`, `fep1_actel_check`, and `bep_pcb_check`
   - Functional and regression testing for `backstop_history` package
-- Functional verification of other important tools (as identified by ACIS ops):
+
+- Functional verification of other important tools (as identified by ACIS ops): PASSED
   - `Check_Power_Commands`
   - `Window_Check`
 
