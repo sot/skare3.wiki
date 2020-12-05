@@ -267,6 +267,19 @@ showing the FSS performance over a period of time.
 
 Regression and unit tests provide full coverage of package user functionality and daily cron updates.
 
+Known issue:
+
+- NFS leads to occasional "resource temporarily unavailable" errors when opening `cmds.h5`,
+  presumably due to multiple clients attempting to open the file at the same time.
+  This has been seen to occur about once a day or less when running the hourly file update 
+  process, and with lower frequency when running (each 5 minutes) the Replan Central task
+  to update the timeline plot.
+
+  This should be addressed by https://github.com/sot/kadi/pull/196 which will be released
+  in the next Ska3 release after shiny. The impact of the current errors is minimal since
+  the timeline update will be done 5 minutes later and a cmds update will complete an hour
+  later.
+
 ### mica (JC)
 
 Test plan is to just run the individual archive components in test area.  Check for process errors.  Promote to run on shiny on the side.
