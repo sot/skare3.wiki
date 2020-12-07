@@ -80,7 +80,11 @@ starcheck - ran full regression test set at starcheck commit 1a4ca6a5bee3a05df7b
 
 ### MTA
 
-- Functional verification of flight-critical or important tools
+From Malgosia:
+
+MTA relies on a locally installed version of the Ska3 environment which does not include ska3-shiny at the moment. Lina has installed Ska3-shiny locally for tests and will update (locally) once all the tests of her software have passed. Takashi is planning to do the same, however, he is not planning to update his local ska3 environment until he converts all his software to python3.8.
+
+Realtime software such as snapshot is largely perl/shell based and does not depend on the Ska3 environment.
 
 ### SOT MP
 
