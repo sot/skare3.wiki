@@ -82,6 +82,18 @@ starcheck - ran full regression test set at starcheck commit 1a4ca6a5bee3a05df7b
 
 - Functional verification of flight-critical or important tools
 
+### SOT MP
+
+From J. Vrtilek:
+
+We have had internal discussions about Ska 3 shiny testing, and have come to the following conclusions:
+
+1. Our only critical dependency on Ska3 is through starcheck (tested by ACA).
+1. We do run yoshi, and accordingly use Ska3; however:
+   1. This work is not in the direct line of operations, and
+   1. Josh, who is maintaining this capability, has a separate Ska installation for this purpose.
+      He will be working on updating as possible but it is not critical.
+
 ## Ska3 cron processing
 
 ### acdc (TA)
