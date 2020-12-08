@@ -298,7 +298,12 @@ Known issue:
 
 ### mica (JC)
 
-Test plan is to just run the individual archive components in test area.  Check for process errors.  Promote to run on shiny on the side.
+* The mica archive ingest and processing code has run into issues with product updates due to repro 5 not due to shiny.
+* The mica access code runs fine (unit tests pass) as part of ska_testr.
+* We plan an update to mica for the first post-shiny release to fix any remaining ingest issues.
+* No lien on shiny.
+
+OK!
 
 ### perigee_health_plots (JC)
 
@@ -306,11 +311,17 @@ Test plan is to just run the individual archive components in test area.  Check 
 * Set shiny perigee_health_plots job to run directly into that flight www area.
 * This code was recently modernized for ska3 but might as well run directly out of shiny.
 * Looks fine except for some findfont text at console. - this might be due to logging.DEBUG.  will soak less verbose.
-* Looks good.
+* findfont text at console does appear to be due to DEBUG and is acceptable.
+
+OK!
 
 ### skawatch3 (JC)
 
-* daily, hourly.
+* skawatch.py and hourly_watch.py run without error in the shiny environment.
+* the html outputs look reasonable to visual inspection
+* the tests in the repository appear out-of-date, and some fail (and fail the same ways in ska3/flight).
+
+OK!
 
 ### twiki-wg
 
