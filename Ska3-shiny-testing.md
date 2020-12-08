@@ -48,7 +48,7 @@ Current results for 2020.13rc10:
 
 sparkles/proseco pass all unit tests.
 
-starcheck - ran full regression test set at starcheck commit 1a4ca6a5bee3a05df7b636d6b25599842bce1255 (includes shiny changes but does not include ACA limit increase) .  No diffs.
+starcheck - ran full regression test set with starcheck 13.8.0. No diffs.
 
 
 ### ACIS ops
