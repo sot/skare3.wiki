@@ -17,28 +17,24 @@ Even in these cases it is important to identify in advance such tools along with
 
 Core testing is done via the [Ska3 integration testing package](https://github.com/sot/ska_testr) which consists of running available package unit tests and regression test scripts using machinery in the [testr package](https://github.com/sot/testr). This is done with the `run_testr` command, where some tests may be skipped on standalone platforms.
 
-Current results for 2020.13rc10:
+Current results for 2020.14rc2:
 
 **HEAD linux CentOS-7**
 
-- Tests run via `run_testr`, all pass except:
-  - ACIS load review checks (Ska.ParseCM deprecation)
+- Tests run via `run_testr`: TO DO
 
 **GRETA (cheru) linux CentOS-8**
 
-- Tests run via `run_testr --test-spec test_spec_standalone`, all pass except:
-  - ACIS load review checks (Ska.ParseCM deprecation)
+- Tests run via `run_testr --test-spec test_spec_standalone`: TO DO
 
 **Mac Catalina**
 
-- Tests run via `run_testr --test-spec test_spec_standalone`), all pass except:
-  - ACIS load review checks (Ska.ParseCM deprecation)
-  - starcheck regression (to be investigated but not a flight requirement)
+- Tests run via `run_testr --test-spec test_spec_standalone`), all pass (TA, Dec. 12)
 
 **Windows 10**
 
-- Tests run via `run_testr --test-spec test_spec_standalone`, all pass except:
-  - ACIS load review checks (Ska.ParseCM deprecation)
+- Tests run via `run_testr --test-spec test_spec_standalone`, all pass (TA, Dec. 12) except:
+  - ACIS load review checks (NOT required on Windows)
 
 ## Teams
 
