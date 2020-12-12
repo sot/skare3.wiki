@@ -1,9 +1,10 @@
 ## Contents
 
 1. [Overview](#overview)
-1. [Installing Ska3-shiny runtime environment](#installing-ska3-runtime-environment)
+1. [Installing Ska3-shiny runtime environment](#installing-ska3-shiny-runtime-environment)
 1. [Testing Ska3](#testing-ska3)
 1. [Community testing](#community-testing)
+1. [Latest dev version of Ska3 packages](#latest-dev-version-of-ska3-packages)
 
 ## Overview
 
