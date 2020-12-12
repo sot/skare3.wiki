@@ -206,3 +206,77 @@ However, because of the major core package updates we need to have members of th
 Prior to promotion of Ska3-shiny for flight operations, there will be a formal test results review that covers operational use of Ska3 (with the exception of MATLAB tools, which is handled separately). Please see [[Ska3 shiny testing | ska3-shiny-testing]].
 
 If you have any questions or find the instructions on how to use Ska3 shiny unclear, please let us know and you will get help.  Send email to aca@cfa.harvard.edu or go on Slack.
+
+## Latest dev version of Ska3 packages
+
+Users that want to work in an environment that contains the latest development version
+of all Ska3 packages can do so as follows. This takes advantage of a distribution channel 
+named `masters` that has the latest conda build for the master branch of all Ska3 packages.
+
+### Installing
+
+The command below will select packages from `masters` where the version is greater than
+the release version.
+
+```
+# Mac / linux (note: ska3-perl-latest is optional)
+conda create -n ska3-dev --override-channels \
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters \
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
+  ska3-core-latest ska3-flight-latest ska3-perl-latest
+
+# Windows
+conda create -n ska3-dev --override-channels `
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters `
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny `
+  ska3-core-latest ska3-flight-latest ska3-perl-latest
+```
+
+### Updating a single package with conda
+
+For a Ska3-dev environment you can easily update a single Ska3 package. For instance if
+you wanted to revert to version 3.1.0 of `dea_check` (since master of `dea_check` is ahead of that),
+you would do the following:
+```
+conda install -c $ska3conda/shiny --override-channels dea_check=3.1.0
+```
+The commands below to update all packages to the latest would undo this.
+
+Getting a bit braver, if you wanted to install numpy 1.19 then this would work:
+```
+conda install --override-channels \
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c defaults \
+  numpy=1.19
+```
+
+### Updating a single package with pip
+
+If you have your own development version of a package and you want to install it
+into your dev environment, this is easily done with `pip`:
+
+```
+pip install .
+```
+
+This will override the existing conda package (if it exists). Doing a `conda list`
+will now show the package as being pip-installed and will show the appropriate
+dev version.
+
+### Updating all packages to the latest masters
+
+You can update to the latest version in the master branch for all Ska3 packages
+with the following:
+
+```
+# Mac / linux
+conda update --update-deps --override-channels \
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters \
+  ska3-flight-latest
+
+# Windows
+conda create -n ska3-dev --override-channels `
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters `
+  ska3-flight-latest
+```
+
+
