@@ -21,7 +21,8 @@ Current results for 2020.14rc2:
 
 **HEAD linux CentOS-7**
 
-- Tests run via `run_testr`: TO DO
+- Tests run via `run_testr`: all pass (TA, Dec. 12) except:
+  - Mica VV tests related to missing data: `Expected vv archive dir /proj/sot/ska3/shiny/data/mica/archive/vv/16/16504_v01 not found`
 
 **GRETA (cheru) linux CentOS-8**
 
