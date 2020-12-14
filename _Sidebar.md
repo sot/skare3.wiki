@@ -3,6 +3,7 @@
 * [[Ska3 shiny for users|Ska3-shiny-for-users]]
 * [[Setting up Ska3 on Hydra | Setting-up-a-Ska3-on-Hydra]]
 # For Maintainers
+* [[Shiny promotion plan | Shiny-promotion-plan]]
 * [[Ska3 runtime environment for maintainers  | Ska3-runtime-environment-for-maintainers]]
 * [[Ska3 shiny for maintainers | Shiny-Ska3-for-maintainers]]
 * [[Ska3 shiny testing | Ska3-shiny-testing]]
