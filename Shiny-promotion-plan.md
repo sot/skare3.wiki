@@ -11,7 +11,7 @@
 
 * As SOT user move /proj/sot/ska3/flight
 ```
-cd /proj/sot
+cd /proj/sot/ska3
 mv flight flight_pre_shiny
 ```
 
