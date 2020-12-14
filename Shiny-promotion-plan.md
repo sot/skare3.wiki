@@ -14,6 +14,8 @@ touch /proj/sot/ska/data/task_schedule/master_heart_attack
 
 * Review all jobs set to *not* stop and see which should be manually heart attacked [TODO]
 
+Note that we are still likely to get cron task warnings, as the cron tasks are going to be trying to run ska3/flight/skare which will be missing.  I'm not actually sure that the heart attacks are going to help, but it seems more controlled.
+
 * As aca user, move ska3/flight
 ```
 cd /proj/sot/ska3
@@ -41,3 +43,9 @@ cd /proj/sot/ska3/flight
 ln -s /proj/sot/ska/data ./
 ln -s /proj/sot/ska/www ./
 ```
+
+* As aca user, manually install all ska3 packages that are installed via Makefile
+(not sure if these should be install from git tarballs or from git repos checked out at approved versions)
+arc, attitude_error_mon, skawatch, twiki-wg
+
+
