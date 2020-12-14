@@ -69,7 +69,8 @@ starcheck - ran full regression test set with starcheck 13.8.0. No diffs.
 
 ### HRC IPI
 
-- [HRC IPI team testing plan](https://drive.google.com/file/d/1mmcP1BAco3bj82QmNw5xnSvjnZ3qK1Zt/view?usp=sharing)
+- The HRC IPI team has completed our simple [testing plan](https://drive.google.com/file/d/1mmcP1BAco3bj82QmNw5xnSvjnZ3qK1Zt/view?usp=sharing). All of our major codes that rely on `Ska3` (as well as `Ska`’s `MAUDE` API) run nominally on `shiny` without any issues 
+of note. While we do use `Ska` fairly extensively (for e.g. monitoring/trending), none of our mission-critical operational codes (e.g. load review software, RTCADS telemetry monitoring interface) relies on `Ska`. 
 
 ### HRC ops
 
