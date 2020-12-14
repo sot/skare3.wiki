@@ -21,6 +21,8 @@ associated applications. The `shiny` distribution is a major update to Ska3 that
 - Latest release of every core dependency, often including several years of new development / bug fixes
   - `Numpy` 1.12 (Jan-2017) => 1.18: stricter in many ways for more reliable code but may cause breakage.
   - `Matplotlib` 2.0 (Jan-2017) => 3.2
+     - we've noticed minor changes in required keyword args in some plotting ('normed' no longer a kwarg of plt.hist)
+     - pylab.find is no longer supported (see np.flatnonzero as a replacement for most applications)
   - `Scipy` 0.19 (Mar-2017) => 1.5
   - `Astropy` 4.0.1 (hopefully 4.1 to be released soon)
     - https://docs.astropy.org/en/v4.0.1/whatsnew/4.0.html#whatsnew-4-0-time-ymdhms
