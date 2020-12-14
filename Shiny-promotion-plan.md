@@ -6,8 +6,8 @@
 
 # Promote conda channel from shiny to flight [TODO]
 
-Remove symbolic link mapping flight repo to shiny
-Move shiny conda repo to flight named directory
+* Remove symbolic link mapping flight repo to shiny
+* Move shiny conda repo to flight named directory
 
 # Shiny /proj/sot/ska3/flight GRETA deployment
 
