@@ -36,6 +36,7 @@ ln -s /proj/sot/ska/data ./
 ```
 
 * As SOT user, install sync_ska_data_occ [TODO]
+* Restart sync job
 
 
 
@@ -87,4 +88,5 @@ ln -s /proj/sot/ska/www ./
 (not sure if these should be install from git tarballs or from git repos checked out at approved versions)
 arc, attitude_error_mon, skawatch, twiki-wg, fss_check3, obc_rate_noise_plots
 
-
+* Set any jobs currently running ska3-shiny to ska3 flight [TODO]:
+aca_hi_bgd, aca_weekly_report, eng archive sync, kadi, mica, perigee_health
