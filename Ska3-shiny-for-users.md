@@ -230,7 +230,7 @@ conda create -n ska3-dev --override-channels \
 conda create -n ska3-dev --override-channels `
   -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters `
   -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny `
-  ska3-core-latest ska3-flight-latest ska3-perl-latest
+  ska3-core-latest ska3-flight-latest
 ```
 
 ### Updating a single package with conda
