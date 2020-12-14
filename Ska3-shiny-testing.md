@@ -61,7 +61,7 @@ starcheck - ran full regression test set with starcheck 13.8.0. No diffs.
 
 ### FOT Engineering
 
-- Functional testing of mission critical tools all PASSED with ska3 shiny:
+- Functional testing of mission critical tools all PASSED with ska3 shiny (testing performed by responsible subsystem engineer):
     - Momentum Predict tool used on console by OC/CC
     - APE eclipse processing tool used on console by OC/CC
     - IRU Calibration Tool
