@@ -69,7 +69,7 @@ starcheck - ran full regression test set with starcheck 13.8.0. No diffs.
 
 ### HRC IPI
 
-- ??
+- [HRC IPI team testing plan](https://drive.google.com/file/d/1mmcP1BAco3bj82QmNw5xnSvjnZ3qK1Zt/view?usp=sharing)
 
 ### HRC ops
 
