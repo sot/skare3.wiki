@@ -1,9 +1,13 @@
 1. Promote conda channel from shiny to flight
-   1. plan is to move shiny to flight and remove shiny repo/directory
 1. Set a calendar reminder to remove archived version of ska3/flight 
 1. Shiny /proj/sot/ska3/flight HEAD and GRETA deployment
 1. Wiki page shiny move/migration
 1. Update install directions for users wiki page
+
+# Promote conda channel from shiny to flight [TODO]
+
+Remove symbolic link mapping flight repo to shiny
+Move shiny conda repo to flight named directory
 
 # Shiny /proj/sot/ska3/flight GRETA deployment
 
