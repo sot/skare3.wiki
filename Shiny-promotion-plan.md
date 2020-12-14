@@ -4,7 +4,7 @@
 1. Wiki page shiny move/migration
 1. Update install directions for users wiki page
 
-# Promote conda channel from shiny to flight [TODO]
+# Promote conda channel from shiny to flight
 
 * Remove symbolic link mapping flight repo to shiny
 * Move shiny conda repo to flight named directory
