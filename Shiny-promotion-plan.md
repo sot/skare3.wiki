@@ -36,6 +36,7 @@ cd /proj/sot/ska3/flight
 ln -s /proj/sot/ska/data ./
 ```
 
+* Run tests [TODO]
 * As SOT user, install sync_ska_data_occ [TODO]
 * Restart sync job
 
