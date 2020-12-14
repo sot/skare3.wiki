@@ -65,7 +65,7 @@ starcheck - ran full regression test set with starcheck 13.8.0. No diffs.
 
 ### FOT Mission Planning
 
-- Functional verification of important tools (note: the MATLAB tools distribution ska3-matlab is not affected)
+- [Functional verification of important tools]( https://occweb.cfa.harvard.edu/twiki/bin/view/Testing/FOTMPSka3Shiny) (note: the MATLAB tools distribution ska3-matlab is not affected)
 
 ### HRC IPI
 
