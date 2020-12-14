@@ -59,9 +59,20 @@ starcheck - ran full regression test set with starcheck 13.8.0. No diffs.
   - `Check_Power_Commands`
   - `Window_Check`
 
-### FOT engineering
+### FOT Engineering
 
-- Functional verification of important tools
+- Functional testing of mission critical tools all PASSED with ska3 shiny:
+    - Momentum Predict tool used on console by OC/CC
+    - APE eclipse processing tool used on console by OC/CC
+    - IRU Calibration Tool
+    - Glimmondb
+    - fot_trend
+    - xijafit
+    - pylimmon
+    - pyger
+    - timbre
+
+- User created and maintained tools will be updated as needed (many of which have already been developed/updated in ska3-shiny environment)
 
 ### FOT Mission Planning
 
