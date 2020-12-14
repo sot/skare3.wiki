@@ -52,7 +52,20 @@ cd /proj/sot/ska3/flight
 ln -s /proj/sot/ska/data ./
 ```
 
-* Run tests [TODO]
+* Quick sanity check use `cheta` and `matplotlib`
+```
+ipython --matplotlib
+from cheta import fetch
+dat = fetch.Msid('tephin', '2020:001', '2020:030')
+dat.plot()
+```
+
+* Run post-install Ska integration tests (useful given the full install):
+```
+cd ~/git/ska_testr
+run_testr
+```
+
 * As SOT user, install sync_ska_data_occ [TODO]
 * Restart sync job
 
@@ -99,11 +112,12 @@ ln -s /proj/sot/ska/data ./
 ln -s /proj/sot/ska/www ./
 ```
 
-* Quick sanity check running `cheta` unit tests:
+* Quick sanity check use `cheta` and `matplotlib`
 ```
-ipython
-import cheta
-cheta.test()
+ipython --matplotlib
+from cheta import fetch
+dat = fetch.Msid('tephin', '2020:001', '2020:030')
+dat.plot()
 ```
 
 * Run post-install Ska integration tests (useful given the full install):
