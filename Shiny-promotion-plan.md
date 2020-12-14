@@ -1,5 +1,5 @@
 1. Promote conda channel from shiny to flight
-1. Set a calendar reminder to remove archived version of ska3/flight 
+1. Set a calendar reminder to remove archived version of ska3/flight (`flight-2020.12`)
 1. Shiny /proj/sot/ska3/flight HEAD and GRETA deployment
 1. Wiki page shiny move/migration
 1. Update install directions for users wiki page
@@ -8,6 +8,17 @@
 
 * Remove symbolic link mapping flight repo to shiny
 * Move shiny conda repo to flight named directory
+
+On HEAD as aca user:
+```
+cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda
+rm flight
+mv shiny flight
+rm -rf shiny-*  # old testing channels
+mkdir flight-2020.12
+mv core core-pkg-repo icons index.html linux-32 linux-64 osx-64 noarch windows channeldata.json \
+   flight-2020.12 
+```
 
 # Shiny /proj/sot/ska3/flight GRETA deployment
 
@@ -18,7 +29,7 @@
 * As SOT user move /proj/sot/ska3/flight
 ```
 cd /proj/sot/ska3
-mv flight flight_pre_shiny
+mv flight flight-2020.12
 ```
 
 * As SOT user, install a clean Miniconda into ska3/flight . Need to get the Miniconda over there [TODO]
@@ -45,9 +56,6 @@ ln -s /proj/sot/ska/data ./
 * As SOT user, install sync_ska_data_occ [TODO]
 * Restart sync job
 
-
-
-
 # Shiny /proj/sot/ska3/flight HEAD deployment
 
 * Schedule downtime and notify users of ska3/flight
@@ -66,7 +74,7 @@ Note that we are still likely to get cron task warnings, as the cron tasks are g
 * As aca user, move ska3/flight
 ```
 cd /proj/sot/ska3
-mv flight flight_pre_shiny
+mv flight flight-2020.12
 ```
 
 * As aca user, install a clean Miniconda into ska3/flight
@@ -91,9 +99,28 @@ ln -s /proj/sot/ska/data ./
 ln -s /proj/sot/ska/www ./
 ```
 
-* As aca user, manually install all ska3 packages that are installed via Makefile
-(not sure if these should be install from git tarballs or from git repos checked out at approved versions)
-arc, attitude_error_mon, skawatch, twiki-wg, fss_check3, obc_rate_noise_plots
+* Quick sanity check running `cheta` unit tests:
+```
+ipython
+import cheta
+cheta.test()
+```
+
+* Run post-install Ska integration tests (useful given the full install):
+```
+cd ~/git/ska_testr
+run_testr
+```
+
+* As aca user, manually install all ska3 packages that are installed via Makefile:
+  arc, attitude_error_mon, skawatch, twiki-wg, fss_check3, obc_rate_noise_plots
+
+In each case get into the git repository, check out the latest tagged release
+and then install with `make install`.
 
 * Set any jobs currently running ska3-shiny to ska3 flight [TODO]:
 aca_hi_bgd, aca_weekly_report, eng archive sync, kadi, mica, perigee_health
+
+* Restart cron jobs by removing the master heart attack and job heart attack files.
+
+* Notify community of all clear.
