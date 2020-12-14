@@ -3,6 +3,7 @@
 1. Shiny /proj/sot/ska3/flight HEAD and GRETA deployment
 1. Wiki page shiny move/migration
 1. Update install directions for users wiki page
+1. Fallback
 
 # Promote conda channel from shiny to flight
 
@@ -138,3 +139,13 @@ aca_hi_bgd, aca_weekly_report, eng archive sync, kadi, mica, perigee_health
 * Restart cron jobs by removing the master heart attack and job heart attack files.
 
 * Notify community of all clear.
+
+# Fallback
+
+In the unlikely event of requiring a fallback to the current flight version 2020.12 
+(using Python 3.6), this can be done easily on HEAD and GRETA with:
+```
+cd /proj/sot/ska3
+mv flight flight-2020.14
+mv flight-2020.12 flight
+```
