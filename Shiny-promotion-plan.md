@@ -3,9 +3,48 @@
 1. Wiki page shiny move/migration
 1. Update install directions for users wiki page
 
-# Shiny /proj/sot/ska3/flight HEAD and GRETA deployment
+# Shiny /proj/sot/ska3/flight GRETA deployment
+
+* Schedule downtime and notify users of ska3/flight on GRETA
+
+* Stop ska sync cron task?
+
+* As SOT user move /proj/sot/ska3/flight
+```
+cd /proj/sot
+mv flight flight_pre_shiny
+```
+
+* As SOT user, install a clean Miniconda into ska3/flight . Need to get the Miniconda over there [TODO]
+```
+bash Miniconda3-py38_4.8.3-Linux-x86_64.sh -b -p /proj/sot/ska3/flight  
+```
+
+* As SOT user, install the ska3 packages into the root environment, confirming that 2020.14 flight is installed by default
+
+```
+setenv PATH /proj/sot/ska3/flight/bin:$PATH
+
+conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight \
+  ska3-flight ska3-perl
+```
+
+* As SOT user, set up data link
+```
+cd /proj/sot/ska3/flight
+ln -s /proj/sot/ska/data ./
+```
+
+* As SOT user, install sync_ska_data_occ [TODO]
+
+
+
+
+# Shiny /proj/sot/ska3/flight HEAD deployment
 
 * Schedule downtime and notify users of ska3/flight
+
+* Do we need to pause any remote jobs?  I think the sync jobs running on GRETA push logs to /home/kadi/occ_ska_sync_logs not a /proj/sot/ska3/flight area so that shouldn't break.
 
 * Pause all cron jobs running out of ska3/flight as aca user
 ```
@@ -46,6 +85,6 @@ ln -s /proj/sot/ska/www ./
 
 * As aca user, manually install all ska3 packages that are installed via Makefile
 (not sure if these should be install from git tarballs or from git repos checked out at approved versions)
-arc, attitude_error_mon, skawatch, twiki-wg
+arc, attitude_error_mon, skawatch, twiki-wg, fss_check3, obc_rate_noise_plots
 
 
