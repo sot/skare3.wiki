@@ -1,10 +1,10 @@
 # For Users
-* [[Ska3 runtime environment | Ska3-runtime-environment-for-users]]
-* [[Ska3 shiny|Ska3-shiny-for-users]]
+* [[Ska3 runtime environment for users | Ska3-runtime-environment-for-users]]
+* [[Ska3 shiny for users|Ska3-shiny-for-users]]
 * [[Setting up Ska3 on Hydra | Setting-up-a-Ska3-on-Hydra]]
 # For Maintainers
-* [[Ska3 runtime environment  | Ska3-runtime-environment-for-maintainers]]
-* [[Ska3 shiny | Shiny-Ska3-for-maintainers]]
+* [[Ska3 runtime environment for maintainers  | Ska3-runtime-environment-for-maintainers]]
+* [[Ska3 shiny for maintainers | Shiny-Ska3-for-maintainers]]
 * [[Ska3 shiny testing | Ska3-shiny-testing]]
 * [[Notes: building skare3 static packages for shiny | Notes:-building-skare3-static-packages-for-shiny]]
 * [[Package update and metapackage update example | Package-update-and-metapackage-update-example]]
