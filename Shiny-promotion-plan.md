@@ -22,7 +22,7 @@ mv flight flight_pre_shiny
 
 * As aca user, install a clean Miniconda into ska3/flight
 ```
-wget https://repo.anaconda.com/miniconda/Miniconda3-py38_4.8.3-Linux-x86_64.sha
+wget https://repo.anaconda.com/miniconda/Miniconda3-py38_4.8.3-Linux-x86_64.sh
 bash Miniconda3-py38_4.8.3-Linux-x86_64.sh -b -p /proj/sot/ska3/flight  
 ```
 * As aca user, install the ska3 packages into the root environment, confirming that 2020.14 flight is installed by default
