@@ -109,7 +109,8 @@ Current results for 2020.14rc2:
 
 **GRETA (cheru) linux CentOS-8**
 
-- Tests run via `run_testr --test-spec test_spec_standalone`: TO DO
+- Tests run via `run_testr --test-spec test_spec_standalone`: all pass (TA, Dec. 15) except:
+  - Ska.quatutil (requires network access to GitHub)
 
 **Mac Catalina**
 
