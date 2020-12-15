@@ -33,7 +33,7 @@ cd /proj/sot/ska3
 mv flight flight-2020.12
 ```
 
-* As SOT user, install a clean Miniconda into ska3/flight 
+* As SOT user on chimchim or cheru, install a clean Miniconda into ska3/flight 
 ```
 wget https://icxc.harvard.edu/aspect/ska3-conda/Miniconda3-py38_4.8.3-Linux-x86_64.sh
 bash Miniconda3-py38_4.8.3-Linux-x86_64.sh -b -p /proj/sot/ska3/flight  
@@ -75,14 +75,16 @@ run_testr
 
 * Schedule downtime and notify users of ska3/flight
 
-* Do we need to pause any remote jobs?  I think the sync jobs running on GRETA push logs to /home/kadi/occ_ska_sync_logs not a /proj/sot/ska3/flight area so that shouldn't break.
-
 * Pause all cron jobs running out of ska3/flight as aca user
 ```
 touch /proj/sot/ska/data/task_schedule/master_heart_attack 
 ```
 
-* Review all jobs set to *not* stop and see which should be manually heart attacked [TODO]
+* Pause Replan Central which has a heart attack override
+```
+cd /proj/sot/ska/data/arc
+touch task_sched_heart_attack
+```
 
 Note that we are still likely to get cron task warnings, as the cron tasks are going to be trying to run ska3/flight/skare which will be missing.  I'm not actually sure that the heart attacks are going to help, but it seems more controlled.
 
@@ -128,16 +130,27 @@ cd ~/git/ska_testr
 run_testr
 ```
 
-* As aca user, manually install all ska3 packages that are installed via Makefile:
-  arc, attitude_error_mon, skawatch, twiki-wg, fss_check3, obc_rate_noise_plots
+* As aca user, manually install ska3 packages that are installed via Makefile:
 
-In each case get into the git repository, check out the latest tagged release
-and then install with `make install`.
+1. arc: 4.4.0
+1. attitude_error_mon: 0.1.0
+1. jobwatch: 0.1.0 
+1. twiki-wg: 0.1.0
+1. fss_check: 0.1.0
+1. obc_rate_noise_plots: 0.1.0
 
-* Set any jobs currently running ska3-shiny to ska3 flight [TODO]:
+In each case get into the git repository, check out the indicated release, and
+and then install with `make install` as aca user.
+
+* Set any jobs currently running ska3-shiny to ska3 flight:
 aca_hi_bgd, aca_weekly_report, eng archive sync, kadi, mica, perigee_health
 
 * Restart cron jobs by removing the master heart attack and job heart attack files.
+```
+rm /proj/sot/ska/data/task_schedule/master_heart_attack
+rm /proj/sot/ska/data/arc/task_sched_heart_attack
+```
+
 
 * Notify community of all clear.
 
