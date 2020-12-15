@@ -23,6 +23,94 @@ Current results for 2020.14rc2:
 
 - Tests run via `run_testr`: all pass (JC, Dec. 14) 
 
+# Test Results
+
+The one failure shown below is actually a warning because a test was skipped. More details in the [test dashboard](https://icxc.cfa.harvard.edu/aspect/skare3/testr/releases/2020.14rc1)
+
+```
+***********************************************************
+***      Package                 Script          Status ***
+*** ------------------ ------------------------- ------ ***
+***   Chandra.Maneuver              test_unit.py   pass ***
+***   Chandra.Maneuver        post_check_logs.py   pass ***
+***       Chandra.Time              test_unit.py   pass ***
+***       Chandra.Time        post_check_logs.py   pass ***
+*** Chandra.cmd_states              test_unit.py   pass ***
+*** Chandra.cmd_states        post_check_logs.py   pass ***
+***         Quaternion              test_unit.py   pass ***
+***         Quaternion        post_check_logs.py   pass ***
+***            Ska.DBI              test_unit.py   pass ***
+***            Ska.DBI        post_check_logs.py   pass ***
+***          Ska.Numpy              test_unit.py   pass ***
+***          Ska.Numpy        post_check_logs.py   pass ***
+***          Ska.Shell              test_unit.py   pass ***
+***          Ska.Shell        post_check_logs.py   pass ***
+***     Ska.engarchive test_make_archive_long.sh   ---- ***
+***     Ska.engarchive              test_unit.py   pass ***
+***     Ska.engarchive        post_check_logs.py   pass ***
+***            Ska.ftp              test_unit.py   pass ***
+***            Ska.ftp        post_check_logs.py   pass ***
+***       Ska.quatutil          test_unit_git.sh   pass ***
+***       Ska.quatutil        post_check_logs.py   pass ***
+***            Ska.tdb              test_unit.py   pass ***
+***            Ska.tdb        post_check_logs.py   pass ***
+***          acis_taco              test_unit.py   pass ***
+***          acis_taco        post_check_logs.py   pass ***
+***       acisfp_check           test_regress.sh   pass ***
+***       acisfp_check      test_regress_head.sh   pass ***
+***       acisfp_check        post_check_logs.py   pass ***
+***       acisfp_check           post_regress.py   pass ***
+***       acisfp_check      post_regress_head.py   pass ***
+***              agasc              test_unit.py   pass ***
+***              agasc        post_check_logs.py   pass ***
+***              annie              test_unit.py   pass ***
+***              annie        post_check_logs.py   pass ***
+***        chandra_aca              test_unit.py   pass ***
+***        chandra_aca        post_check_logs.py   pass ***
+***            cxotime              test_unit.py   pass ***
+***            cxotime        post_check_logs.py   pass ***
+***          dea_check           test_regress.sh   pass ***
+***          dea_check      test_regress_head.sh   pass ***
+***          dea_check        post_check_logs.py   pass ***
+***          dea_check           post_regress.py   pass ***
+***          dea_check      post_regress_head.py   pass ***
+***          dpa_check           test_regress.sh   pass ***
+***          dpa_check      test_regress_head.sh   pass ***
+***          dpa_check        post_check_logs.py   pass ***
+***          dpa_check           post_regress.py   pass ***
+***          dpa_check      post_regress_head.py   pass ***
+***               kadi           test_regress.sh   pass ***
+***               kadi              test_unit.py   pass ***
+***               kadi        post_check_logs.py   pass ***
+***              maude              test_unit.py   pass ***
+***              maude        post_check_logs.py   pass ***
+***               mica              test_unit.py   pass ***
+***               mica        post_check_logs.py   pass ***
+***   package_manifest           test_regress.sh   pass ***
+***   package_manifest        post_check_logs.py   pass ***
+***   package_manifest           post_regress.py   pass ***
+***           parse_cm              test_unit.py   pass ***
+***           parse_cm        post_check_logs.py   pass ***
+***            proseco              test_unit.py   pass ***
+***            proseco        post_check_logs.py   pass ***
+***         psmc_check           test_regress.sh   pass ***
+***         psmc_check      test_regress_head.sh   pass ***
+***         psmc_check        post_check_logs.py   pass ***
+***         psmc_check           post_regress.py   pass ***
+***         psmc_check      post_regress_head.py   pass ***
+***             pyyaks              test_unit.py   pass ***
+***             pyyaks        post_check_logs.py   pass ***
+***           sparkles              test_unit.py   pass ***
+***           sparkles        post_check_logs.py   pass ***
+***          starcheck           test_regress.sh   pass ***
+***          starcheck        post_check_logs.py   pass ***
+***          starcheck           post_regress.py   pass ***
+***               xija              test_unit.py   pass ***
+***               xija        post_check_logs.py   pass ***
+***********************************************************
+```
+
+
 **GRETA (cheru) linux CentOS-8**
 
 - Tests run via `run_testr --test-spec test_spec_standalone`: TO DO
