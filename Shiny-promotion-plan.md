@@ -1,6 +1,7 @@
 1. Promote conda channel from shiny to flight
 1. Set a calendar reminder to remove archived version of ska3/flight (`flight-2020.12`)
 1. Shiny /proj/sot/ska3/flight HEAD and GRETA deployment
+1. Migrate any cron jobs running out of shiny to use new environment
 1. Wiki page shiny move/migration
 1. Update install directions for users wiki page
 1. Fallback
@@ -142,17 +143,18 @@ run_testr
 In each case get into the git repository, check out the indicated release, and
 and then install with `make install` as aca user.
 
-* Set any jobs currently running ska3-shiny to ska3 flight:
-aca_hi_bgd, aca_weekly_report, eng archive sync, kadi, mica, perigee_health
-
 * Restart cron jobs by removing the master heart attack and job heart attack files.
 ```
 rm /proj/sot/ska/data/task_schedule/master_heart_attack
 rm /proj/sot/ska/data/arc/task_sched_heart_attack
 ```
 
-
 * Notify community of all clear.
+
+# Migrate any cron jobs running out of shiny to use new environment
+
+* Set any jobs currently running ska3-shiny to ska3 flight:
+aca_hi_bgd, aca_weekly_report, eng archive sync, kadi, mica, perigee_health
 
 # Fallback
 
