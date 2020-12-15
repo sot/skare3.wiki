@@ -23,10 +23,6 @@ Current results for 2020.14rc2:
 
 - Tests run via `run_testr`: all pass (JC, Dec. 14) 
 
-# Test Results
-
-The one failure shown below is actually a warning because a test was skipped. More details in the [test dashboard](https://icxc.cfa.harvard.edu/aspect/skare3/testr/releases/2020.14rc1)
-
 ```
 ***********************************************************
 ***      Package                 Script          Status ***
@@ -45,7 +41,7 @@ The one failure shown below is actually a warning because a test was skipped. Mo
 ***          Ska.Numpy        post_check_logs.py   pass ***
 ***          Ska.Shell              test_unit.py   pass ***
 ***          Ska.Shell        post_check_logs.py   pass ***
-***     Ska.engarchive test_make_archive_long.sh   ---- ***
+***     Ska.engarchive test_make_archive_long.sh   pass ***
 ***     Ska.engarchive              test_unit.py   pass ***
 ***     Ska.engarchive        post_check_logs.py   pass ***
 ***            Ska.ftp              test_unit.py   pass ***
