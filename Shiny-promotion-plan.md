@@ -25,7 +25,7 @@ mv core core-pkg-repo icons index.html linux-32 linux-64 osx-64 noarch windows c
 
 * Schedule downtime and notify users of ska3/flight on GRETA
 
-* Stop ska sync cron task?
+* Stop ska sync cron task by commenting out the line in the crontab.
 
 * As SOT user move /proj/sot/ska3/flight
 ```
@@ -33,8 +33,9 @@ cd /proj/sot/ska3
 mv flight flight-2020.12
 ```
 
-* As SOT user, install a clean Miniconda into ska3/flight . Need to get the Miniconda over there [TODO]
+* As SOT user, install a clean Miniconda into ska3/flight 
 ```
+wget https://icxc.harvard.edu/aspect/ska3-conda/Miniconda3-py38_4.8.3-Linux-x86_64.sh
 bash Miniconda3-py38_4.8.3-Linux-x86_64.sh -b -p /proj/sot/ska3/flight  
 ```
 
