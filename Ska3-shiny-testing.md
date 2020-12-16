@@ -320,9 +320,7 @@ Examined output at https://cxc.cfa.harvard.edu/mta/ASPECT/arc3_shiny_test/ and c
  * [x] plots match flight bye eye
  * [x] differences acceptable (looks like the tagging/labels above the timeline are better/less overlap in shiny output)
 
-Set as a cronjob running as jeanconn on the side to soak.
-
-
+Ran as a cronjob on-the-side for a week and confirmed no errors.
 
 ### attitude_error_mon (JC)
 
@@ -354,14 +352,17 @@ Works to make reasonable output from `shiny` branch of attitude_error_mon:
 * [x] script runs without error
 * [x] plots are reasonable when compared to current "flight" plots
 
-Also running as an on-the-side cron task for soak test.
+Ran as a cron job on-the-side for a week and confirmed no errors.
 
 ### cheta (TA)
 
 Regression and unit tests provide full coverage of package user functionality and daily cron updates.
 
-Remote access testing:
-- Does shiny server work with a remote client?  If not then we'll need a `/proj/sot/ska3/ska36` install (maybe `flight36`?) on GRETA for MATLAB support until shiny gets promoted to MATLAB.
+Remote access testing (chimchim server):
+- [x] Server running from /proj/sot/ska3/shiny tested with shiny client
+- [x] Legacy server running from /proj/sot/ska3/flight36 tested with legacy client (Python 3.6)
+
+The legacy client (Python 3.6) does not work with the shiny (Python 3.8) server.  Expected and OK.
 
 ### fss_check3 (TA)
 
@@ -403,8 +404,8 @@ OK!
 * Made a /proj/sot/ska3/shiny/www/ASPECT directory and linked back /proj/sot/ska/www/ASPECT/perigee_health_plots into it.
 * Set shiny perigee_health_plots job to run directly into that flight www area.
 * This code was recently modernized for ska3 but might as well run directly out of shiny.
-* Looks fine except for some findfont text at console. - this might be due to logging.DEBUG.  will soak less verbose.
-* findfont text at console does appear to be due to DEBUG and is acceptable.
+* Looks fine except for some findfont text at console. 
+* findfont text at console does appear to be due to logging.DEBUG default and is acceptable.
 
 OK!
 
