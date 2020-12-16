@@ -4,6 +4,7 @@
 1. Migrate any cron jobs running out of shiny to use new environment
 1. Wiki page shiny move/migration
 1. Update install directions for users wiki page
+1. Do a starcheck run test with SOT MP
 1. Fallback
 
 # Promote conda channel from shiny to flight
