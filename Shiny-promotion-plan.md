@@ -69,7 +69,7 @@ cd ~/git/ska_testr
 run_testr
 ```
 
-* As SOT user, install sync_ska_data_occ [TODO]
+* As SOT user, install sync_ska_data_occ
 * Restart sync job
 
 # Shiny /proj/sot/ska3/flight HEAD deployment
@@ -125,7 +125,7 @@ dat = fetch.Msid('tephin', '2020:001', '2020:030')
 dat.plot()
 ```
 
-* Run post-install Ska integration tests (useful given the full install):
+* Run post-install Ska integration tests (useful given the full install; preferably run as an unprivileged user):
 ```
 cd ~/git/ska_testr
 run_testr
