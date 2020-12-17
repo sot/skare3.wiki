@@ -5,6 +5,7 @@
 1. Wiki page shiny move/migration
 1. Update install directions for users wiki page
 1. Do a starcheck run test with SOT MP
+1. Update chimchim python 3.8 engarchive server to run out of ska3/flight on chimchim
 1. Fallback
 
 # Promote conda channel from shiny to flight
