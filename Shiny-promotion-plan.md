@@ -38,7 +38,7 @@ mv flight flight-2020.12
 
 * As SOT user on chimchim or cheru, install a clean Miniconda into ska3/flight 
 ```
-wget https://icxc.harvard.edu/aspect/ska3-conda/Miniconda3-py38_4.8.3-Linux-x86_64.sh
+rsync ccosmos.cfa.harvard.edu:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/Miniconda3-py38_4.8.3-Linux-x86_64.sh .
 bash Miniconda3-py38_4.8.3-Linux-x86_64.sh -b -p /proj/sot/ska3/flight  
 ```
 
