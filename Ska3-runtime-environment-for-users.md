@@ -8,6 +8,7 @@ or Mac laptops. Similar support for Windows is under consideration.
 1. [Testing Ska3](#testing-ska3)
 1. [Ska Data](#ska-data)
 1. [Maintaining Ska3 runtime environment](#maintaining-ska3-runtime-environment)
+1. [Installing Ska3 development environment](#installing-ska3-development-environment)
 
 For discussion about motivation for Python 3, new features, and converting from Python 2.7 
 to Python 3, see:
@@ -284,10 +285,10 @@ rsync -av --prune-empty-dirs --exclude='/*/*/*/' --include='*/' \
 Maintaining your environment is straightforward.  When there is a new release (or
 just periodically) do:
 ```
-% conda update -c $ska3conda ska3-flight
+% conda update ska3-flight --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
 ```
 
-## Latest dev version of Ska3 packages
+## Installing Ska3 development environment
 
 Users that want to work in an environment that contains the latest development version
 (the `master` branch) of all Ska3 packages can do so as follows. This takes advantage of a distribution channel 
@@ -302,13 +303,13 @@ the release version.
 # Mac / linux (note: ska3-perl-latest is optional)
 conda create -n ska3-dev --override-channels \
   -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters \
-  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny \
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight \
   ska3-core-latest ska3-flight-latest ska3-perl-latest
 
 # Windows
 conda create -n ska3-dev --override-channels `
   -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters `
-  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny `
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight `
   ska3-core-latest ska3-flight-latest
 ```
 
@@ -318,14 +319,14 @@ For a Ska3-dev environment you can easily update a single Ska3 package. For inst
 you wanted to revert to version 3.1.0 of `dea_check` (since master of `dea_check` is ahead of that),
 you would do the following:
 ```
-conda install -c $ska3conda/shiny --override-channels dea_check=3.1.0
+conda install -c $ska3conda/flight --override-channels dea_check=3.1.0
 ```
 The commands below to update all packages to the latest would undo this.
 
 Getting a bit braver, if you wanted to install numpy 1.19 then this would work:
 ```
 conda install --override-channels \
-  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/shiny -c defaults \
+  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults \
   numpy=1.19
 ```
 
