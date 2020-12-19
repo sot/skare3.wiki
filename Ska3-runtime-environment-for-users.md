@@ -55,7 +55,7 @@ https://repo.continuum.io/miniconda/Miniconda3-py38_4.8.3-Windows-x86_64.exe
    examples):
 
 ```
-% bash Miniconda3-py38_4.8.3-MacOSX-x86_64.sh  
+bash Miniconda3-py38_4.8.3-MacOSX-x86_64.sh  
 ```
 
 4. Hit ENTER, then agree to the license terms, and finally specify the installation
@@ -73,7 +73,7 @@ This gives you a minimal working Python along with the package manager utility c
 hat this is working by doing:
 
 ```
-% which python
+which python
 --> shows the expected path, e.g. $HOME/miniconda3/bin/python
 ```
 
@@ -82,14 +82,14 @@ hat this is working by doing:
 Now you can install all the Ska3 packages and required dependencies to an environment 
 named `ska3` by copy-pasting this long command:
 ```
-% conda create -n ska3 ska3-flight --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
+conda create -n ska3 ska3-flight --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
 ```
 On linux and MacOSX you can optionally install `ska3-perl` as well. This is mostly for aspect-specific apps like starcheck.
 
 After you see the list of packages, accept, and see that the install finished.  Then you
 can get into the Ska3 environment
 ```
-% conda activate ska3
+conda activate ska3
 ```
 It's done and now you have a `ska3` flight environment!  The name `ska3` is not magic, and you
 could have called it `my-ska` or whatever you want.  
@@ -107,7 +107,7 @@ Congratulations, you should now have all the Ska3 packages installed!
 As a quick smoke test that things are working, confirm that the following works and makes a line plot:
 
 ```
-% ipython --matplotlib
+ipython --matplotlib
 >>> import matplotlib.pyplot as plt
 >>> from Chandra.Time import DateTime
 >>> import ska_path
@@ -153,17 +153,17 @@ directory that will hold the Ska data. A reasonable choice is putting this in a 
 directory in your home directory:
 
 ```
-% mkdir ~/ska
-% setenv SKA ${HOME}/ska  # csh / tcsh
-% export SKA=${HOME}/ska  # bash
+mkdir ~/ska
+setenv SKA ${HOME}/ska  # csh / tcsh
+export SKA=${HOME}/ska  # bash
 ```
 
 If you have made a local Ska environment on a machine on the HEAD or GRETA networks, you
 can just set the SKA environment variable to point at the existing root:
 
 ```
-% setenv SKA /proj/sot/ska  # csh / tcsh
-% export SKA=/proj/sot/ska  # bash
+setenv SKA /proj/sot/ska  # csh / tcsh
+export SKA=/proj/sot/ska  # bash
 ```
 
 ### Syncing data
@@ -285,7 +285,7 @@ rsync -av --prune-empty-dirs --exclude='/*/*/*/' --include='*/' \
 Maintaining your environment is straightforward.  When there is a new release (or
 just periodically) do:
 ```
-% conda update ska3-flight --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
+conda update ska3-flight --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
 ```
 
 ## Installing Ska3 development environment
