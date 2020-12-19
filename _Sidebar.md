@@ -3,11 +3,7 @@
 * [[Ska3 shiny for users|Ska3-shiny-for-users]]
 * [[Setting up Ska3 on Hydra | Setting-up-a-Ska3-on-Hydra]]
 # For Maintainers
-* [[Shiny promotion plan | Shiny-promotion-plan]]
 * [[Ska3 runtime environment for maintainers  | Ska3-runtime-environment-for-maintainers]]
-* [[Ska3 shiny for maintainers | Shiny-Ska3-for-maintainers]]
-* [[Ska3 shiny testing | Ska3-shiny-testing]]
-* [[Notes: building skare3 static packages for shiny | Notes:-building-skare3-static-packages-for-shiny]]
 * [[Package update and metapackage update example | Package-update-and-metapackage-update-example]]
 * [[Sybase dependencies in sot org repos | Sybase-dependencies-in-sot-org-repos]]
 * [[Bulk Github | Bulk-Github]]
@@ -18,3 +14,8 @@
 # Other
 * [[Test and review requirements for operational promotion for FOT Matlab tools | Test-and-review-requirements-for-operational-promotion-for-FOT-Matlab-tools]]
 * [[Test and review requirements for operational promotion on linux and MacOSX | Test-and-review-requirements-for-operational-promotion-on-linux-and-MacOSX]]
+# Shiny archive
+* [[Ska3 shiny for maintainers | Shiny-Ska3-for-maintainers]]
+* [[Shiny promotion plan | Shiny-promotion-plan]]
+* [[Ska3 shiny testing | Ska3-shiny-testing]]
+* [[Notes: building skare3 static packages for shiny | Notes:-building-skare3-static-packages-for-shiny]]
