@@ -101,6 +101,8 @@ again.
 
 Congratulations, you should now have all the Ska3 packages installed!
 
+### Quick check
+
 As a quick smoke test that things are working, confirm that the following works and makes a line plot:
 
 ```
@@ -113,6 +115,22 @@ As a quick smoke test that things are working, confirm that the following works 
 >>> DateTime(100).date
 '1998:001:00:00:36.816'
 ```
+
+### Comprehensive check
+
+A comprehensive check that everything is working can be done by running the full
+Ska3 integration test suite. This will take up to a half hour. Before starting this
+you must ensure that the standard [Ska data](#ska-data) are installed.
+
+```
+# Change to a directory for git repos, or a temporary directory
+cd ~/git  # Or whatever
+git clone https://github.com/sot/ska_testr.git
+cd ska_testr
+run_testr --test-spec test_spec_standalone
+```
+
+This will provide a summary of test results at the end, with detailed logs available in the `outputs/logs` directory.
 
 ## Ska data
 
