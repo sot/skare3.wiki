@@ -31,7 +31,8 @@ with version 4.8 or higher (`conda --version`), then you can skip these steps an
 **Important note about older conda**
 
 If you have a version of conda older than 4.8, this is
-not compatible with ska3. See [Installing Ska3 flight distribution with conda 4.8](#installing-ska3-flight-distribution-with-conda-48).
+not compatible with ska3. We recommend deleting that old conda
+and the associated environment.
 
 **The steps for creating a new conda environment are as follows:**
 
