@@ -20,30 +20,40 @@ installation on `/proj/sot` is served via a remote NetApp which can be quite slo
 
 ## Installing Ska3 runtime environment
 
-### Installing conda
+### Installing conda on linux CentOS-7+, MacOSX, or Windows 10
 
-The basis for using and managing Ska3 is the [Conda package
-manager](https://conda.io/docs/).  So this needs to be installed before anything
+The basis for installing, managing, and using Ska3 is the [Conda package
+manager](https://conda.io/docs/) and this needs to be installed before anything
 else can be done.  If you already have the conda package manager installed
-then you can skip these steps and go to the [Create Ska3 environment](#create-ska3-environment) section.
+with version 4.8 or higher (`conda --version`), then you can skip these steps and go to the 
+[Create Ska3 environment](#create-ska3-environment) section.
 
-The steps for creating a new Anaconda environment are as follows:
+**Important note about older conda**
 
-1. Do one of the following from the command line (depending on your OS):
+If you have a version of conda older than 4.8, this is
+not compatible with ska3. See [Installing Ska3 flight distribution with conda 4.8](#installing-ska3-flight-distribution-with-conda-48).
+
+**The steps for creating a new conda environment are as follows:**
+
+1. Get one of the following files by URL:
 ```
-curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
-curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-MacOSX-x86_64.sh
+https://repo.continuum.io/miniconda/Miniconda3-py38_4.8.3-Linux-x86_64.sh
+https://repo.continuum.io/miniconda/Miniconda3-py38_4.8.3-MacOSX-x86_64.sh
+https://repo.continuum.io/miniconda/Miniconda3-py38_4.8.3-Windows-x86_64.exe
 ```
-(for GRETA, the miniconda installer has been sync'd into /proj/sot/ska3/conda-builds)
+
+**For Windows** follow the instructions for [Installing on Windows](https://docs.conda.io/projects/conda/en/latest/user-guide/install/windows.html) or consult your local Windows expert.
+
+**For linux and MacOSX** proceed with the following steps.
 
 2. Open a terminal window and change to the downloads directory for your browser.
 
-3. The installer is called something like `Miniconda-<version>-<OS>.sh`. Find it and then
+3. The installer is called something like `Miniconda--py38_4.8.3-<OS>.sh`. Find it and then
    enter the following (without the `%`, which is used as the linux prompt in all these
    examples):
 
 ```
-% bash Miniconda3-4.3.21-MacOSX-x86_64.sh  
+% bash Miniconda3-py38_4.8.3-MacOSX-x86_64.sh  
 ```
 
 4. Hit ENTER, then agree to the license terms, and finally specify the installation
@@ -52,100 +62,39 @@ curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-MacOSX-x86_64.sh
    is assumed for the rest of the installation), but you may want to install to a
    different directory depending on the details of your system.
 
-5. At the end it asks about updating your `.bashrc` or `.bash-profile` file.  If you
-   mostly use Python for Chandra work and want to make things easy, then say `yes`.
+5. At the end it asks about updating your `.bashrc` or `.bash-profile` or `.cshrc` file.
+   We recommend accepting (say yes).
 
-6. Now create a new terminal window.  If you answered `no` above about updating your bash
-   configuration file then you need to do one of the following:
+6. Now create a new terminal window. 
 
-```
-# FOR csh / tcsh
-% set path=(${HOME}/miniconda3 $path)
-% rehash
-
-# For bash
-% export PATH=$HOME/miniconda3:$PATH
-% hash -r
-```
-
-7. This gives you a minimal working Python along with the package manager utility conda.  Check
-   that this is working by doing:
+This gives you a minimal working Python along with the package manager utility conda.  Check
+hat this is working by doing:
 
 ```
 % which python
 --> shows the expected path, e.g. $HOME/miniconda3/bin/python
 ```
 
-### Configuration setup
-
-To install and maintain Ska3 environments there is a one-time configuration setup that is
-required.  This adds an environment variable `ska3conda` to your bash or csh environment
-to facilitate access to the Ska3 conda package repository via the `https://icxc.cfa.harvard.edu` 
-server. To access this you must be on the HEAD network or SI VPN or OCC VPN.
-
-Add the following line to your bash or csh / tcsh initialization script (typically
-`~/.bash_profile` or `~/.bashrc` or `~/.cshrc`):
-```
-# FOR csh / tcsh
-setenv ska3conda https://icxc.cfa.harvard.edu/aspect/ska3-conda
-
-# For bash
-export ska3conda=https://icxc.cfa.harvard.edu/aspect/ska3-conda
-```
-
-With this in place, all `conda` commands where you need access to the Ska3 conda
-package repository should be done with `conda <cmd> --channel $ska3conda ..`.
-
-As an alternative you can put the `https://icxc.cfa.harvard.edu/aspect/ska3-conda`
-URL into your `.condarc` channels list.  The downside here is that this applies
-globally (whether or not you are in a Ska3 environment), and `conda` can hang unexpectedly
-on that URL if `https://icxc` is not accessible.
-
-### Alternative setup for the most flight-like environment
-
-Note that if your goal is to make a Ska3 environment on CentOS5, 6 or 7 that is identical to the official /proj/sot/ska3/flight environment, that is only guaranteed at this time by explicitly setting your `.condarc` to be just the ska3-conda repositories (nothing from continuum or conda-forge etc).
-
-```
-channels:
-  - https://icxc.cfa.harvard.edu/aspect/ska3-conda/
-  - https://icxc.cfa.harvard.edu/aspect/ska3-conda/core-pkg-repo/
-```
-
-If using this method with the explicit list of repositories in `.condarc., the `--channel $ska3conda` or `-c $ska3conda` would be omitted from the `conda create` commands below.
-
 ### Create Ska3 environment
 
 Now you can install all the Ska3 packages and required dependencies to an environment 
-named `ska3`:
+named `ska3` by copy-pasting this long command:
 ```
-conda create --channel $ska3conda --channel $ska3conda/core-pkg-repo --name ska3 ska3-flight 
+% conda create -n ska3 ska3-flight --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
 ```
-You could also use the short-form command line arguments:
-```
-% conda create -c $ska3conda -c $ska3conda/core-pkg-repo -n ska3 ska3-flight
-```
+On linux and MacOSX you can optionally install `ska3-perl` as well. This is mostly for aspect-specific apps like starcheck.
+
 After you see the list of packages, accept, and see that the install finished.  Then you
-can get into the Ska3 environment (activate only works with bash at this time, so you'll need to be in that shell to use this method):
+can get into the Ska3 environment
 ```
-% source activate ska3
+% conda activate ska3
 ```
-It's done and now you have a `ska3` environment!  The name `ska3` is not magic, and you
+It's done and now you have a `ska3` flight environment!  The name `ska3` is not magic, and you
 could have called it `my-ska` or whatever you want.  
 
-If you make a new shell window then you need to `source activate ska3` to get into Ska3
+
+If you make a new shell window then you need to `conda activate ska3` to get into Ska3
 again.
-
-### Addendum for tcsh users
-
-tcsh is not supported as a shell for working with the ska3 conda environment.  `activate` does not work to switch into the environment and `conda list` and `conda install` may try to list and install into the root environment instead of the ska3 env that has been created.
-
-For some limited and unsupported functionality, tcsh users may just add the ska3 conda env appropriately in PATH and the SKA environment variable needs to be set (see the Ska data section below for actually getting ska data into the SKA/data directory).
-
-```
-% setenv PATH ${HOME}/miniconda3/envs/ska3/bin:${PATH}
-% setenv SKA ${HOME}/ska
-```
-
 
 ## Testing Ska3
 
