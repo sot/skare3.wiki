@@ -67,7 +67,7 @@ dat.plot()
 
 * Run post-install Ska integration tests (useful given the full install):
 ```
-cd ~/git/ska_testr
+cd ~/git/ska_testr --test-spec test_spec_standalone
 run_testr
 ```
 
