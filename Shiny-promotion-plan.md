@@ -67,8 +67,8 @@ dat.plot()
 
 * Run post-install Ska integration tests (useful given the full install):
 ```
-cd ~/git/ska_testr --test-spec test_spec_standalone
-run_testr
+cd ~/git/ska_testr 
+run_testr --test-spec test_spec_standalon
 ```
 
 * As SOT user, install sync_ska_data_occ
