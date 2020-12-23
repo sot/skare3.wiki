@@ -105,6 +105,37 @@ again.
 
 ## Configuration hints
 
+### Linux alias for production Ska3
+
+It is useful to define aliases to get into the Ska3 production
+environment on HEAD or GRETA and adjust your prompt to indicate that you are using Ska3.  The
+command and file to modify depends on the shell you are using and the network.
+First if you don't know what shell you are using then do:
+```
+  echo $0
+```
+This should say either `csh` or `tcsh` or `bash`.
+```
+============= =============  =============
+Shell             Network        File
+============= =============  =============
+csh or tcsh   HEAD           ~/.cshrc.user
+csh or tcsh   GRETA          ~/.cshrc
+bash          HEAD or GRETA  ~/.bashrc
+============= =============  =============
+```
+Now put the appropriate line at the end of the indicated file:
+```
+  # Csh or tcsh
+  alias ska3  'source /proj/sot/ska3/flight/bin/ska_envs.csh; set prompt="ska3-$prompt:q"'
+
+  # Bash
+  alias ska3='source /proj/sot/ska3/flight/bin/ska_envs.sh; export PS1="ska3-$PS1"'
+```
+The `ska3` alias is a one-way ticket.  Once you
+get into the Ska3 environment the recommended way to get out or change to a
+different version is to start a new window.
+
 ### IPython startup file
 
 The interactive Python tool `ipython` has a nice feature that you can
