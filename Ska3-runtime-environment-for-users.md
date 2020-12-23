@@ -16,11 +16,15 @@ to Python 3, see:
 - [Ska with Python3 TWiki](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/SkaPython3)
 - [Python 3 for Scientists](https://python-3-for-scientists.readthedocs.io/en/latest/index.html)
 
+## Installing Ska3 runtime environment
+
+If you are using Ska3 on the HEAD or GRETA linux networks or via MATLAB tools, then there is no need to install Ska3.
+
+However, you may wish to look through the [Configuration hints][#configuration-hints] section.
+
 **Power users note**: on the HEAD linux network there can be a substantial improvement in package import
 times if you install and maintain your own Ska3 installation on a local disk.  The production
 installation on `/proj/sot` is served via a remote NetApp which can be quite slow.
-
-## Installing Ska3 runtime environment
 
 ### Installing conda on linux CentOS-7+, MacOSX, or Windows 10
 
