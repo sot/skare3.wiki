@@ -420,7 +420,7 @@ Python 3.8.3 (default, Jul  2 2020, 11:26:31)
 Type 'copyright', 'credits' or 'license' for more information
 IPython 7.16.1 -- An enhanced Interactive Python. Type '?' for help.
 
-In [1]: %impska                                                                                              
+In [1]: %impska
 cheta version=4.50.1
 kadi version=5.4.0
 cxotime version=3.2.3
