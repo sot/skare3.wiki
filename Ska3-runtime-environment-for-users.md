@@ -5,11 +5,11 @@ package manager](https://conda.io/docs/). This allows simple installation on lin
 or Mac laptops. Similar support for Windows is under consideration.
 
 1. [Installing Ska3 runtime environment](#installing-ska3-runtime-environment)
+1. [Configuration hints](#configuration-hints)
 1. [Testing Ska3](#testing-ska3)
 1. [Ska Data](#ska-data)
 1. [Maintaining Ska3 runtime environment](#maintaining-ska3-runtime-environment)
 1. [Installing Ska3 development environment](#installing-ska3-development-environment)
-1. [Configuration hints](#configuration-hints)
 
 For discussion about motivation for Python 3, new features, and converting from Python 2.7 
 to Python 3, see:
@@ -102,6 +102,70 @@ could have called it `my-ska` or whatever you want.
 
 If you make a new shell window then you need to `conda activate ska3` to get into Ska3
 again.
+
+## Configuration hints
+
+### IPython startup file
+
+The interactive Python tool `ipython` has a nice feature that you can
+define custom "magic" commands to perform actions with a single command. One
+useful thing to do is to import a number of common Ska3 packages with a single
+command `%impska` at the `ipython` command line. To do this, follow the
+instructions below.
+
+First locate your default IPython profile directory with:
+```
+ipython profile locate
+```
+
+In that directory, if there is not already a sub-directory `startup` then create it now.
+
+Finally, in the `startup` sub-directory within your default IPython profile directory make
+a new file called `10_import_ska3.py` and copy/paste the following into that file. You
+can easily customize yourself following the obvious pattern.
+
+```
+from IPython.core.magic import Magics, magics_class, line_magic
+from IPython import get_ipython
+
+ip = get_ipython()
+
+
+@magics_class
+class MyMagics(Magics):
+    @line_magic
+    def impska(self, line):
+        ip.ex('import cheta.fetch_eng as fetch')
+        ip.ex('from cheta import fetch_sci')
+        ip.ex('from Chandra.Time import DateTime')
+        ip.ex('from cxotime import CxoTime')
+        ip.ex('from Ska.Matplotlib import plot_cxctime, cxctime2plotdate')
+        ip.ex('from kadi import events')
+        ip.ex('from astropy.table import Table')
+        ip.ex('import numpy as np')
+        ip.ex('import matplotlib.pyplot as plt')
+        ip.ex('from Ska.tdb import msids as TDB')
+        ip.ex('import kadi')
+        ip.ex('import cxotime')
+        ip.ex('print(f"cheta version={fetch.__version__}")')
+        ip.ex('print(f"kadi version={kadi.__version__}")')
+        ip.ex('print(f"cxotime version={cxotime.__version__}")')
+
+
+ip.register_magics(MyMagics)
+```
+Now start up `ipython` and enter `%impska`. You should see something like this:
+```
+(ska3) ➜  ~ ipython
+Python 3.8.3 (default, Jul  2 2020, 11:26:31) 
+Type 'copyright', 'credits' or 'license' for more information
+IPython 7.16.1 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: %impska
+cheta version=4.50.1
+kadi version=5.4.0
+cxotime version=3.2.3
+```
 
 ## Testing Ska3
 
@@ -363,69 +427,4 @@ conda update --update-deps --override-channels \
 conda create -n ska3-dev --override-channels `
   -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters `
   ska3-flight-latest
-```
-
-# Configuration hints
-
-
-## IPython startup file
-
-The interactive Python tool `ipython` has a nice feature that you can
-define custom "magic" commands to perform actions with a single command. One
-useful thing to do is to import a number of common Ska3 packages with a single
-command `%impska` at the `ipython` command line. To do this, follow the
-instructions below.
-
-First locate your default IPython profile directory with:
-```
-ipython profile locate
-```
-
-In that directory, if there is not already a sub-directory `startup` then create it now.
-
-Finally, in the `startup` sub-directory within your default IPython profile directory make
-a new file called `10_import_ska3.py` and copy/paste the following into that file. You
-can easily customize yourself following the obvious pattern.
-
-```
-from IPython.core.magic import Magics, magics_class, line_magic
-from IPython import get_ipython
-
-ip = get_ipython()
-
-
-@magics_class
-class MyMagics(Magics):
-    @line_magic
-    def impska(self, line):
-        ip.ex('import cheta.fetch_eng as fetch')
-        ip.ex('from cheta import fetch_sci')
-        ip.ex('from Chandra.Time import DateTime')
-        ip.ex('from cxotime import CxoTime')
-        ip.ex('from Ska.Matplotlib import plot_cxctime, cxctime2plotdate')
-        ip.ex('from kadi import events')
-        ip.ex('from astropy.table import Table')
-        ip.ex('import numpy as np')
-        ip.ex('import matplotlib.pyplot as plt')
-        ip.ex('from Ska.tdb import msids as TDB')
-        ip.ex('import kadi')
-        ip.ex('import cxotime')
-        ip.ex('print(f"cheta version={fetch.__version__}")')
-        ip.ex('print(f"kadi version={kadi.__version__}")')
-        ip.ex('print(f"cxotime version={cxotime.__version__}")')
-
-
-ip.register_magics(MyMagics)
-```
-Now start up `ipython` and enter `%impska`. You should see something like this:
-```
-(ska3) ➜  ~ ipython
-Python 3.8.3 (default, Jul  2 2020, 11:26:31) 
-Type 'copyright', 'credits' or 'license' for more information
-IPython 7.16.1 -- An enhanced Interactive Python. Type '?' for help.
-
-In [1]: %impska
-cheta version=4.50.1
-kadi version=5.4.0
-cxotime version=3.2.3
 ```
