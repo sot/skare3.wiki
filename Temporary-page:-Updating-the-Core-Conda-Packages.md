@@ -1,6 +1,8 @@
 This page is here temporarily until it can replace the [Updating the Core Conda Packages](https://github.com/sot/skare3/wiki/Ska3-runtime-environment-for-maintainers#updating-the-core-conda-packages) section of [Ska3 Runtime for Maintainers](https://github.com/sot/skare3/wiki/Ska3-runtime-environment-for-maintainers).
 
-# Creating from scratch
+# Updating the Core Conda Packages
+
+## Creating from scratch
 
 The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska3-perl, taking the latest versions of all packages that are available in the conda channels.
 
@@ -44,7 +46,7 @@ The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska
      --build "skip: True  # [win]"
    ```
 
-# Incremental changes
+## Incremental changes
 
 Most updates to core packages are done incrementally from a base version. In this case, it is not convenient to follow the process outlined above, because it would pull all the newest versions of packages. Instead, we follow a procedure to increase the versions of only a few selected packages and make sure all the dependencies are collected and registered in the corresponding `meta.yml` file.
 
