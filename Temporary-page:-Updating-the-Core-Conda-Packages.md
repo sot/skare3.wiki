@@ -40,6 +40,6 @@ This page is here temporarily until it can replace the [Updating the Core Conda 
      --subtract-env linux=json/ska3-flight-ubuntu.json \
      --subtract-env osx=json/ska3-flight-macos.json \
      --build "skip: True  # [win]"
-```
+   ```
 
 # Incremental changes
