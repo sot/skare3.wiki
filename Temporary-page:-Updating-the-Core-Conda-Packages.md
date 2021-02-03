@@ -2,6 +2,8 @@ This page is here temporarily until it can replace the [Updating the Core Conda 
 
 # Creating from scratch
 
+The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska3-perl, taking the latest versions of all packages that are available in the conda channels.
+
 1. Create/review the ska3-core-latest, ska3-flight-latest, ska3-perl-latest packages. These packages list only explicit package dependencies we want in the environment, and to a great extent they need to be made by hand. No versions are specified in these packages.
 1. Repeat the following for each architecture in `["ubuntu", "macos", "windows"]`:
    ```
@@ -43,3 +45,5 @@ This page is here temporarily until it can replace the [Updating the Core Conda 
    ```
 
 # Incremental changes
+
+Most updates to core packages are done incrementally from a base version. In this case, it is not convenient to follow the process outlined above, because it would pull all the newest versions of packages. Instead, we follow a procedure to increase the versions of only a few selected packages and make sure all the dependencies are collected and registered in the corresponding `meta.yml` file.
