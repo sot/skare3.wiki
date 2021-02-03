@@ -1,0 +1,45 @@
+This page is here temporarily until it can replace the [Updating the Core Conda Packages](https://github.com/sot/skare3/wiki/Ska3-runtime-environment-for-maintainers#updating-the-core-conda-packages) section of [Ska3 Runtime for Maintainers](https://github.com/sot/skare3/wiki/Ska3-runtime-environment-for-maintainers).
+
+# Creating from scratch
+
+1. Create/review the ska3-core-latest, ska3-flight-latest, ska3-perl-latest packages. These packages list only explicit package dependencies we want in the environment, and to a great extent they need to be made by hand. No versions are specified in these packages.
+1. Repeat the following for each architecture in `["ubuntu", "macos", "windows"]`:
+   ```
+   conda install ska3-core-latest
+   conda list --json > ska3-core-${ARCH}.json
+   conda install ska3-flight-latest
+   conda list --json > ska3-flight-${ARCH}.json
+   conda install ska3-perl-latest
+   conda list --json > ska3-perl-${ARCH}.json
+   ```
+1. Combine these into `meta.yml` files for `ska3-core/flight/perl`. This step can be done automatically on github, using the [conda-meta.yml workflow](https://github.com/sot/skare3/blob/master/.github/workflows/conda_meta.yml), which uses the `combine_arch_meta.py` in `skare3`. Roughly speaking:
+   - ska3-flight includes all Ska packages installed by ska3-flight-latest,
+   - ska3-core includes all non-Ska packages that get installed when doing `conda install ska3-flight-latest,
+   - ska3-perl includes all packages installed by ska3-perl-latest and not by ska3-flight-latest.
+   The steps of the process are:
+   ```
+   ./skare3/combine_arch_meta.py --name ska3-core --version ${SKA3_VERSION} \
+     --out pkg_defs/ska3-core/meta.yaml \
+     --env linux=json/ska3-flight-ubuntu.json \
+     --env osx=json/ska3-flight-macos.json \
+     --env win=json/ska3-flight-windows.json \
+     --not-in skare3/pkg_defs/ska3-flight-latest/meta.yaml \
+     --exclude ska3-flight
+   ./skare3/combine_arch_meta.py --name ska3-flight --version ${SKA3_VERSION} \
+     --out pkg_defs/ska3-flight/meta.yaml \
+     --env linux=json/ska3-flight-ubuntu.json \
+     --env osx=json/ska3-flight-macos.json \
+     --env win=json/ska3-flight-windows.json \
+     --in skare3/pkg_defs/ska3-flight-latest/meta.yaml \
+     --include ska3-core \
+     --build "noarch: generic"
+   ./skare3/combine_arch_meta.py --name ska3-perl --version ${SKA3_VERSION} \
+     --out pkg_defs/ska3-perl/meta.yaml \
+     --env linux=json/ska3-perl-ubuntu.json \
+     --env osx=json/ska3-perl-macos.json \
+     --subtract-env linux=json/ska3-flight-ubuntu.json \
+     --subtract-env osx=json/ska3-flight-macos.json \
+     --build "skip: True  # [win]"
+```
+
+# Incremental changes
