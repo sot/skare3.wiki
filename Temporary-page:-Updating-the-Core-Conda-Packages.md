@@ -52,9 +52,10 @@ For now, this procedure assembles ska3-core/meta.yml only, it assumes packages c
 1. ```
    conda create -y -n pkg-dev
    conda activate pkg-dev
-   conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-core
-   conda uninstall --force ska3-core
-   conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults [package_spec [package_spec ...]]
+   conda install -y --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-core
+   conda uninstall -y --force ska3-core
+   conda update -y --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults [package_spec [package_spec ...]]
+   conda install -y --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults [package_spec [package_spec ...]]
    conda list --json > ska3-core-${ARCH}.json
    ```
 1. combine YAML files as described above.
