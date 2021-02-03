@@ -47,3 +47,13 @@ The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska
 # Incremental changes
 
 Most updates to core packages are done incrementally from a base version. In this case, it is not convenient to follow the process outlined above, because it would pull all the newest versions of packages. Instead, we follow a procedure to increase the versions of only a few selected packages and make sure all the dependencies are collected and registered in the corresponding `meta.yml` file.
+
+For now, this procedure assembles ska3-core/meta.yml only, it assumes packages come from the `defaults` channel, and it is not automated. Adjust as needed. These are the steps:
+1. ```
+   conda create -y -n pkg-dev
+   conda activate pkg-dev
+   conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-core
+   conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults [package_spec [package_spec ...]]
+   conda list --json > ska3-core-${ARCH}.json
+   ```
+1. combine YAML files as described above.
