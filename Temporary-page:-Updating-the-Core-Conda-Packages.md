@@ -60,7 +60,14 @@ For now, this procedure assembles ska3-core/meta.yml only, it assumes packages c
    mamba install -y [--strict-channel-priority] [--override-channels] -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults [package_spec [package_spec ...]]
    conda list --json > ska3-core-${ARCH}.json
    ```
-1. combine YAML files as described above.
+1. combine YAML files (encoding of windows file was different and had to be fixed before this):
+   ```
+   ./skare3/combine_arch_meta.py --name ska3-core --version ${SKA3_VERSION} \
+     --out skare3/pkg_defs/ska3-core/meta.yaml \
+     --env linux=linux/ska3-core-linux.json \
+     --env osx=macos/ska3-core-macos.json \
+     --env win=win/ska3-core-windows.json
+   ```
 1. I currently have a prototype script to gather all packages that are not from our conda channel, so I do:
    ```
    git clone --branch improvements https://github.com/sot/skare3_tools.git
