@@ -7,6 +7,7 @@ This page is here temporarily until it can replace the [Updating the Core Conda 
 The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska3-perl, taking the latest versions of all packages that are available in the conda channels.
 
 1. Create/review the ska3-core-latest, ska3-flight-latest, ska3-perl-latest packages. These packages list only explicit package dependencies we want in the environment, and to a great extent they need to be made by hand. No versions are specified in these packages.
+1. ska3-core-latest, ska3-flight-latest, ska3-perl-latest packages must be built and in some conda repository before proceeding, because they are the basis for the procedure.
 1. Repeat the following for each architecture in `["ubuntu", "macos", "windows"]`:
    ```
    conda install ska3-core-latest
@@ -50,15 +51,21 @@ The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska
 
 Most updates to core packages are done incrementally from a base version. In this case, it is not convenient to follow the process outlined above, because it would pull all the newest versions of packages. Instead, we follow a procedure to increase the versions of only a few selected packages and make sure all the dependencies are collected and registered in the corresponding `meta.yml` file.
 
-For now, this procedure assembles ska3-core/meta.yml only, it assumes packages come from the `defaults` channel, and it is not automated. Adjust as needed. These are the steps on each architecture (windows, macos, linux):
+For now, this procedure assembles ska3-core/meta.yml only, it assumes packages come from the `defaults` channel, and it is not automated. Adjust as needed. These are the steps on each architecture (windows, macos, ubuntu):
 1. ```
    conda create -y -n pkg-dev
    conda activate pkg-dev
    mamba install -y --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-core
+   # conda install -y --strict-channel-priority --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults -c conda-forge mamba
    mamba uninstall -y ska3-core
    mamba update -y [--strict-channel-priority] [--override-channels] -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults [package_spec [package_spec ...]]
    mamba install -y [--strict-channel-priority] [--override-channels] -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults [package_spec [package_spec ...]]
    conda list --json > ska3-core-${ARCH}.json
+   ```
+1. I currently have a prototype script to gather all packages that are not from our conda channel, so I do:
+   ```
+   git clone --branch improvements https://github.com/sot/skare3_tools.git
+   python ./skare3_tools/skare3_tools/conda.py --directory packages/${ARCH} --exclude-channel  aspect/ska3-conda/flight
    ```
 1. combine YAML files (encoding of windows file was different and had to be fixed before this):
    ```
@@ -67,9 +74,4 @@ For now, this procedure assembles ska3-core/meta.yml only, it assumes packages c
      --env linux=linux/ska3-core-linux.json \
      --env osx=macos/ska3-core-macos.json \
      --env win=win/ska3-core-windows.json
-   ```
-1. I currently have a prototype script to gather all packages that are not from our conda channel, so I do:
-   ```
-   git clone --branch improvements https://github.com/sot/skare3_tools.git
-   python ./skare3_tools/skare3_tools/conda.py --directory packages/${ARCH} --exclude-channel  aspect/ska3-conda/flight
    ```
