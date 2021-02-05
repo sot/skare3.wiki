@@ -54,21 +54,15 @@ For now, this procedure assembles ska3-core/meta.yml only, it assumes packages c
 1. ```
    conda create -y -n pkg-dev
    conda activate pkg-dev
-   conda install -y --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-core
-   conda uninstall -y --force ska3-core
-   conda update -y -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults [package_spec [package_spec ...]]
-   conda install -y -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults [package_spec [package_spec ...]]
-   conda list --json > ska3-core-${ARCH}.json
-   ```
-   or if we ever add mamba:
-   ```
-   conda create -y -n pkg-dev
-   conda activate pkg-dev
-   #conda install -y --strict-channel-priority --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults -c conda-forge mamba
    mamba install -y --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-core
    mamba uninstall -y ska3-core
-   mamba update -y -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults [package_spec [package_spec ...]]
-   mamba install -y -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults [package_spec [package_spec ...]]
+   mamba update -y [--strict-channel-priority] [--override-channels] -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults [package_spec [package_spec ...]]
+   mamba install -y [--strict-channel-priority] [--override-channels] -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight -c defaults [package_spec [package_spec ...]]
    conda list --json > ska3-core-${ARCH}.json
    ```
 1. combine YAML files as described above.
+1. I currently have a prototype script to gather all packages that are not from our conda channel, so I do:
+   ```
+   git clone --branch improvements https://github.com/sot/skare3_tools.git
+   python ./skare3_tools/skare3_tools/conda.py --directory packages/${ARCH} --exclude-channel  aspect/ska3-conda/flight
+   ```
