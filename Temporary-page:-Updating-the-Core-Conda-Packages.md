@@ -50,7 +50,7 @@ The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska
 
 Most updates to core packages are done incrementally from a base version. In this case, it is not convenient to follow the process outlined above, because it would pull all the newest versions of packages. Instead, we follow a procedure to increase the versions of only a few selected packages and make sure all the dependencies are collected and registered in the corresponding `meta.yml` file.
 
-For now, this procedure assembles ska3-core/meta.yml only, it assumes packages come from the `defaults` channel, and it is not automated. Adjust as needed. These are the steps:
+For now, this procedure assembles ska3-core/meta.yml only, it assumes packages come from the `defaults` channel, and it is not automated. Adjust as needed. These are the steps on each architecture (windows, macos, linux):
 1. ```
    conda create -y -n pkg-dev
    conda activate pkg-dev
