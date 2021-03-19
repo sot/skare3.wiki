@@ -4,17 +4,26 @@ associated applications. The installation and update of these packages is done u
 package manager](https://conda.io/docs/). This allows simple installation on linux machines
 or Mac laptops. Similar support for Windows is under consideration.
 
+1. [Maintaining Ska3 runtime environment](#maintaining-ska3-runtime-environment)
 1. [Installing Ska3 runtime environment](#installing-ska3-runtime-environment)
 1. [Configuration hints](#configuration-hints)
 1. [Testing Ska3](#testing-ska3)
 1. [Ska Data](#ska-data)
-1. [Maintaining Ska3 runtime environment](#maintaining-ska3-runtime-environment)
 1. [Installing Ska3 development environment](#installing-ska3-development-environment)
 
 For discussion about motivation for Python 3, new features, and converting from Python 2.7 
 to Python 3, see:
 - [Ska with Python3 TWiki](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/SkaPython3)
 - [Python 3 for Scientists](https://python-3-for-scientists.readthedocs.io/en/latest/index.html)
+
+## Maintaining Ska3 runtime environment
+
+If you have a Ska3 runtime environment already installed, 
+maintaining your environment is straightforward.  When there is a new release (or
+just periodically) do:
+```
+conda update ska3-flight --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
+```
 
 ## Installing Ska3 runtime environment
 
@@ -378,14 +387,6 @@ in the [Cheta telemetry archive tutorial](https://github.com/sot/eng_archive/wik
 rsync -av --prune-empty-dirs --exclude='/*/*/*/' --include='*/' \
  --include='???????/ofls?/*.backstop' --include='???????/ofls?/*.or' --exclude='*' \
  kady:/data/mpcrit1/mplogs/2019/ $SKA/data/mpcrit1/mplogs/2019/
-```
-
-## Maintaining Ska3 runtime environment
-
-Maintaining your environment is straightforward.  When there is a new release (or
-just periodically) do:
-```
-conda update ska3-flight --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
 ```
 
 ## Installing Ska3 development environment
