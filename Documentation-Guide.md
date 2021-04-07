@@ -2,7 +2,7 @@
 
 ## Style
 
-The documentation currently uses a variety of docstring styles, but we would like to converge to using only [numpy-style docstrings](https://numpydoc.readthedocs.io/en/latest/format.html). In the process of converting docstrings to numpy-style,[pyments](https://github.com/dadadel/pyment) might be of use.
+The documentation currently uses a variety of docstring styles, but we would like to converge to using only [numpy-style docstrings](https://numpydoc.readthedocs.io/en/latest/format.html). In the process of converting docstrings to numpy-style, [pyments](https://github.com/dadadel/pyment) might be of use.
 
 ## Ska Theme
 
@@ -22,7 +22,11 @@ html_theme_options = {
 
 ## Github Pages
 
-All package's documentation is automatically deployed to gh-pages. The main page pointing to all packages is https://sot.github.io. To enable this at the package level, we create an 'orphan' branch called gh-pages. Something like this (WARNING: this removes untracked files you might have in the directory):
+All package's documentation is automatically deployed to gh-pages. The main page pointing to all packages is https://sot.github.io. Any changes to that page are done on the [sot/sot.github.io](https://github.com/sot/sot.github.io) repository.
+
+### Enabling
+
+To enable this at the package level, we create an 'orphan' branch called gh-pages. Something like this (WARNING: this removes untracked files you might have in the directory):
 
 ```
 git checkout --orphan gh-pages
@@ -38,6 +42,8 @@ git ci docs/.nojekyll -m 'added nojekyll'
 Note the nojekyll files to prevent the automated documentation from github from trying to build.
 
 After pushing the gh-pages branch, go to the repository 'settings' page,to the 'GitHub Pages' section. There, the source of the documentation should be set to 'Branch: gh-pages', and the folder should be 'docs'
+
+### Deploying
 
 To deploy the docs, we normally checkout the repository twice, side by side, something like:
 
