@@ -196,8 +196,9 @@ The steps for creating a new Hydra Anaconda environment are as follows:
 
    ```
    channels:
-     - https://ska:${CONDA_PASSWORD@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight
+     - https://ska:CONDA_PASSWORD@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight
    ```
+   but in this case one has to actually replace the password in the file, because last time I checked, conda does not do the replacement.
 5. **Use this environment**:
    ```
    source /data/sao/jeanconn/ska3/bin/ska_envs.sh
