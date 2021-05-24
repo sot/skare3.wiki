@@ -182,7 +182,7 @@ The steps for creating a new Hydra Anaconda environment are as follows:
    ```
    or
    ```
-   eval "$('/data/sao/jeanconn/ska3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+   % eval "$('/data/sao/jeanconn/ska3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
    ```
 
 3. **Install a ska3-flight meta-package** (I specify conda to keep it pinned).
@@ -201,5 +201,5 @@ The steps for creating a new Hydra Anaconda environment are as follows:
    but in this case one has to actually replace the password in the file, because last time I checked, conda does not do the replacement.
 5. **Use this environment**:
    ```
-   source /data/sao/jeanconn/ska3/bin/ska_envs.sh
+   % source /data/sao/jeanconn/ska3/bin/ska_envs.sh
    ```
