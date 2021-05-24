@@ -160,3 +160,44 @@ From hydra:
 source /data/sao/jwing/ska3/bin/ska_envs.csh
 conda update ska3-flight
 ```
+
+### Installing conda (New)
+
+The basis for using and managing Ska3 is the [Conda package
+manager](https://conda.io/docs/). General instructions on installing Ska are found in [[Ska3 runtime environment for users]].
+
+The steps for creating a new Hydra Anaconda environment are as follows:
+
+1. **Fetch and run the Miniconda installer** and specify an installation directory (in /data/sao may make sense, and for the rest of this doc, the example `/data/sao/jeanconn/ska3` has been used.).
+
+   ```
+   % wget https://repo.continuum.io/miniconda/Miniconda3-py38_4.8.3-Linux-x86_64.sh
+   % bash Miniconda3-py38_4.8.3-Linux-x86_64.sh -b -p /data/sao/jeanconn/ska3
+   ```
+
+2. **Get into that environment** to install the rest of the packages (in bash)
+
+   ```
+   % export PATH="/data/sao/jeanconn/ska3/bin:$PATH"
+   ```
+   or
+   ```
+   eval "$('/data/sao/jeanconn/ska3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+   ```
+
+3. **Install a ska3-flight meta-package** (I specify conda to keep it pinned).
+
+   ```
+   % conda install --override-channels -c -c https://ska:${CONDA_PASSWORD@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight conda=4.8.3 ska3-flight
+   ```
+
+4. **Optionally**: Create a file  /data/sao/jeanconn/ska3/condarc to specify conda package repos
+
+   ```
+   channels:
+     - https://ska:${CONDA_PASSWORD@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight
+   ```
+5. **Use this environment**:
+   ```
+   source /data/sao/jeanconn/ska3/bin/ska_envs.sh
+   ```
