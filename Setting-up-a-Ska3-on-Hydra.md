@@ -188,8 +188,9 @@ The steps for creating a new Hydra Anaconda environment are as follows:
 3. **Install a ska3-flight meta-package** (I specify conda to keep it pinned).
 
    ```
-   % conda install --override-channels -c -c https://ska:${CONDA_PASSWORD@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight conda=4.8.3 ska3-flight
+   % conda install --override-channels -c https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight conda=4.8.3 ska3-flight
    ```
+   where I used the CONDA_PASSWORD environment variable which needs to be set to a valid password for the repository.
 
 4. **Optionally**: Create a file  /data/sao/jeanconn/ska3/condarc to specify conda package repos
 
