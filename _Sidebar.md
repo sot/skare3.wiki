@@ -3,6 +3,7 @@
 * [[Setting up Ska3 on Hydra | Setting-up-a-Ska3-on-Hydra]]
 # For Maintainers
 * [[Ska3 for maintainers  | Ska3-runtime-environment-for-maintainers]]
+* [[Updating ska3-core meta.yml | Temporary-page:-Updating-the-Core-Conda-Packages]]
 * [[Package update update example | Package-update-and-metapackage-update-example]]
 * [[Sybase dependencies in sot org repos | Sybase-dependencies-in-sot-org-repos]]
 * [[Bulk Github | Bulk-Github]]
