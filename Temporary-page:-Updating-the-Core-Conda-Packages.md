@@ -1,8 +1,28 @@
-This page is here temporarily until it can replace the [Updating the Core Conda Packages](https://github.com/sot/skare3/wiki/Ska3-runtime-environment-for-maintainers#updating-the-core-conda-packages) section of [Ska3 Runtime for Maintainers](https://github.com/sot/skare3/wiki/Ska3-runtime-environment-for-maintainers).
+This page is here temporarily until it can replace the [Updating the Core Conda Packages](https://github.com/sot/skare3/wiki/Ska3-runtime-environment-for-maintainers#updating-the-core-conda-packages) section of [Ska3 Runtime for Maintainers](https://github.com/sot/skare3/wiki/Ska3-runtime-environment-for-maintainers). Things might not work exactly as stated.
 
 # Updating the Core Conda Packages
 
+Updating ska3-core entails:
+- assembling the list of all packages installed for each platform (linux-64, osx-64, win-64),
+- saving these lists and combining them into a single YAML file,
+- collecting the actual packages to place them in our repository
+- optionally patching the packages
+
+There are two different types of updates:
+- [from scratch](#creating-from-scratch). This starts from the specifications in `ska3-core/meta.yaml` and `ska3-flight/meta.yaml`, which list direct dependencies without specifying versions.
+- [incrementally](#incremental-changes). This starts from an existing `ska3-core` package already in the conda channel, adding/updating some packages on top of it.
+
 ## Creating from scratch
+
+There is a [Github workflow](https://github.com/sot/skare3/blob/master/.github/workflows/conda_meta.yml) to do this in the three standard platforms. The following python example triggers the workflow, which produces an artifact containing the meta.yaml files for ska3-core, ska3-flight and ska3-perl:
+
+```python
+from skare3_tools import github
+repo = github.Repository('sot/skare3')
+repo.dispatch_event(event_type='conda-meta-yaml', client_payload={'version': '2021.1', 'skare3_branch': '2021.1'})
+```
+
+### Details
 
 The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska3-perl, taking the latest versions of all packages that are available in the conda channels.
 
@@ -48,6 +68,17 @@ The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska
    ```
 
 ## Incremental changes
+
+There is a [Github workflow](https://github.com/sot/test-actions/blob/master/.github/workflows/incremental-conda-meta.yaml) to do (part of this) this in the three standard platforms. In the following example, we trigger the workflow which installs ska3-core 2021.4, updates jpeg package to version 9c, and creates artifacts with conda packages (no yaml files yet):
+
+```python
+from skare3_tools import github
+repo = github.Repository('sot/test-actions')
+repo.dispatch_event(event_type='incremental-conda-meta', client_payload={'version': '2021.4', 'install': '-c conda-forge jpeg==9c'})
+
+```
+
+### Details
 
 Most updates to core packages are done incrementally from a base version. In this case, it is not convenient to follow the process outlined above, because it would pull all the newest versions of packages. Instead, we follow a procedure to increase the versions of only a few selected packages and make sure all the dependencies are collected and registered in the corresponding `meta.yml` file.
 
