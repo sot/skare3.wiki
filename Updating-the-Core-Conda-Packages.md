@@ -79,7 +79,7 @@ There is a [Github workflow](https://github.com/sot/skare3/blob/master/.github/w
 ```python
 from skare3_tools import github
 repo = github.Repository('sot/skare3')
-repo.dispatch_event(event_type='incremental-conda-meta', client_payload={'version': '2022.2', 'update': '-c conda-forge sherpa==4.14.0'})
+repo.dispatch_event(event_type='incremental-conda-meta', client_payload={'ska3_core_version': '2022.2', 'update': '-c conda-forge sherpa==4.14.0'})
 
 ```
 
