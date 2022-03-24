@@ -74,12 +74,12 @@ The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska
 
 ## Incremental changes
 
-There is a [Github workflow](https://github.com/sot/test-actions/blob/master/.github/workflows/incremental-conda-meta.yaml) to do (part of this) this in the three standard platforms. In the following example, we trigger the workflow which installs ska3-core 2021.4, updates jpeg package to version 9c, and creates artifacts with conda packages (no yaml files yet):
+There is a [Github workflow](https://github.com/sot/skare3/blob/master/.github/workflows/conda_meta_incremental.yml) to do (part of this) this in the three standard platforms. In the following example, we trigger the workflow which installs ska3-core 2021.4, updates jpeg package to version 9c, and creates artifacts with conda packages (no yaml files yet):
 
 ```python
 from skare3_tools import github
-repo = github.Repository('sot/test-actions')
-repo.dispatch_event(event_type='incremental-conda-meta', client_payload={'version': '2021.4', 'install': '-c conda-forge jpeg==9c'})
+repo = github.Repository('sot/skare3')
+repo.dispatch_event(event_type='incremental-conda-meta', client_payload={'version': '2022.2', 'update': '-c conda-forge sherpa==4.14.0'})
 
 ```
 
