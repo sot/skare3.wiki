@@ -48,11 +48,14 @@ After pushing the gh-pages branch, go to the repository 'settings' page,to the '
 To deploy the docs, we normally checkout the repository twice, side by side, something like:
 
 ```
-git clone git@github.com:sot/aca_helpers.git -b master source
-git clone git@github.com:sot/aca_helpers.git -b gh-pages gh-pages
+PACKAGE=parse_cm
+RELEASE=3.8.0
+git clone git@github.com:sot/${PACKAGE}.git -b ${RELEASE} source
+git clone git@github.com:sot/${PACKAGE}.git -b gh-pages gh-pages
 cd source/docs
 make html
-mv _build/html/* ../../gh-pages/docs
+open _build/html/index.html  # Check build
+rsync -av --delete _build/html/ ../../gh-pages/docs/
 cd ../../gh-pages
 git add *
 git commit -m 'update docs'
