@@ -6,7 +6,7 @@
 * [[Updating ska3-core meta.yml | Updating-the-Core-Conda-Packages]]
 * [[Sybase dependencies in sot org repos | Sybase-dependencies-in-sot-org-repos]]
 * [[Bulk Github | Bulk-Github]]
-* [[Documentation Guide | Documentation-Guide]]
+* [[Guide to Making Documentation | Documentation-Guide]]
 # Continuous Integration
 * [[Ska3 RE package development flowchart | Ska3-RE-package-development-flowchart]]
 * [[Thoughts on Continuous Integration | Thoughts-on-Continuous-Integration]]
