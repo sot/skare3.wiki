@@ -5,6 +5,7 @@ This document outlines the process for building and maintaining Ska3 environment
 * [Package update, testing and control process](#package-update-testing-and-control-process)
   * [Package developer process](#package-developer-process)
   * [Ska3 maintainer process](#ska3-maintainer-process)
+* [Cron Jobs](#cron-jobs)
 * [Creating and maintaining conda package builds](#creating-and-maintaining-conda-package-builds)
   * [GitHub process](#github-process)
   * [Metapackages](#metapackages)
@@ -22,18 +23,6 @@ This document outlines the process for building and maintaining Ska3 environment
 - Ska and Ska3 environment planning doc (on google drive)
 - https://conda-forge.org/docs/recipe.html
 - https://conda.io/docs/user-guide/tutorials/index.html
-
-**Cron Jobs for Monitoring**
-- Ska3 masters testing (the "[Regression tests](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/AspectCronJobs)" as Javier).
-   - Output to [Dashboard tests](https://cxc.cfa.harvard.edu/mta/ASPECT/skare3/dashboard/tests/)
-- Ska3 dashboard (the [Update dashboard](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/AspectCronJobs) cron Job)
-   - Output to [Dashboard](https://cxc.cfa.harvard.edu/mta/ASPECT/skare3/dashboard/)
-- Ska3 flight automated nightly run (the "[Regression tests](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/AspectCronJobs)" as jeanconn).  Sends email to Jean. 
-
-**Cron Jobs for Management**
-- [Github Runner](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/AspectCronJobs) see "github-runner-service".  Runs not-on-github parts of the github workflows.
-- [Sync private/public conda channels](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/AspectCronJobs) see "Sync private/public
-conda channels"
 
 ## Package update, testing and control process
 
@@ -144,6 +133,20 @@ The Ska3 release process is summarized in the [ska3-flight](https://github.com/s
    ```
 1. **Notify** ACA and the community.
 1. **Merge PR**
+
+## Cron Jobs
+
+**Cron Jobs for Monitoring**
+- Ska3 masters testing (the "[Regression tests](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/AspectCronJobs)" as Javier).
+   - Output to [Dashboard tests](https://cxc.cfa.harvard.edu/mta/ASPECT/skare3/dashboard/tests/)
+- Ska3 dashboard (the [Update dashboard](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/AspectCronJobs) cron Job)
+   - Output to [Dashboard](https://cxc.cfa.harvard.edu/mta/ASPECT/skare3/dashboard/)
+- Ska3 flight automated nightly run (the "[Regression tests](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/AspectCronJobs)" as jeanconn).  Sends email to Jean. 
+
+**Cron Jobs for Management**
+- [Github Runner](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/AspectCronJobs) see "github-runner-service".  Runs not-on-github parts of the github workflows.
+- [Sync private/public conda channels](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/AspectCronJobs) see "Sync private/public
+conda channels"
 
 ## Creating and maintaining conda package builds
 
