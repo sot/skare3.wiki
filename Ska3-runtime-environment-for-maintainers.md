@@ -30,15 +30,17 @@ Prior to making a release, the update needs to be developed, tested (which
 may including integration testing), reviewed and approved.  This process is
 summarized below.
 
-### Package developer process
+### Package Setup
 
 All Ska3 packages should:
-- Have a build recipe in sot/skare3
-- Use setuptools_scm. This automatically sets version numbers based on git tags.
+- **Have a build recipe** in [sot/skare3](https://github.com/sot/skare3)
+- Use **setuptools_scm**. This automatically sets version numbers based on git tags.
 - Have the following workflows:
   - **build** (`.github/workflows/build.yml`) calls the [sot/skare3/package_build.yml](sot/skare3/blob/master/.github/workflows/package_build.yml) workflow.
   - **release** (`.github/workflows/release.yml`) calls the [sot/skare3/package_release.yml](sot/skare3/blob/master/.github/workflows/package_build.yml) workflow.
   - **documentation**  (`.github/workflows/docs.yml`) calls the [sot/skare3/package_docs.yml](sot/skare3/blob/master/.github/workflows/package_build.yml) workflow.
+
+### Package developer process
 
 Once a package is properly setup, development is as follows:
 1. **Develop PR(s)**, make sure tests are passing on local development platform
