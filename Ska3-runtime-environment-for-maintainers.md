@@ -339,20 +339,6 @@ rsync -ruv aca@zero:/${build_root}/builds/osx-64/ \
 export PATH=/disk1/telmon/conda/bin:$PATH
 conda index /proj/sot/ska/www/ASPECT/ska3-conda/test/osx-64/
 ```
-#### Sherpa package (linux and MacOSX)
-
-The sherpa conda packages are copied in to the `ska3-conda` channel and served as if they were ska packages.
-The 4.9.1 Linux version was fetched from https://anaconda.org/CXC/sherpa/files and the 4.9.1 Mac version was fetched from https://anaconda.org/sherpa/sherpa/files.  The channel indexes were updated appropriately. We're using the pinned and manually fetched build of 4.9.1 from Linux dev channel to support a custom build from the Sherpa team to support CentOS5.  At some point in the future when CentOS5 support is deprecated in skare3, we could update via adding the sherpa channel to the config.  
-```
-cd /proj/sot/ska/www/ASPECT_ICXC/ska3-conda/linux-64
-curl -L -O https://anaconda.org/CXC/sherpa/4.9.1/download/linux-64/sherpa-4.9.1-py36he678ed3_0.tar.bz2
-cd ..
-conda index linux-64
-cd osx-64
-curl -L -O https://anaconda.org/sherpa/sherpa/4.9.1/download/osx-64/sherpa-4.9.1-py36_0.tar.bz2
-cd ..
-conda index osx-64
-```
 
 ### Updating the core conda packages
 
@@ -393,7 +379,7 @@ Commit the `ska3-core` changes. Update `ska3-flight` with the new ska3-core vers
 
 ## Updating production and test environments
 
-First, notify the other maintainers that you are about to do the actual install (with email to aca@cfa).
+Notify the other maintainers that you are about to do the actual install (with email to aca@cfa).
 
 #### HEAD
 
@@ -402,7 +388,7 @@ ska3-flight is installed on HEAD at
 /proj/sot/ska3/flight
 ```
 
-Login as aca user on presto, then (assuming bash)
+Login as aca user on kady, then (assuming bash)
 ```
 source /proj/sot/ska3/flight/bin/ska_envs.sh
 conda list ska3-flight  # check version
@@ -417,11 +403,9 @@ ska3-flight and ska3-matlab environments GRETA follow similar naming convention:
 /proj/sot/ska3/flight
 /proj/sot/ska3/matlab/flight
 /proj/sot/ska3/matlab/test
-/proj/sot/ska3/matlab32/flight
-/proj/sot/ska3/matlab32/test
 ```
 
-To install ska3-matlab, login as SOT user on chimchim and cheru and do the following (assuming bash):
+To install ska3-matlab, login as SOT user on chimchim or cheru and do the following (assuming bash):
 ```
 source /proj/sot/ska3/matlab/flight/bin/ska_envs.sh
 conda list ska3-matlab  # check version
@@ -429,21 +413,9 @@ conda update ska3-matlab  # confirm package update looks right
 ```
 Same thing with flight, mutatis mutandi.
 
-For ska3-matlab 32 bit, logged in as SOT user on chimchim (assuming bash):
-```
-source /proj/sot/ska3/matlab32/flight/bin/ska_envs.sh
-conda update ska3-matlab 
-```
-
-A special case is the 32 bit environment on cheru.
-Logged in as SOT user on cheru:
-```
-rsync -av --dry-run --delete chimchim:/proj/sot/ska3/matlab32/flight/ /proj/sot/ska3/matlab32/flight/
-```
-
 Finally:
-* notify chandracode about the update
-* for a ska3-flight update, also notify mpweekly about the update.
+* for ska3-matlab update: notify FOT team.
+* for a ska3-flight update: notify sot@cfa and fot@ipa.
 
 ## Setting up a New Production Environment
 
