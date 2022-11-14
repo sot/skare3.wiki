@@ -4,7 +4,7 @@ This document provides a desired interface and outlines the process for building
 
 * [Package update, testing and control process](#package-update-testing-and-control-process)
   * [Package developer process](#package-developer-process)
-  * [Ska3 conda build maintainer process](#ska3-conda-build-maintainer-process)
+  * [Ska3 maintainer process](#ska3-maintainer-process)
 * [Creating and maintaining conda package builds](#creating-and-maintaining-conda-package-builds)
   * [GitHub process](#github-process)
   * [Metapackages](#metapackages)
@@ -39,17 +39,26 @@ conda channels"
 
 Prior to making a release, the update needs to be developed, tested (which
 may including integration testing), reviewed and approved.  This process is
-summarized below, with further details to be added.
+summarized below.
 
-#### Package developer process
+### Package developer process
 
+All Ska3 packages should:
+- Have a build recipe in sot/skare3
+- Use setuptools_scm. This automatically sets version numbers based on git tags.
+- Have the following workflows:
+  - **build** (`.github/workflows/build.yml`) calls the [sot/skare3/package_build.yml](sot/skare3/blob/master/.github/workflows/package_build.yml) workflow.
+  - **release** (`.github/workflows/release.yml`) calls the [sot/skare3/package_release.yml](sot/skare3/blob/master/.github/workflows/package_build.yml) workflow.
+  - **documentation**  (`.github/workflows/docs.yml`) calls the [sot/skare3/package_docs.yml](sot/skare3/blob/master/.github/workflows/package_build.yml) workflow.
+
+Once a package is properly setup, development is as follows:
 1. Develop PR(s), make sure tests are passing on local development platform
-1. Get code review
+1. Get code review on Github
 1. Do unit and functional tests within git repo on supported platforms, specifically:
    1. Mac High Sierra using ska3-flight (or possibly `ska3/test` if other 
      package dependencies are involved).
    1. HEAD linux-64 using ska3-flight (or possibly `ska3/test`)
-   1. GRETA linux-32 using ska3-matlab.  This should be done using `/proj/sot/ska3/matlab32/test`, which
+   1. GRETA linux-64 using ska3-matlab.  This should be done using `/proj/sot/ska3/matlab32/test`, which
      represents either the current MATLAB environment or the pending one for the next promotion.
 1. If warranted do system integration testing, as shown in the example for `xija`:
    1. Create a test env and install the package using pip:
@@ -62,22 +71,19 @@ summarized below, with further details to be added.
       ```
    1. Run ska_testr
    1. Integration functional tests as needed
-1. In rare cases confirm the conda build process by making an RC tag like `3.4.2rc1` on the branch, then [build local conda package](#building-locally), conda install to a test Ska and repeat testing as needed. 
 1. Seek approval to install from controlling authority (if needed)
-1. Merge to master
-1. If necessary, do a quick PR to update the package version number. NOTE: this should never be needed. Projects should be using setuptools_scm.
-1. Open an issue in skare3 indicating that the package has changes that should go in an upcoming release. **This happens automatically for most packages**
-   1. Tag with `Package Update`
-   1. If this is targeted for a release milestone then tag as such.
-   1. If the package update is considered complete and ready for a release, then add a new release using the GitHub `Releases => Draft a new release` buttons.
-   1. Update the issue to indicate the PRs that will be in the anticipated release, or link to a release tag with the same info, and other text that will go into the release notes for the package when released.  If the change was low priority, the issue may be revisited to "collect" subsequent PRs for a larger release.  Use (replace 'tail -r' with 'tac' on Linux):
-      ```
-      git log <last_release_tag>...HEAD --merges --format="%s ::: %b"   \
-        | sed "s/Merge pull request //"   \
-        | sed 's/from .* :://'   | tail -r 
-      ```
+1. Merge to master. At this point, a conda package is built and copied into the `masters` conda channel, with a version matching the sha of the merge commit.
+1. Every night, a set of regression tests is run using the latest package from master. The results are displayed in the [Ska dashboard](https://cxc.cfa.harvard.edu/mta/ASPECT/skare3/dashboard/tests/)
+1. When ready, make a release on Github. A Github release should trigger the following automated responses:
+   - the build workflow builds a conda package with the new version
+   - the documentation workflow builds the HTML documentation and posts it so it appears in [sot.github.io]
+   - the release workflow does the following:
+     - opens an issue in sot/skare3 (with the `Package Update` tag) to remind the Ska3 maintainer that this package should go in an upcoming release.
+     - edits the release description to list all PRs since last release.
+1. Some times things fail. In these cases, the Ska3 maintainer can do it manually:
+   - If the package didn't build, it will have to either be built manually or using an event dispatch (details below).
 
-#### Ska3 conda build maintainer process
+### Ska3 maintainer process
 
 1. Review the packages with merged PRs and/or new releases in the [skare3 dashboard](https://cxc.cfa.harvard.edu/mta/ASPECT/skare3/dashboard) .  Password available [here]( https://icxc.cfa.harvard.edu/aspect/skare3_dash_cred.txt)
 1. Review the skare3 issues with the `Package Update` tag and coordinate with developers to see which are ready for release.
