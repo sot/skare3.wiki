@@ -85,9 +85,11 @@ Once a package is properly setup, development is as follows:
 
 ### Ska3 maintainer process
 
+The Ska3 release process is summarized in the [ska3-flight](https://github.com/sot/skare3/blob/master/.github/ISSUE_TEMPLATE/release_flight.md) and [ska3-matlab](https://github.com/sot/skare3/blob/master/.github/ISSUE_TEMPLATE/release_matlab.md) issue templates. The following list gives a bit more detail, but it might be outdated in comparison with the issue templates.
+
 #### Preparation:
 
-1. Create a milestone for the release (Usually called the same as the release)
+1. Create a milestone for the release (Usually called the same as the release, the milestone name is used below)
 1. Create an issue on [sot/skare3](https://github.com/sot/skare3/issues) to keep track of the release process and assign it to the milestone. There are templates for releasing ska3-flight and ska3-matlab which include a checklist like the following.
 1. Review the packages with merged PRs and/or new releases in the [SkaRE3 dashboard](https://cxc.cfa.harvard.edu/mta/ASPECT/skare3/dashboard) .  Password available [here]( https://icxc.cfa.harvard.edu/aspect/skare3_dash_cred.txt)
 1. Review the skare3 issues with the `Package Update` tag and coordinate with developers to see which are ready for release. Assign milestones to the issues.
@@ -99,6 +101,7 @@ Once a package is properly setup, development is as follows:
    The name is important, because otherwise the build will not succeed. 
 1. **Create a PR** titled {version} from {version}-branch into master.
    The name is important, because otherwise the build will not succeed.
+   Take a look at the [https://github.com/sot/skare3/blob/master/.github/PULL_REQUEST_TEMPLATE/ska3-flight.md](ska3-flight) and [https://github.com/sot/skare3/blob/master/.github/PULL_REQUEST_TEMPLATE/ska3-matlab.md](ska3-matlab) pull request templates
 1. Make all needed **changes** to `meta.yml`.
 1. **Create a pre-release** `{version}rc{N}` at the latest commit in the branch. This triggers the automated build/test workflow.
 1. Check that all packages are built and automated tests pass. This can be done in the [actions](https://github.com/sot/skare3/actions) section.
