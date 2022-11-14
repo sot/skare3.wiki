@@ -1,4 +1,4 @@
-This document provides a desired interface and outlines the process for building and maintaining Ska3 environments and the associated packages.
+This document outlines the process for building and maintaining Ska3 environments and the associated packages.
 
 ## Contents
 
@@ -87,37 +87,60 @@ Once a package is properly setup, development is as follows:
 
 #### Preparation:
 
+1. Create a milestone for the release (Usually called the same as the release)
+1. Create an issue on [sot/skare3](https://github.com/sot/skare3/issues) to keep track of the release process and assign it to the milestone. There are templates for releasing ska3-flight and ska3-matlab which include a checklist like the following.
 1. Review the packages with merged PRs and/or new releases in the [SkaRE3 dashboard](https://cxc.cfa.harvard.edu/mta/ASPECT/skare3/dashboard) .  Password available [here]( https://icxc.cfa.harvard.edu/aspect/skare3_dash_cred.txt)
-1. Review the skare3 issues with the `Package Update` tag and coordinate with developers to see which are ready for release.
+1. Review the skare3 issues with the `Package Update` tag and coordinate with developers to see which are ready for release. Assign milestones to the issues.
 1. If the package updates will require recipe changes, do those recipe updates first in new PRs, approve, merge to skare3 master.
 
-### Package and Test:
+#### Package and Test:
 
-1. Create branch named 2022.11-branch
-1. Create PR titled 2022.11 from 2022.11-branch into master
-1. Create a pre-release `2022.11rc{N}` at the latest commit in the branch
-1. Check packages are built and automated tests pass.
-1. Promote packages from `masters` to `test` channel (`skare3-promote --to test ...`).
-1. Install on HEAD and GRETA Linux test environments (`ska3/test`).
-1. Run testr on HEAD and GRETA
-1. Add related issues to PR (`python -m skare3_tools.github.scripts.milestone_issues ...` for now).
-1. Document all changes (`skare3-changes-summary ...`).
-1. Write summary + highlight relevant changes.
-1. Document test status (`skare3-test-dashboard ...`).
-1. Review PRs internally as needed.
-1. Create FSDS Jira ticket and wait for approval.
+1. **Create a branch** named {version}-branch.
+   The name is important, because otherwise the build will not succeed. 
+1. **Create a PR** titled {version} from {version}-branch into master.
+   The name is important, because otherwise the build will not succeed.
+1. Make all needed **changes** to `meta.yml`.
+1. **Create a pre-release** `{version}rc{N}` at the latest commit in the branch. This triggers the automated build/test workflow.
+1. Check that all packages are built and automated tests pass. This can be done in the [actions](https://github.com/sot/skare3/actions) section.
+1. **Promote packages** from `masters` to `test` channel.
+   ```
+   skare3-promote --to test --ska3-conda www/ASPECT/ska3-conda ska3-flight=={version}rc{N} [--dry-run]
+   ```
+1. **Install** on HEAD and GRETA Linux test environments (`ska3/test`).
+1. **Run testr** on HEAD and GRETA
+1. Add **related issues** to PR
+   ```
+   skare3-milestone-issues --repository sot/skare3 --milestone {release}
+   ```
+1. **Document all changes**
+   ```
+   skare3-changes-summary --conda-channel test --meta-package ska3-flight --final-version {version}
+   ```
+   NOTE: for this command, you will need a Github token passed in the command line or as the `GITHUB_TOKEN` environment variable.
+1. **Write summary** and highlight relevant changes.
+1. Document **test status**
+   ```
+   skare3-test-dashboard -i /path/to/test/results
+   ```
+1. **Review** PR internally.
+1. Request and wait for **approval**.
 
-### Promotion:
+#### Promotion:
 
-1. Promote packages to main conda channel (`skare3-promote ...`).
-1. Notify ACA.
-1. Update ska3/flight on HEAD as aca user [details](#updating-production-and-test-environments).
-1. Update ska3/flight on GRETA as SOT user [details](#updating-production-and-test-environments).
-1. Run ska_testr on HEAD and GRETA.
-1. Document test results (`skare3-test-dashboard ...`).
-1. Notify ACA.
-1. Notify community (FOT in case of ska3-matlab and sot@cfa and fot@ipa in case of ska3-flight).
-1. Merge PR
+1. **Promote** packages to main conda channel.
+   ```
+   skare3-promote --to flight --ska3-conda www/ASPECT_ICXC/ska3-conda ska3-flight=={version} [--dry-run]
+   ```
+1. **Notify** ACA.
+1. **Install** ska3/flight on HEAD as aca user [details](#updating-production-and-test-environments).
+1. **Install** ska3/flight on GRETA as SOT user [details](#updating-production-and-test-environments).
+1. Run **ska_testr** on HEAD and GRETA.
+1. Document **test results**.
+   ```
+   skare3-test-dashboard -i /path/to/test/results
+   ```
+1. **Notify** ACA and the community.
+1. **Merge PR**
 
 ## Creating and maintaining conda package builds
 
