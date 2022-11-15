@@ -4,18 +4,18 @@ Ska3 packages are distributed using conda through a private conda channel that c
 
 * [Package update, testing and control process](#package-update-testing-and-control-process)
   * [Package developer process](#package-developer-process)
-  * [Ska3 maintainer process](#ska3-maintainer-process)
+  * [Ska3 release process](#ska3-release-process)
 * [Cron Jobs](#cron-jobs)
 * [Production and test environments](#production-and-test-environments)
   * [Updating an environment](#updating-an-environment)
   * [Setting up a new environment](#setting-up-a-new-environment)
 * [Creating and maintaining Conda packages](#creating-and-maintaining-conda-packages)
-  * [GitHub process](#github-process)
-  * [Metapackages](#metapackages)
-  * [Setting up build environments](#setting-up-build-environments)
-    * [Linux](#Linux)
-    * [OSX](#OSX)
-  * [Building locally](#building-locally)
+  * [Ska3 Packages](#ska3-Packages)
+  * [Editing build recipes](#editing-build-recipes)
+  * [Building conda packages](#building-conda-packages)
+    * [Building with repository dispatch](#building-with-repository-dispatch)
+    * [Setting up build environments](#setting-up-build-environments)
+    * [Building locally](#building-locally)
   * [Updating the ska3-conda channel](#updating-the-ska3-conda-channel)
   * [Updating the core conda packages](#updating-the-core-conda-packages). (Still needs work)
 
@@ -69,7 +69,7 @@ Once a package is properly setup, development is as follows:
 1. Some times things fail. In these cases, the Ska3 maintainer can do it manually:
    - If the package didn't build, it will have to either be built manually or using an event dispatch (details below).
 
-### Ska3 maintainer process
+### Ska3 release process
 
 The Ska3 release process is summarized in the [ska3-flight](https://github.com/sot/skare3/blob/master/.github/ISSUE_TEMPLATE/release_flight.md) and [ska3-matlab](https://github.com/sot/skare3/blob/master/.github/ISSUE_TEMPLATE/release_matlab.md) issue templates. The following list gives a bit more detail, but it might be outdated in comparison with the issue templates.
 
@@ -167,11 +167,12 @@ conda update ska3-flight  # confirm package update looks right
 ```
 #### GRETA
 
-Coordinate with FOT-matlab before proceeding.
+Coordinate with FOT before proceeding.
 
 ska3-flight and ska3-matlab environments GRETA follow similar naming convention:
 ```
 /proj/sot/ska3/flight
+/proj/sot/ska3/test
 /proj/sot/ska3/matlab/flight
 /proj/sot/ska3/matlab/test
 ```
@@ -185,7 +186,7 @@ conda update ska3-matlab  # confirm package update looks right
 Same thing with flight, mutatis mutandi.
 
 Finally:
-* for ska3-matlab update: notify FOT team.
+* for a ska3-matlab update: notify FOT.
 * for a ska3-flight update: notify sot@cfa and fot@ipa.
 
 ### Setting up a new environment
@@ -210,30 +211,63 @@ As a non-privileged user, you can use the environment by sourcing into it:
 % source ${prefix}/bin/ska_envs.sh
 ```
 
-## Creating and maintaining Conda packages
+# Creating and maintaining Conda packages
 
-#### Resources
+#### Useful Resources
 
 - Ska and Ska3 environment planning doc (on google drive)
 - https://conda-forge.org/docs/recipe.html
 - https://conda.io/docs/user-guide/tutorials/index.html
 
-### GitHub process
+## Ska3 Packages
 
-The next step in building a package is to have that package available on 
-GitHub with the desired release tagged with a version specifier like `3.5.2`
-or `3.5.2rc1` (for testing).
-If there has been an update, this must be approved by the relevant controlling
-authority, merged to master, and tagged on GitHub.  
+All Ska3 packages are developed around Github, and distributed as conda packages. There are two kinds of conda packages in Ska3:
 
-### Metapackages
+- *Meta-packages* are just empty packages with a list of dependencies. These are useful to manage collections of packages in a coherent way. These packages are hosted in [sot/skare3](https://github.com/sot/skare3). Their names all start with `ska3-` and their versions follow a`{year}.{integer}[rc{integer}]` format, with version numbers like `2022.1` for releases and `2022.1rc1` for pre-releases. Examples of these meta-packages include `ska3-flight`, `ska3-matlab`, `ska3-core` and `ska3-perl`.
+- *Regular* packages are hosted on their own Github repositories and their build recipe is hosted in [sot/skare3](https://github.com/sot/skare3). Their versions follow the [PEP 440](https://peps.python.org/pep-0440/) specification, which is handled by [setuptools_scm](https://github.com/pypa/setuptools_scm).
+They usually have the following workflows:
+  - **build** (`.github/workflows/build.yml`) calls the [sot/skare3/package_build.yml](sot/skare3/blob/master/.github/workflows/package_build.yml) workflow, which assembles a conda package and uploads it to the Ska3 conda repository.
+  - **release** (`.github/workflows/release.yml`) calls the [sot/skare3/package_release.yml](sot/skare3/blob/master/.github/workflows/package_build.yml) workflow which edits the release description and performs other menial tasks associated with the release.
+  - **documentation**  (`.github/workflows/docs.yml`) calls the [sot/skare3/package_docs.yml](sot/skare3/blob/master/.github/workflows/package_build.yml) workflow, which builds the package's [sphinx](https://www.sphinx-doc.org/) documentation and uploads it so it appears in the [Ska3 documentation](https://sot.github.io/).
 
-The skare3 build system also includes several recipes for conda metapackages. The `ska3-flight`
-metapackage is one such package.  If an individual Python module package update being reviewed or is ready to be installed in the flight environment, say on the `annie` package, for example, then there is also a required step to make and receive approval for a pull request to change the meta.yaml file in the `ska3-flight` recipe within `skare3` to reflect the new `annie` version and to increment the version of the `ska3-flight` metapackage itself.  After that PR is merged, one would need to use the ska3_builder process (below) build both the `annie` conda package and the `ska3-flight` conda package.  
+## Editing build recipes
 
-An update to a core package in the `ska3-core` metapackage requires an increment of the version of `ska3-core`, and update to the `ska3-core` entry in `ska3-flight`, an increment in the `ska3-flight` metapackage version, and a rebuild of both the `ska3-core` and `ska3-flight` metapackages.
+Recipes for regular packages are usually modified on a branch, reviewed internally and merged into master without requiring review from out of the Ska development team. Changes to package's build recipe's are very rare.
 
-### Setting up build environments
+Edits to the recipes for meta-packages require a version number increase, and are always done on a branch as part of the [release process outlined above](#ska3-release-process): edits are made on a branch, the PR is internally reviewed, then an external authority approves. After approval, a release is made, the PR is merged and the package is installed in production environments.
+
+An update to a core package in the `ska3-core` meta-package requires an increment of the version of `ska3-core`, and update to the `ska3-core` entry in `ska3-flight`, an increment in the `ska3-flight` meta-package version, and a rebuild of both the `ska3-core` and `ska3-flight` meta-packages.
+
+NOTE: a typical issue that arises with this versioning scheme is that version `2022.10` can be interpreted as a float by yaml and converted to `"2022.1"`, so in this particular case the quotation marks are required: `"2022.10"` 
+
+## Building conda packages
+
+Every step in this section is usually done automatically as part of the [package build](sot/skare3/blob/master/.github/workflows/package_build.yml). However, sometimes the process fails, in which case it is important to be able to do it manually (hence this section).
+
+### Building with repository dispatch
+
+Building manually can be tedious because we might need to build several packages for the different platforms.
+When something goes wrong in the automated build, it is very often easier to fix the workflow and run it again.
+
+The build workflow can be triggered directly using the Github API. One way to do it is to use [skare3_tools](https://sot.github.io/skare3_tools/github.html#repository-dispatch):
+
+```python
+from skare3_tools import github
+r = github.Repository('sot/skare3_tools')  # changing the repository name accordingly!
+r.dispatch_event(
+    event_type='build-package',
+    client_payload={
+        'package': 'sot/xija',
+        'tag': '4.29.1',
+        'arch': True,           # this is not a noarch package
+        'upload': True,         # upload to Ska3 conda repo
+    }
+)
+```
+
+### Setting up the build environment
+
+Right now this section is outdated. Better check the [workflow](sot/skare3/blob/master/.github/workflows/package_build.yml) itself to see how this is done.
 
 #### Linux
 
