@@ -1,4 +1,4 @@
-This document outlines the process for building and maintaining Ska3 environments and the associated packages.
+Ska3 packages are distributed using conda through a private conda channel that can be found here. The packages are created and tested using [Github workflows](https://docs.github.com/en/actions/using-workflows) and a mix of Github-hosted and [self-hosted](https://docs.github.com/en/actions/hosting-your-own-runners) runners. This document outlines the process for building and maintaining Ska3 environments and the associated packages.
 
 ## Contents
 
@@ -6,7 +6,10 @@ This document outlines the process for building and maintaining Ska3 environment
   * [Package developer process](#package-developer-process)
   * [Ska3 maintainer process](#ska3-maintainer-process)
 * [Cron Jobs](#cron-jobs)
-* [Creating and maintaining conda package builds](#creating-and-maintaining-conda-package-builds)
+* [Production and test environments](production-and-test-environments)
+  * [Updating an environment](#updating-an-environment)
+  * [Setting up a New Production Environment](#Setting-up-a-new-production-environment)
+* [Creating and maintaining conda packages](#creating-and-maintaining-conda-packages)
   * [GitHub process](#github-process)
   * [Metapackages](#metapackages)
   * [Setting up build environments](#setting-up-build-environments)
@@ -14,15 +17,7 @@ This document outlines the process for building and maintaining Ska3 environment
     * [OSX](#OSX)
   * [Building locally](#building-locally)
   * [Updating the ska3-conda channel](#updating-the-ska3-conda-channel)
-* [Updating the core conda packages](#updating-the-core-conda-packages). (Still needs work)
-* [Updating production and test environments](#updating-production-and-test-environments)
-* [Setting up a New Production Environment](#Setting-up-a-new-production-environment)
-
-**Resources**
-
-- Ska and Ska3 environment planning doc (on google drive)
-- https://conda-forge.org/docs/recipe.html
-- https://conda.io/docs/user-guide/tutorials/index.html
+  * [Updating the core conda packages](#updating-the-core-conda-packages). (Still needs work)
 
 ## Package update, testing and control process
 
@@ -150,7 +145,78 @@ The Ska3 release process is summarized in the [ska3-flight](https://github.com/s
 - [Sync private/public conda channels](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/AspectCronJobs) see "Sync private/public
 conda channels"
 
-## Creating and maintaining conda package builds
+
+## Production and test environments
+
+### Updating an environment
+
+Notify the other maintainers that you are about to do the actual install (with email to aca@cfa).
+
+#### HEAD
+
+ska3-flight is installed on HEAD at
+```
+/proj/sot/ska3/flight
+```
+
+Login as aca user on kady, then (assuming bash)
+```
+source /proj/sot/ska3/flight/bin/ska_envs.sh
+conda list ska3-flight  # check version
+conda update ska3-flight  # confirm package update looks right
+```
+#### GRETA
+
+Coordinate with FOT-matlab before proceeding.
+
+ska3-flight and ska3-matlab environments GRETA follow similar naming convention:
+```
+/proj/sot/ska3/flight
+/proj/sot/ska3/matlab/flight
+/proj/sot/ska3/matlab/test
+```
+
+To install ska3-matlab, login as SOT user on chimchim or cheru and do the following (assuming bash):
+```
+source /proj/sot/ska3/matlab/flight/bin/ska_envs.sh
+conda list ska3-matlab  # check version
+conda update ska3-matlab  # confirm package update looks right
+```
+Same thing with flight, mutatis mutandi.
+
+Finally:
+* for ska3-matlab update: notify FOT team.
+* for a ska3-flight update: notify sot@cfa and fot@ipa.
+
+### Setting up a new environment
+
+If reusing a previously-used environment directory, just move the old content.
+
+Then, on GRETA first follow the steps in `Syncing conda builds to GRETA`.  Then follow the directions
+above to install a miniconda environment, except the miniconda directory will be at the production
+directory location / prefix, i.e. "/proj/sot/ska3/test" or "/proj/sot/ska3/flight".  Then install ska3-flight
+and ska3_builder into the "root" conda environment with the following as the aca user (set the PATH to get into that conda environment if not already set):
+
+```
+% conda install ska3-flight ska3_builder task_schedule watch_cron_logs
+```
+
+(It is useful to have the ska3_builder environment to guarantee the right version of the conda environment and to have access to "conda index".  task_schedule and watch_cron_logs should probably move to a metapackage at some point.)
+
+
+As a non-privileged user, you can use the environment by sourcing into it:
+
+```
+% source ${prefix}/bin/ska_envs.sh
+```
+
+## Creating and maintaining Conda packages
+
+#### Resources
+
+- Ska and Ska3 environment planning doc (on google drive)
+- https://conda-forge.org/docs/recipe.html
+- https://conda.io/docs/user-guide/tutorials/index.html
 
 ### GitHub process
 
@@ -375,68 +441,4 @@ There is a defunct script, `ska_conda/pkg_defs/ska3-core/combine_arch.py`, that 
 5. rebuild and test
 
 Commit the `ska3-core` changes. Update `ska3-flight` with the new ska3-core version in the run requirements.  Tag the changes in skare3.  Then, rebuild ska3_builder, ska3-core, and ska3-flight.  Install the updated ska3-flight to a test area and test.  If all tests look good put updated packages in the web-accessible repository.
-
-
-## Updating production and test environments
-
-Notify the other maintainers that you are about to do the actual install (with email to aca@cfa).
-
-#### HEAD
-
-ska3-flight is installed on HEAD at
-```
-/proj/sot/ska3/flight
-```
-
-Login as aca user on kady, then (assuming bash)
-```
-source /proj/sot/ska3/flight/bin/ska_envs.sh
-conda list ska3-flight  # check version
-conda update ska3-flight  # confirm package update looks right
-```
-#### GRETA
-
-Coordinate with FOT-matlab before proceeding.
-
-ska3-flight and ska3-matlab environments GRETA follow similar naming convention:
-```
-/proj/sot/ska3/flight
-/proj/sot/ska3/matlab/flight
-/proj/sot/ska3/matlab/test
-```
-
-To install ska3-matlab, login as SOT user on chimchim or cheru and do the following (assuming bash):
-```
-source /proj/sot/ska3/matlab/flight/bin/ska_envs.sh
-conda list ska3-matlab  # check version
-conda update ska3-matlab  # confirm package update looks right
-```
-Same thing with flight, mutatis mutandi.
-
-Finally:
-* for ska3-matlab update: notify FOT team.
-* for a ska3-flight update: notify sot@cfa and fot@ipa.
-
-## Setting up a New Production Environment
-
-If reusing an previously-used environment directory, just move the old content.
-
-Then, on GRETA first follow the steps in `Syncing conda builds to GRETA`.  Then follow the directions
-above to install a miniconda environment, except the miniconda directory will be at the production
-directory location / prefix, i.e. "/proj/sot/ska3/test" or "/proj/sot/ska3/flight".  Then install ska3-flight
-and ska3_builder into the "root" conda environment with the following as the aca user (set the PATH to get into that conda environment if not already set):
-
-```
-% conda install ska3-flight ska3_builder task_schedule watch_cron_logs
-```
-
-(It is useful to have the ska3_builder environment to guarantee the right version of the conda environment and to have access to "conda index".  task_schedule and watch_cron_logs should probably move to a metapackage at some point.)
-
-
-As a non-privileged user, you can use the environment by sourcing into it:
-
-```
-% source ${prefix}/bin/ska_envs.sh
-```
-
 
