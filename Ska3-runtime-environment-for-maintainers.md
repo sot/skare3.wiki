@@ -1,4 +1,4 @@
-Ska3 packages are distributed using conda through a private conda channel that can be found here. The packages are created and tested using [Github workflows](https://docs.github.com/en/actions/using-workflows) and a mix of Github-hosted and [self-hosted](https://docs.github.com/en/actions/hosting-your-own-runners) runners. This document outlines the process for building and maintaining Ska3 environments and the associated packages.
+Ska3 packages are distributed using conda through several private conda channels that can be found [here](https://icxc.cfa.harvard.edu/aspect/ska3-conda). The packages are created and tested using [Github workflows](https://docs.github.com/en/actions/using-workflows) and a mix of Github-hosted and [self-hosted](https://docs.github.com/en/actions/hosting-your-own-runners) runners. This document outlines the process for building and maintaining Ska3 environments and the associated packages.
 
 ## Contents
 
