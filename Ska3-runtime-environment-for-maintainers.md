@@ -14,7 +14,7 @@ Ska3 packages are distributed using conda through a private conda channel that c
   * [Editing build recipes](#editing-build-recipes)
   * [Building conda packages](#building-conda-packages)
     * [Building with repository dispatch](#building-with-repository-dispatch)
-    * [Setting up build environments](#setting-up-build-environments)
+    * [Setting up build environment](#setting-up-build-environment)
     * [Building locally](#building-locally)
   * [Updating the ska3-conda channel](#updating-the-ska3-conda-channel)
   * [Updating the core conda packages](#updating-the-core-conda-packages). (Still needs work)
@@ -253,7 +253,7 @@ The build workflow can be triggered directly using the Github API. One way to do
 
 ```python
 from skare3_tools import github
-r = github.Repository('sot/skare3_tools')  # changing the repository name accordingly!
+r = github.Repository('sot/skare3')
 r.dispatch_event(
     event_type='build-package',
     client_payload={
