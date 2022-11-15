@@ -6,7 +6,7 @@ Ska3 packages are distributed using conda through a private conda channel that c
   * [Package developer process](#package-developer-process)
   * [Ska3 maintainer process](#ska3-maintainer-process)
 * [Cron Jobs](#cron-jobs)
-* [Production and test environments](production-and-test-environments)
+* [Production and test environments](#production-and-test-environments)
   * [Updating an environment](#updating-an-environment)
   * [Setting up a New Production Environment](#Setting-up-a-new-production-environment)
 * [Creating and maintaining conda packages](#creating-and-maintaining-conda-packages)
