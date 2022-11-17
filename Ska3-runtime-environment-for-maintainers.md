@@ -442,37 +442,4 @@ conda index /proj/sot/ska/www/ASPECT/ska3-conda/test/osx-64/
 
 ### Updating the core conda packages
 
-(still needs work)
-
-The `ska3-core` package should be updated once or twice a year to prevent core conda packages from getting too stale.  The process is to 
-
-1. review the ska3-pinned metapackage
-
-This package holds back packages when newer versions of those packages will break compatibility across our platforms.  At the time of the initial release of skare3, we are holding back packages to continue to support CentOS5 and those packages are called out in ska3-pinned.  For a core update, the pinned list in the ska3-pinned metapackage should be reviewed, and if any of the restrictions no longer apply, the package should be edited and rebuilt.
-
-2. install the `ska3-dev` and `ska3-pinned` package in an env
-
-On each supported platform, the `ska3-dev` and `ska3-pinned` packages should be installed in a fresh conda env.
-```
-conda create -n core-update ska3-dev ska3-pinned
-```
-This will create a new environment where the packages will have floated to versions as high as allowed by the restrictions in ska3-pinned.
-
-3. save new platform-specific package list
-
-Where {platform} is replaced with a string to record which platform or machine was used to make the file, do:
-
-```
-source activate core-update
-conda list --json > {platform}.json
-```
-Then copy the json files so they are in the same directory on a machine with access to Python and a script in the skare3 repo.
-
-4. generate new combined-arch package list
-
-There is a defunct script, `ska_conda/pkg_defs/ska3-core/combine_arch.py`, that was used to make the first combined package list when the operating systems were just 'linux' and 'osx'. That script will need rewriting if one desires to programmatically update the `ska3-core` pkg list from multiple operating systems including linux-32, linux-64, os-x, and win.  In the interim, the strategy is to review the individual package listings from the multiple machines (the {platform}.json files or just the output of conda list) and update ska3-core meta.yaml manually.
-
-5. rebuild and test
-
-Commit the `ska3-core` changes. Update `ska3-flight` with the new ska3-core version in the run requirements.  Tag the changes in skare3.  Then, rebuild ska3_builder, ska3-core, and ska3-flight.  Install the updated ska3-flight to a test area and test.  If all tests look good put updated packages in the web-accessible repository.
-
+The `ska3-core` package should be updated once or twice a year to prevent core conda packages from getting too stale.  The process update `ska3-core/meta.yml` is described in [[Updating the Core Conda Packages]]
