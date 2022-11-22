@@ -40,11 +40,11 @@ There are two different types of updates:
    ```
 1. Combine the `noarch/patch_instructions.json` into a tarball named `patch_instructions.tar.bz2` (using [this gist](https://gist.github.com/javierggt/d06325d0ce7f7c97f0224a9127b1e9f9)):
    ```
-   combine_patch_instructions.py patch_instructions-*/*/*json
+   ./combine_patch_instructions.py patch_instructions-*/*/*json
    ```
 1. index the channel:
    ```
-   conda index -p patch_instructions.tar.bz2
+   conda index -p patch_instructions.tar.bz2  www/ASPECT/ska3-conda/prime
    ```
 
 ### Workflow Details
