@@ -18,15 +18,39 @@ There are two different types of updates:
 
 ## Creating from scratch
 
-There is a [Github workflow](https://github.com/sot/skare3/blob/master/.github/workflows/conda_meta.yml) to do this in the three standard platforms. The following python example triggers the workflow, which produces an artifact containing the meta.yaml files for ska3-core, ska3-flight and ska3-perl:
+If the core packages update will include increasing the python version, then some ska3 packages will need to be built (most probably any package that lists python in their recipe).
 
-```python
-from skare3_tools import github
-repo = github.Repository('sot/skare3')
-repo.dispatch_event(event_type='conda-meta-yaml', client_payload={'version': '2021.1', 'skare3_branch': '2021.1'})
-```
+1. Assemble package list and create new `meta.yaml` files. There is a [Github workflow](https://github.com/sot/skare3/blob/master/.github/workflows/conda_meta.yml) that does most of the heavy lifting in the three standard platforms, but unfortunately I think it will always need tweaks. The details of this workflow are explained below. The following python code triggers the workflow:
 
-### Details
+   ```python
+   from skare3_tools import github
+   repo = github.Repository('sot/skare3')
+   repo.dispatch_event(event_type='conda-meta-yaml', client_payload={'version': '2021.1', 'skare3_branch': '2021.1'})
+   ```
+
+   After/if the workflow succeeds, it produces three artifacts:
+   - conda-meta: the meta.yaml files for ska3-core, ska3-flight and ska3-perl
+   - conda-packages: the build ska3-* conda packages
+   - json-files: various JSON files, including the list of all packages downloaded and a few `patch_instructions.json` files. 
+
+1. Download packages into conda channel (using [this gist](https://gist.github.com/javierggt/f1c14dd5e2fe73083218c51fafd6a26e)):
+   ```
+   ./fetch_packages.py --channel www/ASPECT/ska3-conda/prime ~/Downloads/json-files/*json`
+   ```
+1. Combine the `noarch/patch_instructions.json`.
+1. Create a tarball `patch_instructions.tar.bz2` with the patch instructions:
+   ```
+   noarch/patch_instructions.json
+   linux64/patch_instructions.json
+   osx-64/patch_instructions.json
+   win-64/patch_instructions.json
+   ```
+1. index the channel:
+   ```
+   conda index -p patch_instructions.tar.bz2
+   ```
+
+### Workflow Details
 
 The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska3-perl, taking the latest versions of all packages that are available in the conda channels.
 
