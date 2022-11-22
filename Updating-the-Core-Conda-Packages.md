@@ -38,13 +38,9 @@ There are two different types of updates:
    unzip json-files.zip
    ./fetch_packages.py --channel www/ASPECT/ska3-conda/prime *json`
    ```
-1. Combine the `noarch/patch_instructions.json`.
-1. Create a tarball `patch_instructions.tar.bz2` with the patch instructions:
+1. Combine the `noarch/patch_instructions.json` into a tarball named `patch_instructions.tar.bz2` (using [this gist](https://gist.github.com/javierggt/d06325d0ce7f7c97f0224a9127b1e9f9)):
    ```
-   noarch/patch_instructions.json
-   linux64/patch_instructions.json
-   osx-64/patch_instructions.json
-   win-64/patch_instructions.json
+   combine_patch_instructions.py patch_instructions-*/*/*json
    ```
 1. index the channel:
    ```
