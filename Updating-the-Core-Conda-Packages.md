@@ -29,9 +29,9 @@ There are two different types of updates:
    ```
 
    After/if the workflow succeeds, it produces three artifacts:
-   - conda-meta: the meta.yaml files for ska3-core, ska3-flight and ska3-perl
-   - conda-packages: the build ska3-* conda packages
-   - json-files: various JSON files, including the list of all packages downloaded and a few `patch_instructions.json` files. 
+   - `conda-meta.zip`: the meta.yaml files for ska3-core, ska3-flight and ska3-perl
+   - `conda-packages.zip`: the built ska3-core, ska3-flight and ska3-perl conda packages
+   - `json-files.zip`: various JSON files, including the list of all packages downloaded and a few `patch_instructions.json` files. 
 
 1. Download packages into conda channel (I do this on kady using [this gist](https://gist.github.com/javierggt/f1c14dd5e2fe73083218c51fafd6a26e)):
    ```
