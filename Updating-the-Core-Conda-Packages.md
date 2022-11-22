@@ -18,7 +18,7 @@ There are two different types of updates:
 
 ## Creating from scratch
 
-If the core packages update will include increasing the python version, then some ska3 packages will need to be built (most probably any package that lists python in their recipe).
+1. If the update will include increasing the python version, then some ska3 packages might need to be re-built (most probably any package that lists python in their recipe).
 
 1. Assemble package list and create new `meta.yaml` files. There is a [Github workflow](https://github.com/sot/skare3/blob/master/.github/workflows/conda_meta.yml) that does most of the heavy lifting in the three standard platforms, but unfortunately I think it will always need tweaks. The details of this workflow are explained below. The following python code triggers the workflow:
 
@@ -33,9 +33,10 @@ If the core packages update will include increasing the python version, then som
    - conda-packages: the build ska3-* conda packages
    - json-files: various JSON files, including the list of all packages downloaded and a few `patch_instructions.json` files. 
 
-1. Download packages into conda channel (using [this gist](https://gist.github.com/javierggt/f1c14dd5e2fe73083218c51fafd6a26e)):
+1. Download packages into conda channel (I do this on kady using [this gist](https://gist.github.com/javierggt/f1c14dd5e2fe73083218c51fafd6a26e)):
    ```
-   ./fetch_packages.py --channel www/ASPECT/ska3-conda/prime ~/Downloads/json-files/*json`
+   unzip json-files.zip
+   ./fetch_packages.py --channel www/ASPECT/ska3-conda/prime *json`
    ```
 1. Combine the `noarch/patch_instructions.json`.
 1. Create a tarball `patch_instructions.tar.bz2` with the patch instructions:
