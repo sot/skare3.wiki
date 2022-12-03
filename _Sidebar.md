@@ -7,6 +7,7 @@
 * [[Sybase dependencies in sot org repos | Sybase-dependencies-in-sot-org-repos]]
 * [[Bulk Github | Bulk-Github]]
 * [[Guide to Making Documentation | Documentation-Guide]]
+* [[Apply black and isort | Apply-black-and-isort-autoformatting-and-precommit]]
 # Continuous Integration
 * [[Ska3 RE package development flowchart | Ska3-RE-package-development-flowchart]]
 * [[Thoughts on Continuous Integration | Thoughts-on-Continuous-Integration]]
