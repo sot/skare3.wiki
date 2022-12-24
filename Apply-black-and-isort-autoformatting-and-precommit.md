@@ -6,11 +6,52 @@ A basic overview of configuration changes is below. These can be copied from the
 - New `pyproject.toml`
 - New `.pre-commit-config.yaml`
 
+### pyproject.toml content
+```
+[tool.black]
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | \.vscode
+  | \.eggs
+  | _build
+  | buck-out
+  | build
+  | dist
+  | docs
+)/
+'''
+
+[tool.isort]
+profile = "black"
+```
+
+### .pre-commit-config.yaml content
+```
+repos:
+-   repo: https://github.com/psf/black
+    rev: 22.12.0
+    hooks:
+    - id: black
+      language_version: python3.8
+
+-   repo: https://github.com/pycqa/isort
+    rev: 5.11.4
+    hooks:
+      - id: isort
+        name: isort (python)
+```
+
 Based on experience from the astropy black project, the changes should done as follows, with a commit between each step:
 ```
-isort
-black --skip-string-normalization --preview
-black
+pre-commit autoupdate  # Brings .pre-commit-config.yaml up to date w/ latest versions
+isort .
+black --skip-string-normalization --preview .
+black .
 ```
 
 The `--preview flag` enables the [black preview functionality](https://black.readthedocs.io/en/stable/the_black_code_style/future_style.html#preview-style). Circa 2022 this includes very useful string munging to get strings within the width limit and generally does a slightly better job with formatting. In the future the features which were `preview` in 2022 may become the default, so 
