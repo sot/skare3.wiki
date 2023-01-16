@@ -5,7 +5,7 @@
 * [[Ska3 for maintainers  | Ska3-runtime-environment-for-maintainers]]
 * [[Updating ska3-core meta.yml | Updating-the-Core-Conda-Packages]]
 * [[Sybase dependencies in sot org repos | Sybase-dependencies-in-sot-org-repos]]
-* [[Setting up Windows ska3 (like FOT) for testing][Notes:-Setting-up-a-Windows-ska3-environment-like-the-FOT-matlab-environment]]
+* [[Setting up Windows ska3 (like FOT) for testing | Notes:-Setting-up-a-Windows-ska3-environment-like-the-FOT-matlab-environment]]
 * [[Bulk Github | Bulk-Github]]
 * [[Guide to Making Documentation | Documentation-Guide]]
 * [[Apply black and isort | Apply-black-and-isort-autoformatting-and-precommit]]
