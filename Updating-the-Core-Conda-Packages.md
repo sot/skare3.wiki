@@ -26,7 +26,7 @@ There are two different types of updates:
    1. Create working environments in each platform and list all packages installed, following [this gist](https://gist.github.com/javierggt/a33ead2791e25ca16daaa23f3a057836).
    1. Combine the package lists from all platforms into a final `meta.yaml` file for each meta-project, following [this gist](https://gist.github.com/javierggt/cc9d973f4efef7c85fcd1ad8bc61d137)
 
-   There is a [Github workflow](https://github.com/sot/skare3/blob/master/.github/workflows/conda_meta.yml) that should automate this, but unfortunately it always needs tweaks and it is not working as of this writing. The following python code triggers the workflow:
+   There is a [Github workflow](https://github.com/sot/skare3/blob/master/.github/workflows/conda_meta.yml) that should automate this ([described below](#workflow-details)), but unfortunately it always needs tweaks and it is not working as of this writing. The following python code triggers the workflow:
 
    ```python
    from skare3_tools import github
@@ -55,7 +55,9 @@ There are two different types of updates:
 
 ### Workflow Details
 
-The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska3-perl, taking the latest versions of all packages that are available in the conda channels.
+The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska3-perl, taking the latest versions of all packages that are available in the conda channels (and should be equivalent to the 
+[create-ska3-meta.sh](https://gist.github.com/javierggt/a33ead2791e25ca16daaa23f3a057836#file-create-ska3-meta-sh) and
+[combine-meta.sh](https://gist.github.com/javierggt/cc9d973f4efef7c85fcd1ad8bc61d137) gists):
 
 1. Create/review the ska3-core-latest, ska3-flight-latest, ska3-perl-latest packages. These packages list only explicit package dependencies we want in the environment, and to a great extent they need to be made by hand. No versions are specified in these packages.
 1. ska3-core-latest, ska3-flight-latest, ska3-perl-latest packages must be built and in some conda repository before proceeding, because they are the basis for the procedure.
