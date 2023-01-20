@@ -13,14 +13,20 @@ Updating ska3-core entails:
 - collecting the patches that need to be applied to the packages
 
 There are two different types of updates:
-- [from scratch](#creating-from-scratch). This starts from the specifications in `ska3-core/meta.yaml` and `ska3-flight/meta.yaml`, which list direct dependencies without specifying versions.
+- [from scratch](#creating-from-scratch). This starts from the specifications in `ska3-core-latest/meta.yaml`, `ska3-flight-latest/meta.yaml` and `ska3-perl-latest/meta.yaml`, which list direct dependencies without specifying versions. It uses a top-level script called `install_from_scratch.py` for each of these meta-packages.
 - [incrementally](#incremental-changes). This starts from an existing `ska3-core` package already in the conda channel, adding/updating some packages on top of it.
 
 ## Creating from scratch
 
 1. If the update will include increasing the python version, then some ska3 packages might need to be re-built (most probably any package that lists python in their recipe).
 
-1. Assemble package list and create new `meta.yaml` files. There is a [Github workflow](https://github.com/sot/skare3/blob/master/.github/workflows/conda_meta.yml) that does most of the heavy lifting in the three standard platforms, but unfortunately I think it will always need tweaks. The details of this workflow are explained below. The following python code triggers the workflow:
+1. Edit `pkg_defs/ska3-*-latest/meta.yaml` and optionally edit environment files in their respective directories. The idea of these environment files is that they can help the dependency resolution by splitting the installation task in stages, and they can also specify alternate channels.
+
+1. Assemble the package list and create new `meta.yaml` files (the recipes with specific versions). This proceeds in two stages:
+   1. Create working environments in each platform and list all packages installed, following [this gist](https://gist.github.com/javierggt/a33ead2791e25ca16daaa23f3a057836).
+   1. Combine the package lists from all platforms into a final `meta.yaml` file for each meta-project, following [this gist](https://gist.github.com/javierggt/cc9d973f4efef7c85fcd1ad8bc61d137)
+
+   There is a [Github workflow](https://github.com/sot/skare3/blob/master/.github/workflows/conda_meta.yml) that should automate this, but unfortunately it always needs tweaks and it is not working as of this writing. The following python code triggers the workflow:
 
    ```python
    from skare3_tools import github
@@ -31,7 +37,7 @@ There are two different types of updates:
    After/if the workflow succeeds, it produces three artifacts:
    - `conda-meta.zip`: the meta.yaml files for ska3-core, ska3-flight and ska3-perl
    - `conda-packages.zip`: the built ska3-core, ska3-flight and ska3-perl conda packages
-   - `json-files.zip`: various JSON files, including the list of all packages downloaded and a few `patch_instructions.json` files. 
+   - `json-files.zip`: various JSON files, including the list of all packages downloaded and a few `patch_instructions.json` files.
 
 1. Download packages into conda channel (I do this on kady using [this gist](https://gist.github.com/javierggt/f1c14dd5e2fe73083218c51fafd6a26e)):
    ```
