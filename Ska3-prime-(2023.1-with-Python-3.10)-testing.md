@@ -297,6 +297,8 @@ Ran as a cron job on-the-side for a week and confirmed no errors.
 
 ### cheta (TA)
 
+- [x] `cheta_sync` from ska3-prime ran with no errors [TA, 2023-01-31]
+
 #### SHINY
 
 Regression and unit tests provide full coverage of package user functionality and daily cron updates.
