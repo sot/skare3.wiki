@@ -191,7 +191,7 @@ Finally:
 
 ### Setting up a new environment
 
-All this should be done as the `aca` user.
+All this should be done as the `aca`/`SOT` user as in the last section.
 
 - If reusing a previously-used environment directory, just move the old content.
 - Most of our production environments are setup at the root of a miniconda installation. The `ska3-masters` is an exception because this 
@@ -201,7 +201,7 @@ All this should be done as the `aca` user.
   curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
   bash Miniconda3-py39_22.11.1-1-Linux-x86_64.sh -b -p ${prefix}
   ```
-- If the environment is not at the miniconda root (the ska3-masters environment), create the environment and activate it:
+- If the environment is not at the miniconda root (the ska3-masters environment, **not** test, flight or matlab), create the environment and activate it:
   ```
   conda create -y -n ska3-masters
   conda activate ska3-masters
@@ -213,10 +213,10 @@ All this should be done as the `aca` user.
   ```
   For the test environment, it will also include the `test` channel, and for the ska3-masters it includes the `test` and `masters` channels. 
   This setup should also work on GRETA as long as icxc is accessible.
-- Install ska3-flight and ska3-perl:
+- Install ska3-flight (and optionally ska3-perl):
 
   ```
-  % conda install ska3-flight
+  % conda install ska3-flight ska3-perl
   ```
 - Create a link to ska/data
   ```
