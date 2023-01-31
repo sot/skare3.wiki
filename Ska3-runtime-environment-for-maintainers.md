@@ -191,19 +191,37 @@ Finally:
 
 ### Setting up a new environment
 
-If reusing a previously-used environment directory, just move the old content.
+All this should be done as the `aca` user.
 
-Then, on GRETA first follow the steps in `Syncing conda builds to GRETA`.  Then follow the directions
-above to install a miniconda environment, except the miniconda directory will be at the production
-directory location / prefix, i.e. "/proj/sot/ska3/test" or "/proj/sot/ska3/flight".  Then install ska3-flight
-and ska3_builder into the "root" conda environment with the following as the aca user (set the PATH to get into that conda environment if not already set):
+- If reusing a previously-used environment directory, just move the old content.
+- Most of our production environments are setup at the root of a miniconda installation. The `ska3-masters` is an exception because this 
+  environment lives alongside other environments created by continuous integration. For flight and test environments, install a miniconda 
+  environment at the production directory location (i.e. "/proj/sot/ska3/test" or "/proj/sot/ska3/flight"):
+  ```
+  curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
+  bash Miniconda3-py39_22.11.1-1-Linux-x86_64.sh -b -p ${prefix}
+  ```
+- If the environment is not at the miniconda root (the ska3-masters environment), create the environment and activate it:
+  ```
+  conda create -y -n ska3-masters
+  conda activate ska3-masters
+  ```
+- Create a `condarc` file in the environment directory. This file includes the channels where packages are fetched. The flight environment has the following `condarc`:
+  ```
+  channels:
+    - https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
+  ```
+  For the test environment, it will also include the `test` channel, and for the ska3-masters it includes the `test` and `masters` channels. 
+  This setup should also work on GRETA as long as icxc is accessible.
+- Install ska3-flight and ska3-perl:
 
-```
-% conda install ska3-flight ska3_builder task_schedule watch_cron_logs
-```
-
-(It is useful to have the ska3_builder environment to guarantee the right version of the conda environment and to have access to "conda index".  task_schedule and watch_cron_logs should probably move to a metapackage at some point.)
-
+  ```
+  % conda install ska3-flight
+  ```
+- Create a link to ska/data
+  ```
+  % ln -s /proj/sot/ska/data ${prefix}/data
+  ```
 
 As a non-privileged user, you can use the environment by sourcing into it:
 
