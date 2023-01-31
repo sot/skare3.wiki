@@ -34,15 +34,18 @@ Current results for 2023.1rc4:
 
 **GRETA (cheru) linux CentOS-8**
 
-- Tests run via `run_testr`
+- [ ] Tests run via `run_testr`
+  - DETAILS
 
 **Mac (Ventura?) **
 
-- Tests run via `run_testr`
+- [ ] Tests run via `run_testr`
+  - DETAILS
 
 **Windows 10**
 
-- Tests run via `run_testr` (`--test-spec test_spec_standalone`??)
+- [ ] Tests run via `run_testr` (`--test-spec test_spec_standalone`??)
+  - DETAILS
 
 ## Teams
 
@@ -61,48 +64,54 @@ Current results for 2023.1rc4:
     - [ ] Including tests for `dpa_check`, `dea_check`, `psmc_check`, `acisfp_check`, `fep1_mong_check`, `fep1_actel_check`, and `bep_pcb_check`
   - [ ] Functional and regression testing for `backstop_history` package
 
-- Functional verification of other important tools (as identified by ACIS ops): PASSED
-  - `Check_Power_Commands`
-  - `Window_Check`
+- [ ] Functional verification of other important tools (as identified by ACIS ops): PASSED
+  - [ ] `Check_Power_Commands`
+  - [ ] `Window_Check`
 
 ### FOT Engineering
 
-- Functional testing of mission critical tools all PASSED with ska3 shiny (testing performed by responsible subsystem engineer):
-    - Momentum Predict tool used on console by OC/CC
-    - APE eclipse processing tool used on console by OC/CC
-    - IRU Calibration Tool
-    - Glimmondb
-    - fot_trend
-    - xijafit
-    - pylimmon
-    - pyger
-    - timbre
+- [ ] Functional testing of mission critical tools all PASSED with ska3-prime (testing performed by responsible subsystem engineer):
+    - [ ] Momentum Predict tool used on console by OC/CC
+    - [ ] APE eclipse processing tool used on console by OC/CC
+    - [ ] IRU Calibration Tool
+    - [ ] Glimmondb
+    - [ ] fot_trend
+    - [ ] xijafit
+    - [ ] pylimmon
+    - [ ] pyger
+    - [ ] timbre
 
-- User created and maintained tools will be updated as needed (many of which have already been developed/updated in ska3-shiny environment)
+- [ ] User created and maintained tools will be updated as needed
 
 ### FOT Mission Planning
 
-- [Functional verification of important tools]( https://occweb.cfa.harvard.edu/twiki/bin/view/Testing/FOTMPSka3Shiny) (note: the MATLAB tools distribution ska3-matlab is not affected)
+- [ ] Functional verification of important tools
+  - SHINY: [Functional verification of important tools]( https://occweb.cfa.harvard.edu/twiki/bin/view/Testing/FOTMPSka3Shiny) 
+  - Note: the MATLAB tools distribution ska3-matlab is not affected
 
 ### HRC IPI
 
-- The HRC IPI team has completed our simple [testing plan](https://drive.google.com/file/d/1mmcP1BAco3bj82QmNw5xnSvjnZ3qK1Zt/view?usp=sharing). All of our major codes that rely on `Ska3` (as well as `Ska`’s `MAUDE` API) run nominally on `shiny` without any issues 
+- [ ] The HRC IPI team has completed our simple testing plan (SHINY: [testing plan](https://drive.google.com/file/d/1mmcP1BAco3bj82QmNw5xnSvjnZ3qK1Zt/view?usp=sharing)). A
+
+- [ ] All of our major codes that rely on `Ska3` (as well as `Ska`’s `MAUDE` API) run nominally on `prime` without any issues 
 of note. While we do use `Ska` fairly extensively (for e.g. monitoring/trending), none of our mission-critical operational codes (e.g. load review software, RTCADS telemetry monitoring interface) relies on `Ska`. 
 
 ### HRC ops
 
-- No HRC ops operational dependence on Ska3 (email from D. Patnaude 11/23/2020).
+- [ ] No HRC ops operational dependence on Ska3 (SHINY email from D. Patnaude 11/23/2020).
 
 ### MTA
+To be filled in for ska3-prime by MTA.
 
-From Malgosia:
-
+#### SHINY
 MTA relies on a locally installed version of the Ska3 environment which does not include ska3-shiny at the moment. Lina has installed Ska3-shiny locally for tests and will update (locally) once all the tests of her software have passed. Takashi is planning to do the same, however, he is not planning to update his local ska3 environment until he converts all his software to python3.8.
 
 Realtime software such as snapshot is largely perl/shell based and does not depend on the Ska3 environment.
 
 ### SOT MP
+To be updated for ska3-prime by SOT MP.
 
+#### SHINY
 From J. Vrtilek:
 
 We have had internal discussions about Ska 3 shiny testing, and have come to the following conclusions:
@@ -116,6 +125,8 @@ We have had internal discussions about Ska 3 shiny testing, and have come to the
 ## Ska3 cron processing
 
 ### acdc (TA)
+
+#### SHINY
 
 Run with 
 ```
@@ -168,6 +179,8 @@ dat2.ravel()[812785]
 ```
 ### acis_taco (TA)
 
+#### SHINY
+
 Reprocess NOV0220 with Ska3-flight and Ska3-shiny:
 ```
 cd ~/git/acis_taco
@@ -191,6 +204,8 @@ np.all(dat1['times'] == dat2['times'])  # True
 
 ### aca_hi_bgd (JC)
 
+#### SHINY
+
 Note that the "public" version of the ACA High Background monitor had been running out of a dev ska and was not an application installed in flight.
 
 Shiny test plan:
@@ -204,6 +219,8 @@ Shiny test plan:
 Status: Test complete.  Good to be promoted as flight.
 
 ### arc (JC)
+
+#### SHINY
 
 Setup:
 ```
@@ -246,6 +263,8 @@ Ran as a cronjob on-the-side for a week and confirmed no errors.
 
 ### attitude_error_mon (JC)
 
+#### SHINY
+
 On-the-side testing:
 
 ```
@@ -278,6 +297,8 @@ Ran as a cron job on-the-side for a week and confirmed no errors.
 
 ### cheta (TA)
 
+#### SHINY
+
 Regression and unit tests provide full coverage of package user functionality and daily cron updates.
 
 Remote access testing (chimchim server):
@@ -288,6 +309,8 @@ The legacy client (Python 3.6) does not work with the shiny (Python 3.8) server.
 
 ### fss_check3 (TA)
 
+#### SHINY
+
 Ran the key task `daily_fss.py` in Ska3-shiny and Ska3-flight. This generates a set of plots
 showing the FSS performance over a period of time.
 
@@ -296,6 +319,8 @@ showing the FSS performance over a period of time.
 - [x] Good for promotion.
 
 ### kadi (TA)
+
+#### SHINY
 
 Regression and unit tests provide full coverage of package user functionality and daily cron updates.
 
@@ -314,28 +339,34 @@ Known issue:
 
 ### mica (JC)
 
-* The mica archive ingest and processing code has run into issues with product updates due to repro 5 not due to shiny.
-* The mica access code runs fine (unit tests pass) as part of ska_testr.
-* We plan an update to mica for the first post-shiny release to fix any remaining ingest issues.
-* No lien on shiny.
+#### SHINY
+
+- The mica archive ingest and processing code has run into issues with product updates due to repro 5 not due to shiny.
+- The mica access code runs fine (unit tests pass) as part of ska_testr.
+- We plan an update to mica for the first post-shiny release to fix any remaining ingest issues.
+- No lien on shiny.
 
 OK!
 
 ### perigee_health_plots (JC)
 
-* Made a /proj/sot/ska3/shiny/www/ASPECT directory and linked back /proj/sot/ska/www/ASPECT/perigee_health_plots into it.
-* Set shiny perigee_health_plots job to run directly into that flight www area.
-* This code was recently modernized for ska3 but might as well run directly out of shiny.
-* Looks fine except for some findfont text at console. 
-* findfont text at console does appear to be due to logging.DEBUG default and is acceptable.
+#### SHINY
+
+- Made a /proj/sot/ska3/shiny/www/ASPECT directory and linked back /proj/sot/ska/www/ASPECT/perigee_health_plots into it.
+- Set shiny perigee_health_plots job to run directly into that flight www area.
+- This code was recently modernized for ska3 but might as well run directly out of shiny.
+- Looks fine except for some findfont text at console. 
+- findfont text at console does appear to be due to logging.DEBUG default and is acceptable.
 
 OK!
 
 ### skawatch3 (JC)
 
-* skawatch.py and hourly_watch.py run without error in the shiny environment.
-* the html outputs look reasonable to visual inspection
-* the tests in the repository appear out-of-date, and some fail (and fail the same ways in ska3/flight).
+#### SHINY
+
+- skawatch.py and hourly_watch.py run without error in the shiny environment.
+- the html outputs look reasonable to visual inspection
+- the tests in the repository appear out-of-date, and some fail (and fail the same ways in ska3/flight).
 
 OK!
 
