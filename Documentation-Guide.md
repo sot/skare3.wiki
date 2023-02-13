@@ -45,7 +45,7 @@ After pushing the gh-pages branch, go to the repository 'settings' page,to the '
 
 ### Deploying
 
-To deploy the docs, we normally checkout the repository twice, side by side, something like:
+To deploy the docs, we use the [docs workflow](https://github.com/sot/skare3/blob/master/.github/workflows/package_docs.yml) in skare3. This workflow does roughly the following:
 
 ```
 PACKAGE=parse_cm
@@ -62,4 +62,21 @@ git commit -m 'update docs'
 git push
 ```
 
+To use this workflow each repository needs a workflow like this:
+```
+---
+name: Deploy Docs
+on:
+  release:
+    types:
+    - released
+  repository_dispatch:
+    types:
+    - build-docs
 
+jobs:
+  docs:
+    uses: sot/skare3/.github/workflows/package_docs.yml@master
+    secrets:
+      CHANDRA_XRAY_TOKEN: ${{ secrets.CHANDRA_XRAY_TOKEN }}
+```
