@@ -53,7 +53,7 @@ Current results for 2023.1rc12:
 
 - [ ] Load review tools pass all tests (unit/regression)
 - [ ] sparkles/proseco pass all unit tests.
-- [ ] starcheck - ran full regression test set with starcheck version ??.?.?. No diffs (?)
+- [ ] starcheck - ran full regression test set with /proj/sot/ska3/test with starcheck version 14.0.2 (in test and release). No diffs. -JC 03/17/2023
 
 
 ### ACIS ops
