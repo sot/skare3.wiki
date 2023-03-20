@@ -124,36 +124,37 @@ We have had internal discussions about Ska 3 shiny testing, and have come to the
 
 ## Ska3 cron processing
 
-### acdc (TA)
+### acdc (JC)
 
-#### SHINY
+#### Prime
 
 Run with 
 ```
-c3po-v$ mkdir -p ~/git/acdc/regress_shiny/VC2
-c3po-v$ cd ~/git/acdc/regress_shiny/
-c3po-v$ cp /dsops/GOT/input/2020_2??_VC2* VC2/
-c3po-v$ rm VC2/2020_201_VC2_Replica0_SFDU_64140.gz   # So dark cals align with flight
-ska3-shiny-c3po-v$ python -m acdc.process_vc2_to_l0 --vc2-root=regress_shiny/VC2
-ska3-shiny-c3po-v$ python -m acdc.process_l0_to_quads --data-root=regress_shiny --start 2020:205
-ska3-shiny-c3po-v$ python -m acdc.process_quads_to_cals --data-root=regress_shiny
-ska3-shiny-c3po-v$ python -m acdc.make_reports --data-root=regress_shiny
+c3po-v$ cd ~/git/acdc
+c3po-v$ mkdir -p regress_prime/VC2
+# Get enough data to make the last two reports
+c3po-v$ cp /dsops/GOT/input/2023*VC2* regress_prime/VC2
+c3po-v$ cp /dsops/GOT/input/2022_3*VC2* regress_prime/VC2
+c3po-v$ python -m acdc.process_vc2_to_l0 --vc2-root=regress_prime/VC2 --data-root=regress_prime
+c3po-v$ python -m acdc.process_l0_to_quads --data-root=regress_shiny --start 2022:339
+# I then edited regress_prime/vc2_index.dat to exclude early srdcs and ones before safe mode
+# recovery as excluded.  The intent just to get 10 that line up with what was processed in flight
+c3po-v$ python -m acdc.process_quads_to_cals --data-root=regress_prime
+c3po-v$ python -m acdc.make_reports --data-root=regress_prime
 ```
 
 *Check results:*
 
 - [x] All processing runs successfully with reasonable outputs
-- [x] Output report for 2020:281 cal looks reasonable
+- [x] Output report for 2023:023 cal looks reasonable
 - [x] Output calibration image is consistent with flight (with note)
 
 *Note on comparing outputs:*
 
-The date of the cals changed by about a minute because of this bug fix: https://github.com/sot/acdc/commit/d92991c.
-
-The temperature values assigned to cals varied in this process by up to 0.07 C compared to flight.
+The temperature values assigned to cals varied in this process by up to 0.08 C compared to flight.
 This is likely because flight processing is done soon after the cal and can be using
-available MAUDE telemetry from realtime. This will generate differences because the
-temperatures are not available during the VC2 readout interval.
+available MAUDE telemetry from realtime. This will generate differences in temperatures and
+mask values because the temperatures are not available during the VC2 readout interval.
 
 In any case the temperature difference and associated dark cal image differences are
 well within the uncertainties. For the 2020:281 cal the diffs are:
