@@ -214,7 +214,7 @@ Prime test plan:
     * [x] Obsid  made with prime: https://cxc.cfa.harvard.edu/mta/ASPECT/aca_hi_bgd_mon/events/obs_65524/index.html
  * [x] Confirm email notification on new event works (65524, 27689)
 
-Status: Test complete. One oddity was that obsid 65524 did not show up in standard with a high background anomaly. This seems benign and likely indicates a problem with the source telemetry availability at the time.  Will keep an eye on this but consider the prime release good to be promoted as flight.
+Status: Test complete. One oddity was that obsid 65524 did not show up in standard processing with a high background anomaly. The new outputs look correct and this seems benign, and likely indicates a problem with the source telemetry availability at the time.  Will keep an eye on this but consider the prime release good to be promoted as flight.
 
 ### arc (JC)
 
