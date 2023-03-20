@@ -51,8 +51,8 @@ Current results for 2023.1rc12:
 
 ### ACA
 
-- [ ] Load review tools pass all tests (unit/regression)
-- [ ] sparkles/proseco pass all unit tests.
+- [x] Load review tools pass all tests (unit/regression)
+- [x] sparkles/proseco pass all unit tests. - JC on fido 3/20/2023
 - [x] starcheck - ran full regression test set with /proj/sot/ska3/test with starcheck version 14.0.2 (in test and release). No diffs. -JC 03/17/2023
 
 
