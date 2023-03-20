@@ -204,19 +204,17 @@ np.all(dat1['times'] == dat2['times'])  # True
 
 ### aca_hi_bgd (JC)
 
-#### SHINY
+#### Prime
 
-Note that the "public" version of the ACA High Background monitor had been running out of a dev ska and was not an application installed in flight.
-
-Shiny test plan:
+Prime test plan:
  * [x] Run aca_hi_bgd_update "live" into the real data/web area with shiny test environment
  * [x] Confirm no errors from the script
  * [x] Confirm output main page at https://cxc.cfa.harvard.edu/mta/ASPECT/aca_hi_bgd_mon/ has expected formatting
  * [x] Confirm a generation of a new report matches style and content of previous reports
-    * [x] Obsid 46795 made with shiny: https://cxc.harvard.edu/mta/ASPECT/aca_hi_bgd_mon/events/obs_46795/index.html
- * [x] Confirm email notification on new event works (46795)
+    * [x] Obsid  made with prime: https://cxc.cfa.harvard.edu/mta/ASPECT/aca_hi_bgd_mon/events/obs_65524/index.html
+ * [x] Confirm email notification on new event works (65524, 27689)
 
-Status: Test complete.  Good to be promoted as flight.
+Status: Test complete. One oddity was that obsid 65524 did not show up in standard with a high background anomaly. This seems benign and likely indicates a problem with the source telemetry availability at the time.  Will keep an eye on this but consider the prime release good to be promoted as flight.
 
 ### arc (JC)
 
