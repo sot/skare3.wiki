@@ -340,26 +340,12 @@ Known issue:
 
 ### mica (JC)
 
-#### SHINY
-
-- The mica archive ingest and processing code has run into issues with product updates due to repro 5 not due to shiny.
-- The mica access code runs fine (unit tests pass) as part of ska_testr.
-- We plan an update to mica for the first post-shiny release to fix any remaining ingest issues.
-- No lien on shiny.
-
-OK!
+#### Prime - no additional testing - unit tests are sufficient in this case
 
 ### perigee_health_plots (JC)
 
-#### SHINY
+#### Prime - not tested.  Can be updated quickly if issues pop up.
 
-- Made a /proj/sot/ska3/shiny/www/ASPECT directory and linked back /proj/sot/ska/www/ASPECT/perigee_health_plots into it.
-- Set shiny perigee_health_plots job to run directly into that flight www area.
-- This code was recently modernized for ska3 but might as well run directly out of shiny.
-- Looks fine except for some findfont text at console. 
-- findfont text at console does appear to be due to logging.DEBUG default and is acceptable.
-
-OK!
 
 ### skawatch3 (JC)
 
