@@ -363,7 +363,7 @@ OK!
 
 ### skawatch3 (JC)
 
-#### SHINY
+#### Prime 03-21-2023
 
 - skawatch.py and hourly_watch.py run without error in the shiny environment.
 - the html outputs look reasonable to visual inspection
