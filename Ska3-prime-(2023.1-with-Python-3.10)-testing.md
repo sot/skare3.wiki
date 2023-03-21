@@ -338,6 +338,10 @@ Known issue:
   the timeline update will be done 5 minutes later and a cmds update will complete an hour
   later.
 
+### arc5gl (JC)
+
+#### Prime - 03-21-2023 - confirmed cmdline worked fine in test environment to fetch files
+
 ### mica (JC)
 
 #### Prime - no additional testing - unit tests are sufficient in this case
