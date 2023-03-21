@@ -156,27 +156,27 @@ This is likely because flight processing is done soon after the cal and can be u
 available MAUDE telemetry from realtime. This will generate differences in temperatures and
 mask values because the temperatures are not available during the VC2 readout interval.
 
-In any case the temperature difference and associated dark cal image differences are
-well within the uncertainties. For the 2020:281 cal the diffs are:
-- Mean: 0.003 e-/sec
-- Stddev: 0.26 e-/sec
-- Max: 27 e-/sec for a pixel with dark cal 16350 e-/sec
+For the 2023:023 cal the diffs are:
+- Mean: -0.010 e-/sec
+- Stddev: 0.20 e-/sec
+- Max: 27 e-/sec for a pixel with dark cal 176 e-/sec
 ```
-dat1 = fits.open('cals/flight/2020/281/cal_2020_281_20_30_48.fits.gz')[0].data
-dat2 = fits.open('/proj/sot/ska/data/acdc/cals/flight/2020/281/cal_2020_281_20_31_22.fits.gz')[0].data
-diff = dat1 - dat2                                                                                            
-np.max(np.abs(diff))                                                                                          
-27.182617
-np.mean(diff)                                                                                                 
-0.003512515
-np.std(diff)                                                                                                 
-0.26346657
-np.argmax(np.abs(diff))                                                                                      
-812785
-dat1.ravel()[812785]                                                                                         
-16369.87
-dat2.ravel()[812785]                                                                                         
-16342.6875
+In [5]: dat1 = fits.open("023/cal_2023_023_08_42_45.fits.gz")[0].data
+In [6]: dat2 = fits.open("023/flight_report/023/cal_2023_023_08_42_45.fits.gz")[0].data
+In [7]: diff = dat1 - dat2
+In [11]: np.max(np.abs(diff))
+Out[11]: 27.136017
+In [12]: np.mean(diff)
+Out[12]: -0.00981138
+In [13]: np.std(diff)
+Out[13]: 0.2013503
+In [14]: np.argmax(np.abs(diff))
+Out[14]: 425343
+In [15]: dat1.ravel()[425343]
+Out[15]: 176.86723
+In [16]: dat2.ravel()[425343]
+Out[16]: 149.73122
+
 ```
 ### acis_taco (TA)
 
