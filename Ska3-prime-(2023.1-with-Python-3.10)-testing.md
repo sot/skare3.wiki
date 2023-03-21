@@ -298,15 +298,9 @@ Ran as a cron job on-the-side for a week and confirmed no errors.
 
 - [x] `cheta_sync` from ska3-prime ran with no errors [TA, 2023-01-31]
 
-#### SHINY
+#### Prime
 
 Regression and unit tests provide full coverage of package user functionality and daily cron updates.
-
-Remote access testing (chimchim server):
-- [x] Server running from /proj/sot/ska3/shiny tested with shiny client
-- [x] Legacy server running from /proj/sot/ska3/flight36 tested with legacy client (Python 3.6)
-
-The legacy client (Python 3.6) does not work with the shiny (Python 3.8) server.  Expected and OK.
 
 ### fss_check3 (TA)
 
