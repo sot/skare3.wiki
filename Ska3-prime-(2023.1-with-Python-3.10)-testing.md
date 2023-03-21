@@ -178,27 +178,25 @@ In [16]: dat2.ravel()[425343]
 Out[16]: 149.73122
 
 ```
-### acis_taco (TA)
+### acis_taco (JC)
 
-#### SHINY
+#### Prime - 03-21-2023
 
-Reprocess NOV0220 with Ska3-flight and Ska3-shiny:
+Reprocess MAR2023 with Ska3-flight and Ska3-prime:
 ```
 cd ~/git/acis_taco
 mkdir tmp/acis_taco
 cd cd tmp/acis_taco
 mkdir flight
-mkdir shiny
-ska3
-/proj/sot/ska3/flight/share/acis_taco/make_esaview_data.py --nweeks=1 --data-root=flight
-ska3-shiny
-ska3-shiny-kady$ /proj/sot/ska3/shiny/share/acis_taco/make_esaview_data.py --nweeks=1 --data-root=shiny
+mkdir prime
+/proj/sot/ska3/flight/bin/skare /proj/sot/ska3/flight/share/acis_taco/make_esaview_data.py --nweeks=1 --data-root=flight
+/proj/sot/ska3/test/bin/skare /proj/sot/ska3/test/share/acis_taco/make_esaview_data.py --nweeks=1 --data-root=prime
 ```
-Then from `ipython --matplotlib` (on my Mac with sshfs):
+Then from `ipython` 
 ```
 import pickle                                                                                                 
-dat1 = pickle.load(open('kady/tmp/acis_taco/flight/NOV0220.pkl', 'rb'))                                         
-dat2 = pickle.load(open('kady/tmp/acis_taco/shiny/NOV0220.pkl', 'rb')) 
+dat1 = pickle.load(open('tmp/acis_taco/flight/MAR2023.pkl', 'rb'))                                         
+dat2 = pickle.load(open('tmp/acis_taco/prime/MAR2023.pkl', 'rb')) 
 np.all(dat1['illums'] == dat2['illums'])  # True
 np.all(dat1['times'] == dat2['times'])  # True
 ```
