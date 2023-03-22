@@ -242,12 +242,18 @@ Then ran the task pieces by hand to look for errors at the console:
 source /proj/sot/ska3/test/bin/ska_envs.sh
 jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_iFOT_events.pl
 jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_web_content.pl
+Warning: 500 Can't connect to space.umd.edu:443 (SSL connect attempt failed error:0A000126:SSL routines::unexpected eof while reading) for web data solar_wind (https://space.umd.edu/pm/)
+jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_web_content.pl
+jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_goes_x.py --h5=/proj/sot/ska3/test/data/arc3/GOES_X.h5
+Warning: Data gap or error in X-ray data.  Fetching 7-day JSON file
 jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_goes_x.py --h5=/proj/sot/ska3/test/data/arc3/GOES_X.h5
 jeanconn-fido> /proj/sot/ska3/test/share/arc3/plot_goes_x.py --h5=/proj/sot/ska3/test/data/arc3/GOES_X.h5 --out=/proj/sot/ska3/test/www/ASPECT/arc3/goes_x.png
 jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_ace.py --h5=/proj/sot/ska3/test/data/arc3/ACE.h5
 jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_hrc.py --h5=/proj/sot/ska3/test/data/arc3/hrc_shield.h5 --data-dir=/proj/sot/ska3/test/data/arc3
+Warning: Data gap or error in GOES proton data.  Fetching 7-day JSON file
+jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_hrc.py --h5=/proj/sot/ska3/test/data/arc3/hrc_shield.h5 --data-dir=/proj/sot/ska3/test/data/arc3
 jeanconn-fido> /proj/sot/ska3/test/share/arc3/plot_hrc.py --h5=/proj/sot/ska3/test/data/arc3/hrc_shield.h5 --out=/proj/sot/ska3/test/www/ASPECT/arc3/hrc_shield.png
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/make_timeline.py --data-dir=/proj/sot/ska3/estt/data/arc3
+jeanconn-fido> /proj/sot/ska3/test/share/arc3/make_timeline.py --data-dir=/proj/sot/ska3/test/data/arc3
 jeanconn-fido> /proj/sot/ska3/test/share/arc3/make_timeline.py:36: MatplotlibDeprecationWarning: mplDeprecation was deprecated in Matplotlib 3.6 and will be removed two minor releases later. Use matplotlib.MatplotlibDeprecationWarning instead.
   category=matplotlib.cbook.mplDeprecation
 jeanconn-fido> /proj/sot/ska3/test/share/arc3/arc.pl 
@@ -259,8 +265,8 @@ jeanconn-fido> /proj/sot/ska3/test/share/arc3/arc_time_machine.pl
 Examined output at https://cxc.cfa.harvard.edu/mta/ASPECT/arc3_prime_test/ and checked:
  * [x] HTML has right dates
  * [x] snapshot content appears correct
- * [x] plots match flight bye eye
- * [x] differences acceptable (looks like the tagging/labels above the timeline are better/less overlap in shiny output)
+ * [ ] plots match flight bye eye
+ * [ ] differences acceptable (looks like the tagging/labels above the timeline are better/less overlap in shiny output)
 
 
 ### attitude_error_mon (JC)
