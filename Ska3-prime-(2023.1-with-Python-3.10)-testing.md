@@ -4,7 +4,7 @@ This document describes testing plans and results for the transition to Ska3-pri
 
 Because of the significant and sweeping changes in the core packages that comprise Ska3, teams that use Ska3 as part of flight operations are responsible for the following:
 - Performing an audit to identify critical tools or software that depend on Ska3
-- Testing those tools using the Ska3 shiny environment
+- Testing those tools using the Ska3 prime environment
 - Reporting results by directly editing this page, either with the results in full or by inserting a permanent link to a separate test results page.
 
 **Forward and Fix**
@@ -281,22 +281,22 @@ rm /proj/sot/ska3/test/data/attitude_error_mon
 mkdir /proj/sot/ska3/test/data/attitude_error_mon
 # seed with flight data
 cp -Ruva /proj/sot/ska/data/attitude_error_mon/* /proj/sot/ska3/test/data/attitude_error_mon
-# make web test link to a new shiny area
 ```
-Install as aca user in shiny
+Install and test as aca user
 ```
+aca-fido% source /proj/sot/ska3/test/bin/ska_envs.csh
+aca-fido% cd ~/git/attitude_error_mon
 aca-fido% make install
+aca-fido% python /proj/sot/ska3/test/share/attitude_error_mon/att_err_mon.py --outdir ${SKA}/www/ASPECT/attitude_error_mon --datadir ${SKA}/data/attitude_error_mon
+aca-fido% mkdir /proj/sot/ska/www/ASPECT/attitude_error_mon_prime
+aca-fido% rsync -aruvz /proj/sot/ska3/test/www/ASPECT/attitude_error_mon/* /proj/sot/ska/www/ASPECT/attitude_error_mon_prime/
 
 ```
 Test at command line for no errors
-```
-jeanconn-fido> python att_err_mon.py --outdir ${SKA}/www/ASPECT/attitude_error_mon --datadir ${SKA}/data/attitude_error_mon
-```
+
 Works to make reasonable output:
 * [x] script runs without error
-* [x] plots are reasonable when compared to current "flight" plots
-
-Ran as a cron job on-the-side for a week and confirmed no errors.
+* [x] plots are reasonable at [cxc.harvard.when](https://cxc.cfa.harvard.edu/mta/ASPECT/attitude_error_mon_prime/) compared to current "flight" plots
 
 ### cheta (TA)
 
