@@ -227,9 +227,9 @@ mkdir /proj/sot/ska3/test/data/arc3
 # Copied the /proj/sot/ska/data/arc3 contents into that directory
 rsync -aruvz /proj/sot/ska/data/arc3/* /proj/sot/ska3/test/data/arc3/
 
-mkdir -p /proj/sot/ska/www/ASPECT/arc3_shiny_test/
+mkdir -p /proj/sot/ska/www/ASPECT/arc3_prime_test/
 mkdir -p /proj/sot/ska3/test/www/ASPECT/
-ln -s /proj/sot/ska/www/ASPECT/arc3_shiny_test/ /proj/sot/ska3/shiny/www/ASPECT/arc3
+ln -s /proj/sot/ska/www/ASPECT/arc3_prime_test/ /proj/sot/ska3/shiny/www/ASPECT/arc3
 
 cd ~/git/arc
 # as aca user
@@ -270,33 +270,29 @@ Examined output at https://cxc.cfa.harvard.edu/mta/ASPECT/arc3_prime_test/ and c
 
 ### attitude_error_mon (JC)
 
-#### SHINY
+#### Prime - 03-22-2023
 
 On-the-side testing:
 
 ```
 # remove symlink
-rm /proj/sot/ska3/shiny/data/attitude_error_mon
+rm /proj/sot/ska3/test/data/attitude_error_mon
 # make test directory
-mkdir /proj/sot/ska3/shiny/data/attitude_error_mon
+mkdir /proj/sot/ska3/test/data/attitude_error_mon
 # seed with flight data
-cp -Ruva /proj/sot/ska/data/attitude_error_mon/* /proj/sot/ska3/shiny/data/attitude_error_mon
+cp -Ruva /proj/sot/ska/data/attitude_error_mon/* /proj/sot/ska3/test/data/attitude_error_mon
 # make web test link to a new shiny area
-ln -s /proj/sot/ska/www/ASPECT/attitude_error_mon_shiny /proj/sot/ska3/shiny/www/ASPECT/attitude_error_mon
 ```
 Install as aca user in shiny
 ```
 aca-fido% make install
-mkdir -p /proj/sot/ska3/shiny/www/ASPECT/attitude_error_mon
-mkdir -p /proj/sot/ska3/shiny/data/attitude_error_mon
-mkdir -p /proj/sot/ska3/shiny/share/attitude_error_mon
-rsync --times --cvs-exclude att_err_mon.py index_template.html task_schedule.cfg /proj/sot/ska3/shiny/share/attitude_error_mon/
+
 ```
 Test at command line for no errors
 ```
 jeanconn-fido> python att_err_mon.py --outdir ${SKA}/www/ASPECT/attitude_error_mon --datadir ${SKA}/data/attitude_error_mon
 ```
-Works to make reasonable output from `shiny` branch of attitude_error_mon:
+Works to make reasonable output:
 * [x] script runs without error
 * [x] plots are reasonable when compared to current "flight" plots
 
