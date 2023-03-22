@@ -5,7 +5,7 @@ This document describes testing plans and results for the transition to Ska3-pri
 Because of the significant and sweeping changes in the core packages that comprise Ska3, teams that use Ska3 as part of flight operations are responsible for the following:
 - Performing an audit to identify critical tools or software that depend on Ska3
 - Testing those tools using the Ska3 prime environment
-- Reporting results by directly editing this page, either with the results in full or by inserting a permanent link to a separate test results page.
+- Reporting results by directly editing this page, either with the results in full or by inserting a link to a separate test results page.
 
 **Forward and Fix**
 
