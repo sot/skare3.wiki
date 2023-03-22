@@ -265,8 +265,7 @@ jeanconn-fido> /proj/sot/ska3/test/share/arc3/arc_time_machine.pl
 Examined output at https://cxc.cfa.harvard.edu/mta/ASPECT/arc3_prime_test/ and checked:
  * [x] HTML has right dates
  * [x] snapshot content appears correct
- * [ ] plots match flight bye eye
- * [ ] differences acceptable (looks like the tagging/labels above the timeline are better/less overlap in shiny output)
+ * [x] plots match flight bye eye (the GOES data got a little stale when I ran a few parts of the test additional times)
 
 
 ### attitude_error_mon (JC)
