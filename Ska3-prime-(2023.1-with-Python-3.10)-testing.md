@@ -17,35 +17,10 @@ Even in these cases it is important to identify in advance such tools along with
 
 Core testing is done via the [Ska3 integration testing package](https://github.com/sot/ska_testr) which consists of running available package unit tests and regression test scripts using machinery in the [testr package](https://github.com/sot/testr). This is done with the `run_testr` command, where some tests may be skipped on standalone platforms.
 
-Current results for 2023.1rc12:
+Current results for 2023.1rc12
 
-**HEAD linux CentOS-8**
+See the test outputs in the PR at https://github.com/sot/skare3/pull/1008
 
-- Tests run via `run_testr`: 
-
-```
-***********************************************************
-***      Package                 Script          Status ***
-*** ------------------ ------------------------- ------ ***
-.....
-***********************************************************
-```
-
-
-**GRETA (cheru) linux CentOS-8**
-
-- [ ] Tests run via `run_testr`
-  - DETAILS
-
-**Mac (Ventura?) **
-
-- [ ] Tests run via `run_testr`
-  - DETAILS
-
-**Windows 10**
-
-- [ ] Tests run via `run_testr` (`--test-spec test_spec_standalone`??)
-  - DETAILS
 
 ## Teams
 
@@ -56,71 +31,30 @@ Current results for 2023.1rc12:
 - [x] starcheck - ran full regression test set with /proj/sot/ska3/test with starcheck version 14.0.2 (in test and release). No diffs. -JC 03/17/2023
 
 
-### ACIS ops
-
-#### Shiny template
-- [ ] Load review tools pass all tests (unit/regression)
-  - [ ] `acis_thermal_check` dependent packages pass testing suite, which includes regression tests for legacy and ACIS state builders, and functional tests for violations reporting:
-    - [ ] Including tests for `dpa_check`, `dea_check`, `psmc_check`, `acisfp_check`, `fep1_mong_check`, `fep1_actel_check`, and `bep_pcb_check`
-  - [ ] Functional and regression testing for `backstop_history` package
-
-- [ ] Functional verification of other important tools (as identified by ACIS ops): PASSED
-  - [ ] `Check_Power_Commands`
-  - [ ] `Window_Check`
-
-### FOT Engineering
-
-- [ ] Functional testing of mission critical tools all PASSED with ska3-prime (testing performed by responsible subsystem engineer):
-    - [ ] Momentum Predict tool used on console by OC/CC
-    - [ ] APE eclipse processing tool used on console by OC/CC
-    - [ ] IRU Calibration Tool
-    - [ ] Glimmondb
-    - [ ] fot_trend
-    - [ ] xijafit
-    - [ ] pylimmon
-    - [ ] pyger
-    - [ ] timbre
-
-- [ ] User created and maintained tools will be updated as needed
-
 ### FOT Mission Planning
 
-- [ ] Functional verification of important tools
-  - SHINY: [Functional verification of important tools]( https://occweb.cfa.harvard.edu/twiki/bin/view/Testing/FOTMPSka3Shiny) 
-  - Note: the MATLAB tools distribution ska3-matlab is not affected
-
-### HRC IPI
-
-- [ ] The HRC IPI team has completed our simple testing plan (SHINY: [testing plan](https://drive.google.com/file/d/1mmcP1BAco3bj82QmNw5xnSvjnZ3qK1Zt/view?usp=sharing)). A
-
-- [ ] All of our major codes that rely on `Ska3` (as well as `Ska`’s `MAUDE` API) run nominally on `prime` without any issues 
-of note. While we do use `Ska` fairly extensively (for e.g. monitoring/trending), none of our mission-critical operational codes (e.g. load review software, RTCADS telemetry monitoring interface) relies on `Ska`. 
+Comments - 
+Reviewed all MP code/scripts and found that we are not using any Ska packages that were renamed. All other updates look good. 
 
 ### HRC ops
 
-- [ ] No HRC ops operational dependence on Ska3 (SHINY email from D. Patnaude 11/23/2020).
+- [x] D. Patnaude Jira review - ran test version on HEAD network - no issues found with HRC CEA thermal checking tool.
 
-### MTA
-To be filled in for ska3-prime by MTA.
 
-#### SHINY
-MTA relies on a locally installed version of the Ska3 environment which does not include ska3-shiny at the moment. Lina has installed Ska3-shiny locally for tests and will update (locally) once all the tests of her software have passed. Takashi is planning to do the same, however, he is not planning to update his local ska3 environment until he converts all his software to python3.8.
+### MTA - SW 03-22-2023
 
-Realtime software such as snapshot is largely perl/shell based and does not depend on the Ska3 environment.
+MTA is still using a private version of SKA.  We will commence our transition to flight SKA with this version,
 
-### SOT MP
+### SOT MP - Review from Jira copied back here 
+
+SOT MP relies on starcheck and acisfp_check as part of our load review process. In addition, sparkles.run_one_yoshi() is used to assess ACA star fields in advance of long-term scheduling as well as helping to inform proposers if a given target will present difficulties.
+
+We tested the 2023.1rc12 release located at /proj/sot/ska3/test in our load review process. Both starcheck and acisfp_check ran successfully and created the expected output. We note that the starcheck results were different when running against the MAR1323 schedule, but this is to be expected.
+
+Additionally, we installed 2023.1rc12 at /data/mpcrit5/ska3-dev and used this installation to run our code to evaluate ACA star fields. The code ran as expected.
+
+This release is okay for SOT MP.
 To be updated for ska3-prime by SOT MP.
-
-#### SHINY
-From J. Vrtilek:
-
-We have had internal discussions about Ska 3 shiny testing, and have come to the following conclusions:
-
-1. Our only critical dependency on Ska3 is through starcheck (tested by ACA).
-1. We do run yoshi, and accordingly use Ska3; however:
-   1. This work is not in the direct line of operations, and
-   1. Josh, who is maintaining this capability, has a separate Ska installation for this purpose.
-      He will be working on updating as possible but it is not critical.
 
 ## Ska3 cron processing
 
