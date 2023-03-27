@@ -87,7 +87,8 @@
 - [ ] As aca user, install a clean Miniconda into ska3/flight
    ```
    wget https://repo.anaconda.com/miniconda/Miniconda3-py310_23.1.0-1-Linux-x86_64.sh
-   bash Miniconda3-py310_23.1.0-1-Linux-x86_64.sh -b -p /proj/sot/ska3/flight  
+   bash Miniconda3-py310_23.1.0-1-Linux-x86_64.sh -b -p /proj/sot/ska3/flight
+   eval "$(/proj/sot/ska3/flight/bin/conda shell.bash hook)"
    ```
 - [ ] As aca user, copy `condarc` from `/proj/sot/ska3/flight-2022.13`:
    ```
