@@ -53,9 +53,9 @@ and the associated environment.
 
 1. Get one of the following files by URL:
 ```
-https://repo.continuum.io/miniconda/Miniconda3-py38_4.8.3-Linux-x86_64.sh
-https://repo.continuum.io/miniconda/Miniconda3-py38_4.8.3-MacOSX-x86_64.sh
-https://repo.continuum.io/miniconda/Miniconda3-py38_4.8.3-Windows-x86_64.exe
+https://repo.continuum.io/miniconda/Miniconda3-py310_23.1.0-1-Linux-x86_64.sh
+https://repo.continuum.io/miniconda/Miniconda3-py310_23.1.0-1-MacOSX-x86_64.sh
+https://repo.continuum.io/miniconda/Miniconda3-py310_23.1.0-1-Windows-x86_64.exe
 ```
 
 **For Windows** follow the instructions for [Installing on Windows](https://docs.conda.io/projects/conda/en/latest/user-guide/install/windows.html) or consult your local Windows expert.
@@ -64,12 +64,12 @@ https://repo.continuum.io/miniconda/Miniconda3-py38_4.8.3-Windows-x86_64.exe
 
 2. Open a terminal window and change to the downloads directory for your browser.
 
-3. The installer is called something like `Miniconda--py38_4.8.3-<OS>.sh`. Find it and then
+3. The installer is called something like `Miniconda-py310_23.1.0-1-<OS>.sh`. Find it and then
    enter the following (without the `%`, which is used as the linux prompt in all these
    examples):
 
 ```
-bash Miniconda3-py38_4.8.3-MacOSX-x86_64.sh  
+bash Miniconda3-py310_23.1.0-1-MacOSX-x86_64.sh  
 ```
 
 4. Hit ENTER, then agree to the license terms, and finally specify the installation
@@ -111,6 +111,14 @@ could have called it `my-ska` or whatever you want.
 
 If you make a new shell window then you need to `conda activate ska3` to get into Ska3
 again.
+
+NOTE: sometimes, the `conda create...` command above fails with a long message about conflicts. If that is the case, try the following instead:
+```
+conda create -n ska3 ska3-flight
+conda activate ska3-flight
+conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight mamba
+mamba install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-flight
+```
 
 ## Configuration hints
 
