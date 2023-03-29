@@ -131,7 +131,7 @@ run_testr
    and then install with `make install` as aca user.
 
    After promotion, realized that fss_check had an updated file in master - copied it over from the previous ska3/flight/share.
-   After promotion, realized that twiki-wg had several needed changes in master, cut release 0.3.0 and installed.
+   After promotion, realized that twiki-wg had several needed changes in master, cut release 0.3.1 and installed. Realized kadi had a manually-installed task_schedule_validate.cfg.  Copied that from previous share.
 
 - [ ] Restart cron jobs by removing the master heart attack and job heart attack files.
    ```
