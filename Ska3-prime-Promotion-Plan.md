@@ -130,6 +130,9 @@ run_testr
    In each case get into the git repository, check out the indicated release, and
    and then install with `make install` as aca user.
 
+   After promotion, realized that fss_check had an updated file in master - copied it over from the previous ska3/flight/share.
+   After promotion, realized that twiki-wg had several needed changes in master, cut release 0.3.0 and installed.
+
 - [ ] Restart cron jobs by removing the master heart attack and job heart attack files.
    ```
    rm /proj/sot/ska/data/task_schedule/master_heart_attack
