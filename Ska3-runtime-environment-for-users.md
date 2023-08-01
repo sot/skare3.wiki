@@ -22,7 +22,7 @@ If you have a Ska3 runtime environment already installed,
 maintaining your environment is straightforward.  When there is a new release (or
 just periodically) do:
 ```
-conda update ska3-flight --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
+mamba update ska3-flight --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
 ```
 
 ## Installing Ska3 runtime environment
@@ -459,7 +459,7 @@ with the following:
 
 ```
 # Mac / linux
-conda update --update-deps --override-channels \
+mamba update --update-deps --override-channels \
   -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters \
   ska3-flight-latest
 
