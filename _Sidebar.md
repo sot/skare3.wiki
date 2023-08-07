@@ -2,6 +2,7 @@
 * [[Ska3 for users | Ska3-runtime-environment-for-users]]
 * [[Setting up Ska3 on Hydra | Setting-up-a-Ska3-on-Hydra]]
 # For Maintainers
+* [[Non-FSDS package maintenance | Non-FSDS-Package-Maintenance ]]
 * [[Ska3 for maintainers  | Ska3-runtime-environment-for-maintainers]]
 * [[Ska3-prime testing | Ska3-prime-(2023.1-with-Python-3.10)-testing]]
 * [[Ska3-prime Promotion Plan | Ska3-prime-Promotion-Plan]]
