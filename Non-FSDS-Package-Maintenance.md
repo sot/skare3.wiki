@@ -7,4 +7,4 @@ Install non-fsds package updates:
    * `ska3`
    * `cd ~/git/skare3`
    * `git pull`
-   * `mamba env update --file environment-non-fsds.yml`
+   * `mamba env update -n base --file environment-non-fsds.yml`
