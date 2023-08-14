@@ -240,6 +240,37 @@ The `ska3-masters` is a bit different because the environment lives alongside ot
   % conda install ska3-core-latest ska3-flight-latest ska3-perl-latest
   ```
 
+### Creating the trunk environment on GRETA
+
+These are the steps used to create the trunk environment the last time.
+
+As user `sot` on `cheru`:
+```
+bash Miniconda3-py310_23.1.0-1-Linux-x86_64.sh -b -p  /proj/sot/ska3/matlab/trunk
+eval "$(/proj/sot/ska3/matlab/trunk/bin/conda shell.bash hook)" 
+```
+
+Prepare a `/proj/sot/ska3/matlab/trunk/condarc` with the following content:
+```
+channels:
+  - https://ska:ska-cxc-20y@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/masters
+  - https://ska:ska-cxc-20y@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight
+  - https://ska:ska-cxc-20y@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/test
+```
+
+Install:
+```
+conda install mamba
+mamba install ska3-core==2023.1 ska3-flight-latest==2023.3
+ln -s /proj/sot/ska/data/* /proj/sot/ska3/matlab/trunk/data
+```
+
+To update:
+```
+conda clean --all --packages --force-pkgs-dir
+mamba update --all
+```
+
 # Creating and maintaining Conda packages
 
 #### Useful Resources
