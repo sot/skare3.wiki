@@ -10,6 +10,7 @@ Ska3 packages are distributed using conda through several private conda channels
   * [Updating an environment](#updating-an-environment)
   * [Setting up a new environment](#setting-up-a-new-environment)
   * [Creating the ska3-masters environment](#creating-the-ska3-masters-environment)
+  * [Creating the trunk environment on GRETA](#creating-the-trunk-environment-on-greta)
 * [Creating and maintaining Conda packages](#creating-and-maintaining-conda-packages)
   * [Ska3 Packages](#ska3-Packages)
   * [Editing build recipes](#editing-build-recipes)
