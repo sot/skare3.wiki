@@ -251,7 +251,7 @@ bash Miniconda3-py310_23.1.0-1-Linux-x86_64.sh -b -p  /proj/sot/ska3/matlab/trun
 eval "$(/proj/sot/ska3/matlab/trunk/bin/conda shell.bash hook)" 
 ```
 
-Prepare a `/proj/sot/ska3/matlab/trunk/condarc` with the following content:
+Create `/proj/sot/ska3/matlab/trunk/condarc` with the following content:
 ```
 channels:
   - https://ska:ska-cxc-20y@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/masters
