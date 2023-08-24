@@ -34,3 +34,11 @@ Check to see if package is non-fsds and who will need to approve updates (Stakeh
    * `cd ~/git/skare3`
    * `git pull`
    * `mamba env update -n base --file environment-non-fsds.yml`
+
+### Post-install
+
+As with any package update, review if post-install actions are needed, including:
+
+* Review Ska cron jobs and see if the pattern is still appropriate
+* Update cron job if necessary
+
