@@ -1,6 +1,13 @@
-### Update
+## Overview
 
-Check to see if package is non-fsds and who will need to approve updates (Stakeholders).
+A subset of Ska3 packages provide functionality that is narrowly confined in scope and audience.
+This includes a number of aspect trending packages or other processing packages (for cron jobs)
+that support mission operations. In order to improve flexibility and reduce unnecessary labor
+of full FSDS review, these packages are delegated from FSDS control to a lower level as detailed
+in the table below.
+
+These packages are labeled as "Non-FSDS packages" since they are part of the Ska3 runtime environment
+but not directly controlled by FSDS.
 
 | Package | Stakeholders |
 | --- | --- |
@@ -21,9 +28,12 @@ Check to see if package is non-fsds and who will need to approve updates (Stakeh
 | vv_trending | ACA |
 | twiki-wg | ACA |
 
-* Make release for individual non-fsds package on github
-* Do additional release testing as needed
-* Get approval for promotion from other stakeholders as needed 
+## Update and control process
+
+* Get internal review for an update in the Pull Request review.
+* Make release for individual non-FSDS package on GitHub.
+* Do additional release testing as needed.
+* Get approval for promotion from other stakeholders as needed by email.
 
 ### Install
 
