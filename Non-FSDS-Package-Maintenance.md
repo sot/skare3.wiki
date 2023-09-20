@@ -41,8 +41,7 @@ but not directly controlled by FSDS.
 * Install as aca user in ska3-flight on HEAD
    * `ska3`
    * `skare3-promote ...` # like skare3-promote twiki-wg==0.5.0 for each package to update
-   * `cd ~/git/skare3`
-   * `git pull`
+   * `curl -O https://raw.githubusercontent.com/sot/skare3/master/environment-non-fsds.yml` # this writes environment-non-fsds.yml in current directory so do this someplace where that's OK
    * `mamba env update -n base --file environment-non-fsds.yml`
 
 ### Post-install
