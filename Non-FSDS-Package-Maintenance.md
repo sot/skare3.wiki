@@ -49,6 +49,6 @@ but not directly controlled by FSDS.
 
 As with any package update, review if post-install actions are needed, including:
 
-* Review Ska cron jobs and see if the pattern is still appropriate
+* Review Ska cron jobs and see if the job specification is still appropriate
 * Update cron job if necessary
 
