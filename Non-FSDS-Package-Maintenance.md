@@ -14,7 +14,6 @@ but not directly controlled by FSDS.
 | aca_hi_bgd | ACA, PCAD |
 | aca_weekly_report | ACA |
 | acdc | ACA, PCAD |
-| acis_taco | ACA, ACIS, FOT MP |
 | aimpoint_mon | ACA, PCAD |
 | annie | ACA |
 | astromon | ACA, PCAD |
