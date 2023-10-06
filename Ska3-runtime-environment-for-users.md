@@ -64,7 +64,10 @@ https://repo.continuum.io/miniconda/Miniconda3-py310_23.1.0-1-Windows-x86_64.exe
 
 2. Open a terminal window and change to the downloads directory for your browser.
 
-3. The installer is called something like `Miniconda-py310_23.1.0-1-<OS>.sh`. Find it and then
+3. Ensure that you have `git` installed in your system by typing `git --version` on the
+   command line. If not, install it via https://git-scm.com/downloads.
+
+4. The installer is called something like `Miniconda-py310_23.1.0-1-<OS>.sh`. Find it and then
    enter the following (without the `%`, which is used as the linux prompt in all these
    examples):
 
@@ -72,16 +75,16 @@ https://repo.continuum.io/miniconda/Miniconda3-py310_23.1.0-1-Windows-x86_64.exe
 bash Miniconda3-py310_23.1.0-1-MacOSX-x86_64.sh  
 ```
 
-4. Hit ENTER, then agree to the license terms, and finally specify the installation
+5. Hit ENTER, then agree to the license terms, and finally specify the installation
    directory. This will be created by the installer and needs to be a directory that
    doesn t currently exist. A fine choice is the default of `~/miniconda3` (which is what
    is assumed for the rest of the installation), but you may want to install to a
    different directory depending on the details of your system.
 
-5. At the end it asks about updating your `.bashrc` or `.bash-profile` or `.cshrc` file.
+6. At the end it asks about updating your `.bashrc` or `.bash-profile` or `.cshrc` file.
    We recommend accepting (say yes).
 
-6. Now create a new terminal window. 
+7. Now create a new terminal window. 
 
 This gives you a minimal working Python along with the package manager utility conda.  Check
 hat this is working by doing:
