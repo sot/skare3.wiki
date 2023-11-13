@@ -11,7 +11,6 @@
 * [[Setting up Windows ska3 (like FOT) for testing | Notes:-Setting-up-a-Windows-ska3-environment-like-the-FOT-matlab-environment]]
 * [[Bulk Github | Bulk-Github]]
 * [[Guide to Making Documentation | Documentation-Guide]]
-* [[Apply black and isort | Apply-black-and-isort-autoformatting-and-precommit]]
 # Continuous Integration
 * [[Ska3 RE package development flowchart | Ska3-RE-package-development-flowchart]]
 * [[Thoughts on Continuous Integration | Thoughts-on-Continuous-Integration]]
