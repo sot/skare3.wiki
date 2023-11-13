@@ -40,6 +40,8 @@ git add pyrightconfig.json
 mkdir -p .github/workflows
 cp ~/git/skare3/templates/.github/workflows/python-*.yml .github/workflows
 git add .github/workflows/python-*.yml
+git rm .github/workflows/black.yml
+git rm .github/workflows/flake8.yml
 ```
 
 ### Pre-commit
