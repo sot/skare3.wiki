@@ -11,6 +11,7 @@
 * [[Setting up Windows ska3 (like FOT) for testing | Notes:-Setting-up-a-Windows-ska3-environment-like-the-FOT-matlab-environment]]
 * [[Bulk Github | Bulk-Github]]
 * [[Guide to Making Documentation | Documentation-Guide]]
+* [[Linting and formatting with ruff | Configuration-for-linting-and-formatting-with-ruff ]]
 # Continuous Integration
 * [[Ska3 RE package development flowchart | Ska3-RE-package-development-flowchart]]
 * [[Thoughts on Continuous Integration | Thoughts-on-Continuous-Integration]]
