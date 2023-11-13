@@ -59,7 +59,7 @@ git commit -am "Update for linting and formatting with ruff"
 This step is not strictly required but as of 2023-Nov this will fix a few things that
 ruff does not. Examples include things like `"part one of string" "part two of string"` and unnecessary parentheses.
 ```
-black --preview .
+black --preview --extend-exclude=docs .
 ```
 
 Now format with ruff:
