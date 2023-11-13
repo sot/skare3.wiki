@@ -68,7 +68,7 @@ ruff format .
 ```
 After you have reviewed the changes and are satisified then commit:
 ```
-git commit --no-preview -am "Format with ruff"
+git commit --no-verify -am "Format with ruff"
 ```
 
 ### Check code linting
