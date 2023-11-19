@@ -33,15 +33,27 @@ but not directly controlled by FSDS.
 * Make release for individual non-FSDS package on GitHub.
 * Do additional release testing as needed.
 * Get approval for promotion from other stakeholders as needed by email.
+* Update skare3 `environment-non-fsds.yml` with new package(s) following `skare3` change control process.
 
 ### Install
 
-* Update skare3 environment-non-fsds.yml with new packages (with skare3 change control process)
-* Install as aca user in ska3-flight on HEAD
-   * `ska3`
-   * `skare3-promote ...` # like skare3-promote twiki-wg==0.5.0 for each package to update
-   * `curl -O https://raw.githubusercontent.com/sot/skare3/master/environment-non-fsds.yml` # this writes environment-non-fsds.yml in current directory so do this someplace where that's OK
-   * `mamba env update -n base --file environment-non-fsds.yml`
+#### On HEAD
+
+* Log in as aca user on HEAD
+* `ska3`
+* `skare3-promote ...` # E.g. `skare3-promote twiki-wg==0.5.0` for each package to update
+* Download `environment-non-fsds.yml` to the current directory:
+  * `curl -O https://raw.githubusercontent.com/sot/skare3/master/environment-non-fsds.yml`
+* Install latest package versions:
+  * `mamba env update -n base --file environment-non-fsds.yml`
+
+#### Standalone
+
+* `ska3` (or conda activate the desired target environment for installation)
+* Download `environment-non-fsds.yml` to the current directory:
+  * `curl -O https://raw.githubusercontent.com/sot/skare3/master/environment-non-fsds.yml`
+* Install latest package versions:
+  * `mamba env update --file environment-non-fsds.yml`
 
 ### Post-install
 
