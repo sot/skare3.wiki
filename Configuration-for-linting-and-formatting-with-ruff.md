@@ -2,9 +2,7 @@ This includes the steps to add or modify configuration files to use `ruff` for c
 
 ### skare3 repo
 
-First make sure that https://github.com/sot/skare3/pull/1202 has been merged or that your `skare3` repo is checked out with that PR.
-In these instructions it is assumed that this repo is located at `~/git/skare3`.
-
+In these instructions it is assumed that the skare3 repo is located at `~/git/skare3` and checked out at master.
 
 ### ruff branch
 As usual start by making a branch from the latest master:
