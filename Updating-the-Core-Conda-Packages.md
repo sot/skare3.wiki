@@ -79,8 +79,11 @@ The following procedure produces `meta.yml` for ska3-core, ska3-flight and ska3-
    conda list --json > ska3-core-${ARCH}.json
    python ./skare3/pkg_defs/ska3-flight-latest/install_from_scratch.py
    conda list --json > ska3-flight-${ARCH}.json
-   conda install -y -c https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight ska3-perl-latest
-   conda list --json > ska3-perl-${ARCH}.json
+   if [ "$ARCH" != "windows" ]
+   then
+     conda install -y -c https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight ska3-perl-latest;
+     conda list --json > ska3-perl-${ARCH}.json
+   fi
    python ./skare3/patch_instructions.py get -o patch_instructions-${ARCH}
    ```
 1. Combine these into `meta.yml` files for `ska3-[core/flight/perl]`. Roughly speaking:
