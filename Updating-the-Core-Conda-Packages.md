@@ -2,6 +2,8 @@ The contents of this page explain what is in the corresponding workflows to upda
 - [from scratch](https://github.com/sot/skare3/blob/master/.github/workflows/conda_meta.yml)
 - [incrementally](https://github.com/sot/test-actions/blob/master/.github/workflows/incremental-conda-meta.yaml)
 
+The update from scratch also updates `ska3-flight` and `ska3-perl` in the process.
+
 Be aware that this page might be a bit outdated in relation to the code in the workflows.
 
 # Updating the Core Conda Packages
@@ -13,7 +15,7 @@ Updating ska3-core entails:
 - collecting the patches that need to be applied to the packages
 
 There are two different types of updates:
-- [from scratch](#creating-from-scratch). This starts from the specifications in `ska3-core-latest/meta.yaml`, `ska3-flight-latest/meta.yaml` and `ska3-perl-latest/meta.yaml`, which list direct dependencies without specifying versions. It uses a top-level script called `install_from_scratch.py` for each of these meta-packages.
+- [from scratch](#creating-from-scratch). This starts from the specifications in `ska3-core-latest/meta.yaml`, `ska3-flight-latest/meta.yaml` and `ska3-perl-latest/meta.yaml`, which list direct dependencies without specifying versions. It uses a top-level script called `install_from_scratch.py` for `ska3-flight-latest` and `ska3-core-latest`.
 - [incrementally](#incremental-changes). This starts from an existing `ska3-core` package already in the conda channel, adding/updating some packages on top of it.
 
 ## Building all ska3 packages
@@ -57,12 +59,11 @@ If the update will include increasing the python version, then some ska3 package
 
 ### Creating from scratch by hand (Workflow Details)
 
-The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska3-perl, taking the latest versions of all packages that are available in the conda channels (and should be equivalent to the 
+The following procedure produces `meta.yml` for ska3-core, ska3-flight and ska3-perl, taking the latest versions of all packages that are available in the conda channels (and should be equivalent to the older 
 [create-ska3-meta.sh](https://gist.github.com/javierggt/a33ead2791e25ca16daaa23f3a057836#file-create-ska3-meta-sh) and
 [combine-meta.sh](https://gist.github.com/javierggt/cc9d973f4efef7c85fcd1ad8bc61d137) gists):
 
 1. Create/review the ska3-core-latest, ska3-flight-latest, ska3-perl-latest packages. These packages list only explicit package dependencies we want in the environment, and to a great extent they need to be made by hand. No versions are specified in these packages.
-1. ska3-core-latest, ska3-flight-latest, ska3-perl-latest packages must be built and in some conda repository before proceeding, because they are the basis for the procedure.
 1. Repeat the following for each architecture in `["ubuntu", "macos", "windows"]`:
    ```
    ARCH=ubuntu
@@ -82,7 +83,7 @@ The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska
    conda list --json > ska3-perl-${ARCH}.json
    python ./skare3/patch_instructions.py get -o patch_instructions-${ARCH}
    ```
-1. Combine these into `meta.yml` files for `ska3-core/flight/perl`. This step can be done automatically on github, using the [conda-meta.yml workflow](https://github.com/sot/skare3/blob/master/.github/workflows/conda_meta.yml), which uses the `combine_arch_meta.py` in `skare3`. Roughly speaking:
+1. Combine these into `meta.yml` files for `ska3-[core/flight/perl]`. Roughly speaking:
    - ska3-flight includes all Ska packages installed by ska3-flight-latest,
    - ska3-core includes all non-Ska packages that get installed when doing `conda install ska3-flight-latest,
    - ska3-perl includes all packages installed by ska3-perl-latest and not by ska3-flight-latest.
