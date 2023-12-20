@@ -16,9 +16,11 @@ There are two different types of updates:
 - [from scratch](#creating-from-scratch). This starts from the specifications in `ska3-core-latest/meta.yaml`, `ska3-flight-latest/meta.yaml` and `ska3-perl-latest/meta.yaml`, which list direct dependencies without specifying versions. It uses a top-level script called `install_from_scratch.py` for each of these meta-packages.
 - [incrementally](#incremental-changes). This starts from an existing `ska3-core` package already in the conda channel, adding/updating some packages on top of it.
 
-## Creating from scratch
+## Building all ska3 packages
 
-1. If the update will include increasing the python version, then some ska3 packages might need to be re-built (most probably any package that lists python in their recipe).
+If the update will include increasing the python version, then some ska3 packages might need to be re-built (most probably any package that lists python in their recipe).
+
+## Creating from scratch using the workflow
 
 1. Edit `pkg_defs/ska3-*-latest/meta.yaml` and optionally edit environment files in their respective directories. The idea of these environment files is that they can help the dependency resolution by splitting the installation task in stages, and they can also specify alternate channels.
 
@@ -53,7 +55,7 @@ There are two different types of updates:
    conda index -p patch_instructions.tar.bz2  www/ASPECT/ska3-conda/prime
    ```
 
-### Workflow Details
+### Creating from scratch by hand (Workflow Details)
 
 The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska3-perl, taking the latest versions of all packages that are available in the conda channels (and should be equivalent to the 
 [create-ska3-meta.sh](https://gist.github.com/javierggt/a33ead2791e25ca16daaa23f3a057836#file-create-ska3-meta-sh) and
@@ -63,11 +65,20 @@ The following procedure results in `meta.yml` for ska3-core, ska3-flight and ska
 1. ska3-core-latest, ska3-flight-latest, ska3-perl-latest packages must be built and in some conda repository before proceeding, because they are the basis for the procedure.
 1. Repeat the following for each architecture in `["ubuntu", "macos", "windows"]`:
    ```
+   ARCH=ubuntu
+   git clone https://github.com/sot/skare3.git -b 2024_0-branch
+   conda create -y -n 2024.0
+   conda activate 2024.0
+   echo "channels:
+     - conda-forge
+     - https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/speedy
+   " > $CONDA_PREFIX/condarc
+   conda env update -f skare3/pkg_defs/ska3-core-latest/base_environment.yml
    python ./skare3/pkg_defs/ska3-core-latest/install_from_scratch.py
    conda list --json > ska3-core-${ARCH}.json
    python ./skare3/pkg_defs/ska3-flight-latest/install_from_scratch.py
    conda list --json > ska3-flight-${ARCH}.json
-   conda install ska3-perl-latest
+   conda install -y -c https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight ska3-perl-latest
    conda list --json > ska3-perl-${ARCH}.json
    python ./skare3/patch_instructions.py get -o patch_instructions-${ARCH}
    ```
