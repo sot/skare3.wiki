@@ -17,22 +17,22 @@ have not been assessed.
 - ~~`guide_stat_reports`~~: deprecate in favor of mica guide stats and stop job
 - ~~`gyro_bias`~~: legacy analysis
 - `jobwatch`: stop watching sybase tables
-- `kadi`: use sqlite version of timeline loads
+- ~~`kadi`~~: no longer uses timelines
 - `mica`: fair bit of work here, but hopefully the Ska.DBI fix will make this transparent
 - `mp_parse_db`: ??
 - `obc_bad_stat_warm_pix`: ??
 - `obsvis_fov`: ??
-- `perigee_health_plots`: use sqlite `observations` table
+- ~~`perigee_health_plots`~~: Updated to remove sybase https://github.com/sot/perigee_health_plots/pull/14
 - `periscope_drift_reports`
 - `periscope_tilt`
 - ~~`pftank2t_check`~~: not used or maintained
 - `pog_aspect`
 - `schedule_view`
 - `star_stat_db`: ??
-- `starcheck`: migrate to mica acq and guide stats.  Other deps?
+- ~~`starcheck`~~: migrated to mica acq and guide stats. 
 - ~~`state_of_aca`~~: legacy, leave as is
 - `telem_archive`: migrate to sqlite
-- `timelines`: drop output sybase files
+- `timelines`: don't care
 - `track_periscope`: ??
 - `validate_states`: drop checking sybase states
 
