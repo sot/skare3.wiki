@@ -9,7 +9,7 @@ or Mac laptops. Similar support for Windows is under consideration.
 1. [Configuration hints](#configuration-hints)
 1. [Testing Ska3](#testing-ska3)
 1. [Ska Data](#ska-data)
-1. [Installing Ska3 development environment](#installing-ska3-development-environment)
+1. [Installing and maintaining Ska3 development (masters) environment](#installing-and-maintaining-ska3-development-masters-environment)
 
 For discussion about motivation for Python 3, new features, and converting from Python 2.7 
 to Python 3, see:
