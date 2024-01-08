@@ -400,7 +400,7 @@ rsync -av --prune-empty-dirs --exclude='/*/*/*/' --include='*/' \
  kady:/data/mpcrit1/mplogs/2019/ $SKA/data/mpcrit1/mplogs/2019/
 ```
 
-## Installing Ska3 development environment
+## Installing and maintaining Ska3 development (masters) environment
 
 Users that want to work in an environment that contains the latest development version
 (the `master` branch) of all Ska3 packages can do so as follows. This takes advantage of a distribution channel 
