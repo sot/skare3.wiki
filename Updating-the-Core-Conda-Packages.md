@@ -35,7 +35,10 @@ If the update will include increasing the python version, then some ska3 package
    ```python
    from skare3_tools import github
    repo = github.Repository('sot/skare3')
-   repo.dispatch_event(event_type='conda-meta-yaml', client_payload={'version': '2021.1', 'skare3_branch': '2021.1'})
+   repo.dispatch_event(
+       event_type='conda-meta-yaml',
+       client_payload={'version': '2021.1', 'skare3_branch': '2021.1'}
+   )
    ```
 
    After/if the workflow succeeds, it produces three artifacts:
@@ -64,24 +67,25 @@ The following procedure produces `meta.yml` for ska3-core, ska3-flight and ska3-
 [combine-meta.sh](https://gist.github.com/javierggt/cc9d973f4efef7c85fcd1ad8bc61d137) gists):
 
 1. Create/review the ska3-core-latest, ska3-flight-latest, ska3-perl-latest packages. These packages list only explicit package dependencies we want in the environment, and to a great extent they need to be made by hand. No versions are specified in these packages.
-1. Repeat the following for each architecture in `["ubuntu", "macos", "windows"]`:
+1. Repeat the following for each architecture in `["ubuntu", "macos", "windows"]` (and remember to change the channel):
    ```
    ARCH=ubuntu
-   git clone https://github.com/sot/skare3.git -b 2024_0-branch
+   channel=speedy
+   git clone https://github.com/sot/skare3.git -b 2024.0-branch
    conda create -y -n 2024.0
    conda activate 2024.0
    echo "channels:
      - conda-forge
-     - https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/speedy
+     - https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/${channel}
    " > $CONDA_PREFIX/condarc
    conda env update -f skare3/pkg_defs/ska3-core-latest/base_environment.yml
    python ./skare3/pkg_defs/ska3-core-latest/install_from_scratch.py
    conda list --json > ska3-core-${ARCH}.json
-   python ./skare3/pkg_defs/ska3-flight-latest/install_from_scratch.py
+   python ./skare3/pkg_defs/ska3-flight-latest/install_from_scratch.py --ska-channel ${channel}
    conda list --json > ska3-flight-${ARCH}.json
    if [ "$ARCH" != "windows" ]
    then
-     conda install -y -c https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight ska3-perl-latest;
+     mamba install -y -c https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight ska3-perl-latest;
      conda list --json > ska3-perl-${ARCH}.json
    fi
    python ./skare3/patch_instructions.py get -o patch_instructions-${ARCH}
