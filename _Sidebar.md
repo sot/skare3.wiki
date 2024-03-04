@@ -4,8 +4,8 @@
 # For Maintainers
 * [[Non-FSDS package maintenance | Non-FSDS-Package-Maintenance ]]
 * [[Ska3 for maintainers  | Ska3-runtime-environment-for-maintainers]]
-* [[Ska3-prime testing | Ska3-prime-(2023.1-with-Python-3.10)-testing]]
-* [[Ska3-prime Promotion Plan | Ska3-prime-Promotion-Plan]]
+* [[Ska3-speedy testing | Ska3-prime-(2023.1-with-Python-3.10)-testing]]
+* [[Ska3-speedy Promotion Plan | Ska3-Speedy-Promotion-Plan]]
 * [[Updating ska3-core meta.yml | Updating-the-Core-Conda-Packages]]
 * [[Sybase dependencies in sot org repos | Sybase-dependencies-in-sot-org-repos]]
 * [[Setting up Windows ska3 (like FOT) for testing | Notes:-Setting-up-a-Windows-ska3-environment-like-the-FOT-matlab-environment]]
