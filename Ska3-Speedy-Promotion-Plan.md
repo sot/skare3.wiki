@@ -6,6 +6,8 @@
 1. Update chimchim engarchive server to run out of ska3/flight on chimchim?
 1. Fallback
 
+(Last year's promotion plan: [[ Shiny promotion plan| Shiny-promotion-plan]]
+
 # Promote conda channel from test to flight
 
 - [ ] Pause cron jobs that rsync conda channels (jgonzale and aca users)
