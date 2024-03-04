@@ -1,6 +1,6 @@
 ## Summary
 
-This document describes testing plans and results for the transition to 2024.1, with Python 3.11 and updates to most of the core packages such as NumPy and Astropy.
+This document describes testing plans and results for the transition to 2024.1, with Python 3.11 and updates to most of the core packages such as NumPy and Astropy. (Last year's testing: [[Ska3-prime testing | Ska3-prime-(2023.1-with-Python-3.10)-testing]])
 
 Because of the significant and sweeping changes in the core packages that comprise Ska3, teams that use Ska3 as part of flight operations are responsible for the following:
 - Performing an audit to identify critical tools or software that depend on Ska3
