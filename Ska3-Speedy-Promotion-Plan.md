@@ -38,6 +38,7 @@
    ```
    rsync ccosmos.cfa.harvard.edu:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/Miniconda3-py310_23.1.0-1-Linux-x86_64.sh .
    bash Miniconda3-py310_23.1.0-1-Linux-x86_64.sh -b -p /proj/sot/ska3/flight  
+   eval "$(/proj/sot/ska3/flight/bin/conda shell.bash hook)"
    ```
 - [ ] As SOT user, copy `condarc` from `/proj/sot/ska3/flight-2023.10`:
    ```
@@ -99,7 +100,7 @@
 - [ ] As aca user, install the ska3 packages into the root environment, confirming that ska3-flight 2023.1 is installed by default
 
    ```
-   setenv PATH /proj/sot/ska3/flight/bin:$PATH
+   # setenv PATH /proj/sot/ska3/flight/bin:$PATH
    conda install ska3-flight ska3-perl
    ```
 - [ ] As aca user, set up data and www links
