@@ -116,7 +116,8 @@ mkdir speedy
 ```
 Then from `ipython` 
 ```
-import pickle                                                                                                 
+import pickle
+import numpy as np                                                                                                 
 dat1 = pickle.load(open('/tmp/acis_taco/flight/MAR0424.pkl', 'rb'))                                         
 dat2 = pickle.load(open('/tmp/acis_taco/speedy/MAR0424.pkl', 'rb')) 
 np.all(dat1['illums'] == dat2['illums'])  # True
