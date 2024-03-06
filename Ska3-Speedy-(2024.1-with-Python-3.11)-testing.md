@@ -242,9 +242,9 @@ No extra tests. Regression and unit tests provide full coverage of package user 
 
 ### arc5gl
 
-#### Date:
+#### Date: Mar 6 2024
 
-- [ ] confirm cmdline works fine in test environment to fetch files
+- [x] confirm cmdline works fine in test environment to fetch files
 
 ### mica
 
