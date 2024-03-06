@@ -142,7 +142,7 @@ Prime test plan:
 
 ### arc
 
-#### Date:
+#### Date: Mar 6 2024
 
 Setup:
 ```
