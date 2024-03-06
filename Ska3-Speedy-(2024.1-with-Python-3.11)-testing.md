@@ -102,29 +102,29 @@ print(
 
 ### acis_taco
 
-#### Date:
+#### Date: 2024 Mar 6 - JC
 
-Reprocess MAR2023 (or other load?) with Ska3-flight and 2024.1:
+Reprocess current week (MAR0424.pkl) with Ska3-flight and 2024.1:
 ```
-cd ~/git/acis_taco
-mkdir tmp/acis_taco
-cd cd tmp/acis_taco
+cd /tmp
+mkdir acis_taco
+cd acis_taco
 mkdir flight
-mkdir prime
+mkdir speedy
 /proj/sot/ska3/flight/bin/skare /proj/sot/ska3/flight/share/acis_taco/make_esaview_data.py --nweeks=1 --data-root=flight
-/proj/sot/ska3/test/bin/skare /proj/sot/ska3/test/share/acis_taco/make_esaview_data.py --nweeks=1 --data-root=prime
+/proj/sot/ska3/test/bin/skare /proj/sot/ska3/test/share/acis_taco/make_esaview_data.py --nweeks=1 --data-root=speedy
 ```
 Then from `ipython` 
 ```
 import pickle                                                                                                 
-dat1 = pickle.load(open('tmp/acis_taco/flight/MAR2023.pkl', 'rb'))                                         
-dat2 = pickle.load(open('tmp/acis_taco/prime/MAR2023.pkl', 'rb')) 
+dat1 = pickle.load(open('/tmp/acis_taco/flight/MAR0424.pkl', 'rb'))                                         
+dat2 = pickle.load(open('/tmp/acis_taco/speedy/MAR0424.pkl', 'rb')) 
 np.all(dat1['illums'] == dat2['illums'])  # True
 np.all(dat1['times'] == dat2['times'])  # True
 ```
 
 #### Result:
-- [ ] OK
+- [x] OK
 
 ### aca_hi_bgd
 
@@ -142,7 +142,7 @@ Prime test plan:
 
 ### arc
 
-#### Date: Mar 6 2024
+#### Date: 2024 Mar 6 - JC
 
 Setup:
 ```
@@ -242,7 +242,7 @@ No extra tests. Regression and unit tests provide full coverage of package user 
 
 ### arc5gl
 
-#### Date: Mar 6 2024
+#### Date: 2024 Mar 6 - JC
 
 - [x] confirm cmdline works fine in test environment to fetch files
 
