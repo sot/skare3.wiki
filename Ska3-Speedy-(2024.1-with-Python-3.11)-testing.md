@@ -146,51 +146,52 @@ Prime test plan:
 
 Setup:
 ```
+# as aca user
+
 rm /proj/sot/ska3/test/data/arc3
-# Made a new /proj/sot/ska3/prime/data/arc3 directory
+# Make a new dir for speedy testing
 mkdir /proj/sot/ska3/test/data/arc3
 # Copied the /proj/sot/ska/data/arc3 contents into that directory
 rsync -aruvz /proj/sot/ska/data/arc3/* /proj/sot/ska3/test/data/arc3/
 
-mkdir -p /proj/sot/ska/www/ASPECT/arc3_prime_test/
-mkdir -p /proj/sot/ska3/test/www/ASPECT/
-ln -s /proj/sot/ska/www/ASPECT/arc3_prime_test/ /proj/sot/ska3/shiny/www/ASPECT/arc3
+rm /proj/sot/ska3/test/www/ASPECT/arc3
 
 cd ~/git/arc
-# as aca user
+git checkout 4.8.0
 source /proj/sot/ska3/test/bin/ska_envs.csh
+make -n install # check paths 
 make install
 ```
 
 Then ran the task pieces by hand to look for errors at the console:
 ```
-source /proj/sot/ska3/test/bin/ska_envs.sh
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_iFOT_events.pl
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_web_content.pl
-Warning: 500 Can't connect to space.umd.edu:443 (SSL connect attempt failed error:0A000126:SSL routines::unexpected eof while reading) for web data solar_wind (https://space.umd.edu/pm/)
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_web_content.pl
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_goes_x.py --h5=/proj/sot/ska3/test/data/arc3/GOES_X.h5
-Warning: Data gap or error in X-ray data.  Fetching 7-day JSON file
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_goes_x.py --h5=/proj/sot/ska3/test/data/arc3/GOES_X.h5
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/plot_goes_x.py --h5=/proj/sot/ska3/test/data/arc3/GOES_X.h5 --out=/proj/sot/ska3/test/www/ASPECT/arc3/goes_x.png
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_ace.py --h5=/proj/sot/ska3/test/data/arc3/ACE.h5
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_hrc.py --h5=/proj/sot/ska3/test/data/arc3/hrc_shield.h5 --data-dir=/proj/sot/ska3/test/data/arc3
-Warning: Data gap or error in GOES proton data.  Fetching 7-day JSON file
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/get_hrc.py --h5=/proj/sot/ska3/test/data/arc3/hrc_shield.h5 --data-dir=/proj/sot/ska3/test/data/arc3
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/plot_hrc.py --h5=/proj/sot/ska3/test/data/arc3/hrc_shield.h5 --out=/proj/sot/ska3/test/www/ASPECT/arc3/hrc_shield.png
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/make_timeline.py --data-dir=/proj/sot/ska3/test/data/arc3
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/make_timeline.py:36: MatplotlibDeprecationWarning: mplDeprecation was deprecated in Matplotlib 3.6 and will be removed two minor releases later. Use matplotlib.MatplotlibDeprecationWarning instead.
-  category=matplotlib.cbook.mplDeprecation
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/arc.pl 
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/arc.pl -config arc3:arc_ops
-jeanconn-fido> /proj/sot/ska3/test/share/arc3/arc_time_machine.pl 
+aca-fido> /proj/sot/ska3/test/share/arc3/get_iFOT_events.pl
+aca-fido> /proj/sot/ska3/test/share/arc3/get_web_content.pl
+aca-fido> /proj/sot/ska3/test/share/arc3/get_goes_x.py --h5=/proj/sot/ska3/test/data/arc3/GOES_X.h5
+aca-fido> /proj/sot/ska3/test/share/arc3/plot_goes_x.py --h5=/proj/sot/ska3/test/data/arc3/GOES_X.h5 --out=/proj/sot/ska3/test/www/ASPECT/arc3/goes_x.png
+aca-fido> /proj/sot/ska3/test/share/arc3/get_ace.py --h5=/proj/sot/ska3/test/data/arc3/ACE.h5
+WARNING: AstropyDeprecationWarning: "Reader" was deprecated in version 6.0 and will be removed in a future version. 
+        Use "format" instead. [__main__]
+aca-fido> /proj/sot/ska3/test/share/arc3/get_hrc.py --h5=/proj/sot/ska3/test/data/arc3/hrc_shield.h5 --data-dir=/proj/sot/ska3/test/data/arc3
+aca-fido> /proj/sot/ska3/test/share/arc3/plot_hrc.py --h5=/proj/sot/ska3/test/data/arc3/hrc_shield.h5 --out=/proj/sot/ska3/test/www/ASPECT/arc3/hrc_shield.png
+aca-fido> /proj/sot/ska3/test/share/arc3/make_timeline.py --data-dir=/proj/sot/ska3/test/data/arc3
+
+aca-fido> /proj/sot/ska3/test/share/arc3/arc.pl 
+aca-fido> /proj/sot/ska3/test/share/arc3/arc.pl -config arc3:arc_ops
+aca-fido> /proj/sot/ska3/test/share/arc3/arc_time_machine.pl 
+
+
+mkdir /proj/sot/ska/www/ASPECT/arc3_speedy_test/
+cp -Ruva /proj/sot/ska3/test/www/ASPECT/arc3/* /proj/sot/ska/www/ASPECT/arc3_speedy_test/
 ```
 
 
-Examined output at https://cxc.cfa.harvard.edu/mta/ASPECT/arc3_prime_test/ and checked:
- * [ ] HTML has right dates
- * [ ] snapshot content appears correct
- * [ ] plots match flight bye eye (the GOES data got a little stale when I ran a few parts of the test additional times)
+Examined output at https://cxc.cfa.harvard.edu/mta/ASPECT/arc3_speedy_test/ and checked:
+ * [x] HTML has right dates
+ * [x] snapshot content appears correct
+ * [x] plots match flight bye eye
+
+I note the DeprecationWarning on get_ace that should probably get fixed but is not a lien. 
 
 
 ### attitude_error_mon
