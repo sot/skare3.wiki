@@ -36,8 +36,7 @@
    ```
 - [ ] As SOT user on chimchim or cheru, install a clean Miniconda into ska3/flight 
    ```
-   rsync ccosmos.cfa.harvard.edu:/proj/sot/ska/www/ASPECT_ICXC/ska3-conda/Miniconda3-py310_23.1.0-1-Linux-x86_64.sh .
-   bash Miniconda3-py310_23.1.0-1-Linux-x86_64.sh -b -p /proj/sot/ska3/flight  
+   bash Miniconda3-py311_24.1.2-0-Linux-x86_64.sh -b -p /proj/sot/ska3/flight  
    eval "$(/proj/sot/ska3/flight/bin/conda shell.bash hook)"
    ```
 - [ ] As SOT user, copy `condarc` from `/proj/sot/ska3/flight-2023.10`:
