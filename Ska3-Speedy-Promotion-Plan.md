@@ -46,7 +46,8 @@
    ```
 - [ ] As SOT user, install the ska3 packages into the root environment, confirming that ska3-flight 2023.1 is installed by default
    ```
-   setenv PATH /proj/sot/ska3/flight/bin:$PATH
+   #setenv PATH /proj/sot/ska3/flight/bin:$PATH
+   eval "$(/proj/sot/ska3/flight/bin/conda shell.bash hook)"
    conda install ska3-flight ska3-perl
    ```
 - [ ] As SOT user, set up data link
@@ -101,6 +102,7 @@
 
    ```
    # setenv PATH /proj/sot/ska3/flight/bin:$PATH
+   eval "$(/proj/sot/ska3/flight/bin/conda shell.bash hook)"
    conda install ska3-flight ska3-perl
    ```
 - [ ] As aca user, set up data and www links
@@ -121,14 +123,15 @@
 cd ~/git/ska_testr
 run_testr
 ```
-- As aca user, update from non-fsds environment file
+- As aca user, update from non-fsds environment file:
+   ```
+   eval "$(/proj/sot/ska3/test/bin/conda shell.bash hook)"
+   cd ~/git/skare3
+   conda env update -f environment-non-fsds.yml 
+   ```
 - As aca user, manually install ska3 packages that are installed via Makefile:
 
-   - [ ] arc: 4.7.2
-   - [ ] attitude_error_mon: 0.1.0
-   - [ ] jobwatch: 0.10.1
-   - [ ] twiki-wg: 0.2.0
-   - [ ] fss_check: 0.2.1
+   - [ ] arc: 4.8.0
    - [ ] obc_rate_noise_plots: 0.1.0
 
    In each case get into the git repository, check out the indicated release, and
