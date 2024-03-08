@@ -56,24 +56,23 @@ Is MTA still using a private version of SKA?
 
 Run with 
 ```
-c3po-v$ cd ~/git/acdc
-c3po-v$ mkdir -p regress_prime/VC2
+c3po-v$ cd /tmp
+c3po-v$ mkdir -p acdc/regress_speedy/VC2
 # Get enough data to make the last two reports
-c3po-v$ cp /dsops/GOT/input/2023*VC2* regress_prime/VC2
-c3po-v$ cp /dsops/GOT/input/2022_3*VC2* regress_prime/VC2
-c3po-v$ python -m acdc.process_vc2_to_l0 --vc2-root=regress_prime/VC2 --data-root=regress_prime
-c3po-v$ python -m acdc.process_l0_to_quads --data-root=regress_shiny --start 2022:339
-# I then edited regress_prime/vc2_index.dat to exclude early srdcs and ones before safe mode
-# recovery as excluded.  The intent just to get 10 that line up with what was processed in flight
-c3po-v$ python -m acdc.process_quads_to_cals --data-root=regress_prime
-c3po-v$ python -m acdc.make_reports --data-root=regress_prime
+c3po-v$ cp /dsops/GOT/input/2024*VC2* acdc/regress_speedy/VC2
+c3po-v$ cp /dsops/GOT/input/2023*VC2* acdc/regress_speedy/VC2
+c3po-v$ acdc_process_vc2_to_l0 --vc2-root=acdc/regress_speedy/VC2 --data-root=acdc/regress_speedy
+c3po-v$ acdc_process_l0_to_quads --data-root=acdc/regress_speedy --start 2023:346
+
+c3po-v$ acdc_process_quads_to_cals --data-root=acdc/regress_speedy
+c3po-v$ acdc_make_reports --data-root=acdc/regress_speedy
 ```
 
 Checks:
 
 - [ ] All processing runs successfully with reasonable outputs
 - [ ] Output report for 2023:023 cal looks reasonable
-- [ ] Output calibration image is consistent with flight (with note)
+- [ ] Output calibration image is consistent with flight 
 
 #### Note on comparing outputs:
 
