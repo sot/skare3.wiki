@@ -137,19 +137,6 @@ np.all(dat1['times'] == dat2['times'])  # True
 #### Result:
 - [x] OK
 
-### aca_hi_bgd
-
-#### Date:
-
-Prime test plan:
- * [ ] Run aca_hi_bgd_update "live" into the real data/web area with shiny test environment
- * [ ] Confirm no errors from the script
- * [ ] Confirm output main page at https://cxc.cfa.harvard.edu/mta/ASPECT/aca_hi_bgd_mon/ has expected formatting
- * [ ] Confirm a generation of a new report matches style and content of previous reports
-    * [ ] Obsid  made with prime: https://cxc.cfa.harvard.edu/mta/ASPECT/aca_hi_bgd_mon/events/obs_65524/index.html
- * [ ] Confirm email notification on new event works (65524, 27689)
-
-#### Comments:
 
 ### arc
 
@@ -205,36 +192,6 @@ Examined output at https://cxc.cfa.harvard.edu/mta/ASPECT/arc3_speedy_test/ and 
 I note the DeprecationWarning on get_ace that should probably get fixed but is not a lien. 
 
 
-### attitude_error_mon
-
-#### Date:
-
-On-the-side testing:
-
-```
-# remove symlink
-rm /proj/sot/ska3/test/data/attitude_error_mon
-# make test directory
-mkdir /proj/sot/ska3/test/data/attitude_error_mon
-# seed with flight data
-cp -Ruva /proj/sot/ska/data/attitude_error_mon/* /proj/sot/ska3/test/data/attitude_error_mon
-```
-Install and test as aca user
-```
-aca-fido% source /proj/sot/ska3/test/bin/ska_envs.csh
-aca-fido% cd ~/git/attitude_error_mon
-aca-fido% make install
-aca-fido% python /proj/sot/ska3/test/share/attitude_error_mon/att_err_mon.py --outdir ${SKA}/www/ASPECT/attitude_error_mon --datadir ${SKA}/data/attitude_error_mon
-aca-fido% mkdir /proj/sot/ska/www/ASPECT/attitude_error_mon_prime
-aca-fido% rsync -aruvz /proj/sot/ska3/test/www/ASPECT/attitude_error_mon/* /proj/sot/ska/www/ASPECT/attitude_error_mon_prime/
-
-```
-Test at command line for no errors
-
-Works to make reasonable output:
-* [ ] script runs without error
-* [ ] plots are reasonable at [cxc.harvard.when](https://cxc.cfa.harvard.edu/mta/ASPECT/attitude_error_mon_prime/) compared to current "flight" plots
-
 ### cheta
 
 #### Date:
@@ -243,9 +200,6 @@ Works to make reasonable output:
 
 Regression and unit tests provide full coverage of package user functionality and daily cron updates.
 
-### fss_check3 
-
-?
 
 ### kadi
 
@@ -261,10 +215,6 @@ No extra tests. Regression and unit tests provide full coverage of package user 
 
 No extra tests. Regression and unit tests provide full coverage of package user functionality and daily cron updates.
 
-### perigee_health_plots
-
-not tested.  Can be updated quickly if issues pop up.
-
 
 ### skawatch3
 
@@ -276,6 +226,4 @@ not tested.  Can be updated quickly if issues pop up.
 
 tests in the repository appear out-of-date, and some fail (and fail the same ways in ska3/flight).
 
-### twiki-wg
 
-* Not critical, forward and fix.
