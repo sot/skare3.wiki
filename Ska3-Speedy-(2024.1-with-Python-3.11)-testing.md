@@ -52,13 +52,13 @@ Is MTA still using a private version of SKA?
 
 ### acdc
 
-#### Date:
+#### Date: 2024 Mar 7 - JC
 
 Run with 
 ```
 c3po-v$ cd /tmp
 c3po-v$ mkdir -p acdc/regress_speedy/VC2
-# Get enough data to make the last two reports
+# Get enough data to make the last report
 c3po-v$ cp /dsops/GOT/input/2024*VC2* acdc/regress_speedy/VC2
 c3po-v$ cp /dsops/GOT/input/2023*VC2* acdc/regress_speedy/VC2
 c3po-v$ acdc_process_vc2_to_l0 --vc2-root=acdc/regress_speedy/VC2 --data-root=acdc/regress_speedy
@@ -76,8 +76,8 @@ rm -R acdc/regress_speedy/2024/
 
 Checks:
 
-- [ ] All processing runs successfully with reasonable outputs
-- [ ] Output report for 2023:023 cal looks reasonable
+- [x] All processing runs successfully with reasonable outputs
+- [x] Output report for 2024:037 cal looks reasonable - https://icxc.cfa.harvard.edu/aspect/test_review_outputs/acdc-speedy/acdc/regress_speedy/cals/flight/2024/037/report_2024_037_00_48_37/
 - [ ] Output calibration image is consistent with flight 
 
 #### Note on comparing outputs:
@@ -87,22 +87,27 @@ This is likely because flight processing is done soon after the cal and can be u
 available MAUDE telemetry from realtime. This will generate differences in temperatures and
 mask values because the temperatures are not available during the VC2 readout interval.
 
+I'm not actually sure about the mask values with differences up to 2 values, but these appear benign.
+
 #### Diffs:
 
-For the 2023:023 cal the diffs are:
-- Mean:
-- Stddev:
-- Max:
-```python
-dat1 = fits.open("023/cal_2023_023_08_42_45.fits.gz")[0].data
-dat2 = fits.open("023/flight_report/023/cal_2023_023_08_42_45.fits.gz")[0].data
-diff = dat1 - dat2
-argmax = np.argmax(np.abs(diff)).flatten()[0]
-print(
-    f"Mean diff: {np.mean(diff)}",
-    f"Diff std dev: {np.std(diff)}",
-    f"Max diff: {np.max(np.abs(diff))} ({dat1.ravel()[argmax]}, {dat2.ravel()[argmax]})",
-)
+For the 2024:037 cal the diffs are:
+```
+
+In [1]: from astropy.io import fits
+In [2]: dat1 = fits.open('/proj/sot/ska/data/acdc/cals/flight/2024/037/cal_2024_037_00_48_37.fits.gz')[0].data
+In [5]: dat2 = fits.open('/proj/sot/ska/www/ASPECT_ICXC/test_review_outputs/acdc-speedy/acdc/regress_speedy/cals/flight/202
+   ...: 4/037/cal_2024_037_00_48_37.fits.gz')[0].data
+In [6]: diff = dat1 - dat2
+In [8]: import numpy as np
+In [9]: argmax = np.argmax(np.abs(diff)).flatten()[0]
+
+In [10]: print(
+    ...:     f"Mean diff: {np.mean(diff)}",
+    ...:     f"Diff std dev: {np.std(diff)}",
+    ...:     f"Max diff: {np.max(np.abs(diff))} ({dat1.ravel()[argmax]}, {dat2.ravel()[argmax]})",
+    ...: )
+Mean diff: 0.006854452658444643 Diff std dev: 0.17772634327411652 Max diff: 20.413330078125 (513.530029296875, 493.11669921875)
 ```
 
 ### acis_taco
