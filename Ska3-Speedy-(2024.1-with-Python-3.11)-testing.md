@@ -63,9 +63,15 @@ c3po-v$ cp /dsops/GOT/input/2024*VC2* acdc/regress_speedy/VC2
 c3po-v$ cp /dsops/GOT/input/2023*VC2* acdc/regress_speedy/VC2
 c3po-v$ acdc_process_vc2_to_l0 --vc2-root=acdc/regress_speedy/VC2 --data-root=acdc/regress_speedy
 c3po-v$ acdc_process_l0_to_quads --data-root=acdc/regress_speedy --start 2023:346
-
+# Edit vc2_index.dat to just have entries after 2023:346
 c3po-v$ acdc_process_quads_to_cals --data-root=acdc/regress_speedy
 c3po-v$ acdc_make_reports --data-root=acdc/regress_speedy
+mkdir /proj/sot/ska/www/ASPECT_ICXC/test_review_outputs/acdc-speedy
+cp -Ruva acdc /proj/sot/ska/www/ASPECT_ICXC/test_review_outputs/acdc-speedy
+cd /proj/sot/ska/www/ASPECT_ICXC/test_review_outputs/acdc-speedy
+rm -R acdc/regress_speedy/VC2
+rm -R acdc/regress_speedy/2023/
+rm -R acdc/regress_speedy/2024/
 ```
 
 Checks:
