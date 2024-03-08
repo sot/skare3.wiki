@@ -78,7 +78,7 @@ Checks:
 
 - [x] All processing runs successfully with reasonable outputs
 - [x] Output report for 2024:037 cal looks reasonable - https://icxc.cfa.harvard.edu/aspect/test_review_outputs/acdc-speedy/acdc/regress_speedy/cals/flight/2024/037/report_2024_037_00_48_37/
-- [ ] Output calibration image is consistent with flight 
+- [x] Output calibration image is consistent with flight 
 
 #### Note on comparing outputs:
 
