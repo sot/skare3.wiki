@@ -22,6 +22,7 @@
    source /proj/sot/ska3/flight/bin/ska_envs.[c]sh
    conda index flight
    skare3-promote ...
+   conda index -p /proj/sot/ska/www/ASPECT/ska3-conda/test/patch_instructions.tar.bz2 flight
    ```
    at this point it is possible that some packages need to be copied by hand from `flight-prime` into `flight`.
 
