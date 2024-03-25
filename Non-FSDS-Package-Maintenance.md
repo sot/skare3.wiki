@@ -24,6 +24,7 @@ but not directly controlled by FSDS.
 | kalman_watch | ACA, PCAD |
 | perigee_health_plots | ACA, PCAD |
 | schedule_view3 | ACA | 
+| skare3_tools | ACA |
 | ska_report_ranges | ACA |
 | ska_trend.wrong_box_anom | ACA, PCAD | 
 | vv_trending | ACA |
