@@ -315,13 +315,19 @@ The build workflow can be triggered directly using the Github API. One way to do
 ```python
 from skare3_tools import github
 r = github.Repository('sot/skare3')
+
 r.dispatch_event(
     event_type='build-package',
     client_payload={
-        'package': 'sot/xija',
-        'tag': '4.29.1',
-        'arch': True,           # this is not a noarch package
-        'upload': True,         # upload to Ska3 conda repo
+        "package": "obc_rate_noise_plots",        # This can be a package name or a repository
+        "tag": "package",                         # This can be a branch or tag.
+        "arch": False,                            # Optional. Default is False.
+        "upload": True,                           # Optional. Default is False.
+        "skare3_branch": "obc_rate_noise_plots",  # Optional. Default is master.
+        # "python_version": "3.11",                 # Optional. Default as shown.
+        # "numpy_version": "1.26.2",                # Optional. Default as shown.
+        # "channel_in": "flight",                   # Optional. Default as shown.
+        # "channel_out": "test",                    # Optional. Default as shown.
     }
 )
 ```
