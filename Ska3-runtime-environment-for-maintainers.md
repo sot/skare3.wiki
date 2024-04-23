@@ -321,7 +321,7 @@ r.dispatch_event(
     client_payload={
         "package": "obc_rate_noise_plots",        # This can be a package name or a repository
         "tag": "package",                         # This can be a branch or tag.
-        "arch": False,                            # Optional. Default is False.
+        "arch": True,                            # Optional. Default is False.
         "upload": True,                           # Optional. Default is False.
         "skare3_branch": "obc_rate_noise_plots",  # Optional. Default is master.
         # "python_version": "3.11",                 # Optional. Default as shown.
