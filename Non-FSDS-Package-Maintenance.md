@@ -22,6 +22,7 @@ but not directly controlled by FSDS.
 | fss_check | ACA, PCAD |
 | jobwatch | ACA |
 | kalman_watch | ACA, PCAD |
+| obc_rate_noise_plots | ACA, PCAD |
 | perigee_health_plots | ACA, PCAD |
 | schedule_view3 | ACA | 
 | skare3_tools | ACA |
