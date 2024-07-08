@@ -1,3 +1,39 @@
+# Linting and formatting with ruff for Ska3
+
+1. [Maintenance for ruff updates](#Maintenance-for-ruff-updates)
+2. [Initial setup for a repo](#Initial-setup-for-a-repo)
+
+## Maintenance for ruff updates
+
+If you have already set up a repo but find CI or pre-commit are failing now, it may mean that `ruff`
+has been updated to include new/changed rules. There are four distinct versions of `ruff` in use:
+- **GitHub workflows CI**: latest stable release.
+- **VS code**: latest stable release (assuming you keep your extensions up to date)
+- **pre-commit**: version specified in `.pre-commit-config.yaml`
+- **Ska3 installed** (used in command-line checks): version installed in Ska3 (old by default)
+
+You can update for these changes as follows.
+
+First, install the latest `ruff` in your Ska3 environment. It is safe to do this in a non-production
+flight environment because `ruff` has no other dependencies and is not a dependency of any Ska3 packages for operations:
+```
+pip install --upgrade ruff
+```
+
+Second, update your pre-commit:
+```
+pre-commit autoupdate
+```
+
+Third, run the format and lint checks and then fix things:
+```
+ruff format [--check] .
+ruff check .
+# Update code and/or ruff.toml as needed
+```
+
+## Initial setup for a repo
+
 This includes the steps to add or modify configuration files to use `ruff` for code formatting and linting.
 
 ### skare3 repo
@@ -60,9 +96,9 @@ ruff does not. Examples include things like `"part one of string" "part two of s
 black --preview --extend-exclude=docs .
 ```
 
-Now format with ruff:
+Now format with ruff (optionally only checking formatting instead of changing files):
 ```
-ruff format .
+ruff format [--check] .
 ```
 After you have reviewed the changes and are satisified then commit:
 ```
@@ -72,6 +108,6 @@ git commit --no-verify -am "Format with ruff"
 ### Check code linting
 This step requires a little thinking and experience. The starting point is:
 ```
-ruff .
+ruff check .
 ```
 You will typically see lots of warnings. Some of them need to be fixed, some should be fixed and some should be ignored.
