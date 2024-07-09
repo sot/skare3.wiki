@@ -84,6 +84,12 @@ git rm .github/workflows/flake8.yml
 ```
 cp ~/git/skare3/templates/.pre-commit-config.yaml ./
 git add .pre-commit-config.yaml
+pre-commit install
+```
+If the `pre-commit` executable is not available and you are using a 
+non-production Ska3 environment, you can install `pre-commit` with:
+```
+pip install pre-commit
 ```
 
 ### Commit all the configuration file updates
@@ -92,19 +98,20 @@ git commit --no-verify -am "Update for linting and formatting with ruff"
 ```
 
 ### Update the code format
-This step is not strictly required but as of 2023-Nov this will fix a few things that
-ruff does not. Examples include things like `"part one of string" "part two of string"` and unnecessary parentheses.
-```
-black --preview --extend-exclude=docs .
-```
 
-Now format with ruff (optionally only checking formatting instead of changing files):
+Now format with ruff, first making changes *except* for converting single quotes to double quotes:
 ```
-ruff format [--check] .
+ruff format --config 'format.quote-style = "preserve"'
 ```
-After you have reviewed the changes and are satisified then commit:
+Now check that the changes are OK. For the most part these automated changes will always preserve
+the code logic exactly but it is a good idea to review before committing:
 ```
-git commit --no-verify -am "Format with ruff"
+git commit --no-verify -am "Format with ruff (no quote changes)"
+```
+Now run `ruff` again to change any single quotes to double, and commit:
+```
+ruff format
+git commit --no-verify -am "Format with ruff (only quote changes)"
 ```
 
 ### Check code linting
