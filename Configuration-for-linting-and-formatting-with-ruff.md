@@ -86,6 +86,7 @@ cp ~/git/skare3/templates/.pre-commit-config.yaml ./
 git add .pre-commit-config.yaml
 pre-commit install
 pre-commit autoupdate
+git add .pre-commit-config.yaml
 ```
 If the `pre-commit` executable is not available and you are using a 
 non-production Ska3 environment, you can install `pre-commit` with:
