@@ -55,10 +55,12 @@ Most commonly that means deleting the entire file.
 # If ONLY black, isort, ruff, pyright configs exist, otherwise edit it.
 git rm pyproject.toml
 ```
-### ruff.toml
+### ruff.toml and ruff-base.toml
+These files define the ruff configuration for the repo. In general you should only modify `ruff.toml`; the `ruff-base.toml` file is intended as a configuration base that applies for all of Ska3.
 ```
 cp ~/git/skare3/templates/ruff.toml ./
-git add ruff.toml
+cp ~/git/skare3/templates/ruff-base.toml ./
+git add ruff-base.toml ruff.toml
 ```
 
 ### pyrightconfig.json
@@ -111,3 +113,5 @@ This step requires a little thinking and experience. The starting point is:
 ruff check .
 ```
 You will typically see lots of warnings. Some of them need to be fixed, some should be fixed and some should be ignored.
+
+Any global changes to the default rules should be captured in the `ruff.toml` file.
