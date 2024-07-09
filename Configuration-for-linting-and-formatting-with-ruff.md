@@ -94,7 +94,7 @@ pip install pre-commit
 
 ### Commit all the configuration file updates
 ```
-git commit --no-verify -am "Update for linting and formatting with ruff"
+git commit --no-verify -m "Update for linting and formatting with ruff"
 ```
 
 ### Update the code format
