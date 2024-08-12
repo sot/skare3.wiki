@@ -209,6 +209,11 @@ All this should be done as the `aca`/`SOT` user as in the last section.
   ```
   For the test environment, it will also include the `test` channel. 
   This setup should also work on GRETA as long as icxc is accessible.
+  A way to create this conda rc:
+  ```
+  conda config --env --add channels https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
+  conda config --env --remove channels defaults
+  ```
 - Install ska3-flight (and optionally ska3-perl):
 
   ```
