@@ -30,6 +30,7 @@ See the test outputs are shown in:
 - [ ] Load review tools pass all tests (unit/regression)
 - [ ] sparkles/proseco pass all unit tests.
 - [ ] starcheck - ran full regression test set with /proj/sot/ska3/test with starcheck version 14.0.2 (in test and release).
+- [ ] Do a functional test to confirm that interactive plotting works from ipython on OSX (arm64, x64) and Linux.
 
 
 ### FOT Mission Planning
