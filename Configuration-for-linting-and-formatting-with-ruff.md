@@ -63,14 +63,6 @@ cp ~/git/skare3/templates/ruff-base.toml ./
 git add ruff-base.toml ruff.toml
 ```
 
-### pyrightconfig.json
-This has a configuration setting to prevent VS code `pyright` from running on Notebooks where it
-tends to produce many false warnings.
-```
-cp ~/git/skare3/templates/pyrightconfig.json ./
-git add pyrightconfig.json
-```
-
 ### Python formatting and linting CI actions
 ```
 mkdir -p .github/workflows
