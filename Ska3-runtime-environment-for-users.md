@@ -411,14 +411,15 @@ named `masters` that has the latest conda build for the master branch of all Ska
 The command below will select packages from `masters` where the version is greater than
 the release version.
 
+#### Mac / linux (note: ska3-perl-latest is optional)
 ```
-# Mac / linux (note: ska3-perl-latest is optional)
 conda create -n ska3-dev --override-channels \
   -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters \
   -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight \
   ska3-core-latest ska3-flight-latest ska3-perl-latest
-
-# Windows
+```
+#### Windows
+```
 conda create -n ska3-dev --override-channels `
   -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters `
   -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight `
@@ -458,8 +459,8 @@ dev version.
 ### Updating all packages to the latest masters
 
 You can update to the latest version in the master branch for all Ska3 packages
-with the following:
-
+with the following.
+#### Mac/linux
 ```
 mamba update ska3-flight-latest  \
       --all \
@@ -467,5 +468,15 @@ mamba update ska3-flight-latest  \
       --override-channels \
       -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters \
       -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/test \
+      -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
+```
+#### Windows
+```
+mamba update ska3-flight-latest  `
+      --all `
+      --strict-channel-priority `
+      --override-channels `
+      -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters `
+      -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/test `
       -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
 ```
