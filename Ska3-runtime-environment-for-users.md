@@ -461,13 +461,11 @@ You can update to the latest version in the master branch for all Ska3 packages
 with the following:
 
 ```
-# Mac / linux
-mamba update --update-deps --override-channels \
-  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters \
-  ska3-flight-latest
-
-# Windows
-conda create -n ska3-dev --override-channels `
-  -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters `
-  ska3-flight-latest
+mamba update ska3-flight-latest  \
+      --all \
+      --strict-channel-priority \
+      --override-channels \
+      -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters \
+      -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/test \
+      -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
 ```
