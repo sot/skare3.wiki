@@ -259,9 +259,9 @@ eval "$(/proj/sot/ska3/matlab/trunk/bin/conda shell.bash hook)"
 Create `/proj/sot/ska3/matlab/trunk/condarc` with the following content:
 ```
 channels:
-  - https://ska:ska-cxc-20y@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/masters
-  - https://ska:ska-cxc-20y@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight
-  - https://ska:ska-cxc-20y@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/test
+  - https://ska:<password>@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/masters
+  - https://ska:<password>@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight
+  - https://ska:<password>@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/test
 ```
 
 Install:
