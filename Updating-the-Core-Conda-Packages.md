@@ -119,7 +119,14 @@ The following procedure produces `meta.yml` for ska3-core, ska3-flight and ska3-
      --subtract-env osx=json/ska3-flight-macos.json \
      --build "skip: True  # [win]"
    ```
-
+1. Combine the patches
+   ```
+   ./skare3/conda_fetch.py --merge-patches --no-zip json/patch_instructions-* \
+      -o patch_instructions/noarch
+   cp -fr json/patch_instructions-*/linux-64 patch_instructions/
+   cp -fr json/patch_instructions-*/osx-arm64 patch_instructions/
+   cp -fr json/patch_instructions-*/win-64 patch_instructions/
+   ```
 ## Incremental changes
 
 There is a [Github workflow](https://github.com/sot/skare3/blob/master/.github/workflows/conda_meta_incremental.yml) to do (part of this) this in the three standard platforms. In the following example, we trigger the workflow which installs ska3-core 2021.4, updates jpeg package to version 9c, and creates artifacts with conda packages (no yaml files yet):
