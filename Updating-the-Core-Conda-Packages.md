@@ -70,14 +70,14 @@ The following procedure produces `meta.yml` for ska3-core, ska3-flight and ska3-
 1. Repeat the following for each architecture in `["ubuntu", "macos", "windows"]` (and remember to change the channel):
    ```
    ARCH=ubuntu
-   channel=speedy
-   git clone https://github.com/sot/skare3.git -b 2024.0-branch
-   conda create -y -n 2024.0
-   conda activate 2024.0
-   echo "channels:
-     - conda-forge
-     - https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/${channel}
-   " > $CONDA_PREFIX/condarc
+   channel=twelve
+   git clone https://github.com/sot/skare3.git -b 2025.0-branch
+   conda create -y -n 2025.0
+   conda activate 2025.0
+   conda config --add channels conda-forge
+   conda config --add channels https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/${channel}
+   conda config --remove channels defaults
+   conda config --show-sources
    conda env update -f skare3/pkg_defs/ska3-core-latest/base_environment.yml
    python ./skare3/pkg_defs/ska3-core-latest/install_from_scratch.py
    conda list --json > ska3-core-${ARCH}.json
@@ -85,10 +85,10 @@ The following procedure produces `meta.yml` for ska3-core, ska3-flight and ska3-
    conda list --json > ska3-flight-${ARCH}.json
    if [ "$ARCH" != "windows" ]
    then
-     mamba install -y -c https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight ska3-perl-latest;
+     mamba install -y -c conda-forge -c https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/${channel} ska3-perl-latest;
      conda list --json > ska3-perl-${ARCH}.json
    fi
-   python ./conda_fetch.py --no-packages -o patch_instructions-${ARCH}
+   python ./conda_fetch.py --no-zip --no-packages -o json/patch_instructions-${ARCH}
    ```
 1. Combine these into `meta.yml` files for `ska3-[core/flight/perl]`. Roughly speaking:
    - ska3-flight includes all Ska packages installed by ska3-flight-latest,
