@@ -74,8 +74,8 @@ The following procedure produces `meta.yml` for ska3-core, ska3-flight and ska3-
    git clone https://github.com/sot/skare3.git -b 2025.0-branch
    conda create -y -n 2025.0
    conda activate 2025.0
-   conda config --env --add channels conda-forge
    conda config --env --add channels https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/${channel}
+   conda config --env --add channels conda-forge
    conda config --env --remove channels defaults
    conda config --show-sources
    conda env update -f skare3/pkg_defs/ska3-core-latest/base_environment.yml
