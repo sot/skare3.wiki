@@ -88,7 +88,7 @@ The following procedure produces `meta.yml` for ska3-core, ska3-flight and ska3-
      mamba install -y -c conda-forge -c https://ska:${CONDA_PASSWORD}@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/${channel} ska3-perl-latest;
      conda list --json > ska3-perl-${ARCH}.json
    fi
-   python ./conda_fetch.py --no-zip --no-packages -o json/patch_instructions-${ARCH}
+   python ./skare3/conda_fetch.py --no-zip --no-packages -o json/patch_instructions-${ARCH}
    ```
 1. Combine these into `meta.yml` files for `ska3-[core/flight/perl]`. Roughly speaking:
    - ska3-flight includes all Ska packages installed by ska3-flight-latest,
