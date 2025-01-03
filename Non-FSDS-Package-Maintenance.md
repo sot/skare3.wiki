@@ -63,6 +63,8 @@ but not directly controlled by FSDS.
 
 ### Post-install
 
+* Close any skare3 issues for the installed packages with comments indicating the packages have been installed via non-fsds process.
+
 As with any package update, review if post-install actions are needed, including:
 
 * Review Ska cron jobs and see if the job specification is still appropriate
