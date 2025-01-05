@@ -58,6 +58,12 @@ git rm pyproject.toml
 ### ruff.toml and ruff-base.toml
 These files define the ruff configuration for the repo. In general you should only modify `ruff.toml`; the `ruff-base.toml` file is intended as a configuration base that applies for all of Ska3.
 ```
+cd ~/git/skare3
+git switch master
+git pull
+cd -
+```
+```
 cp ~/git/skare3/templates/ruff.toml ./
 cp ~/git/skare3/templates/ruff-base.toml ./
 git add ruff-base.toml ruff.toml
