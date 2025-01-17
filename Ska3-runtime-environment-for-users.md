@@ -192,14 +192,13 @@ class MyMagics(Magics):
     def impska(self, line):
         ip.ex('import cheta.fetch_eng as fetch')
         ip.ex('from cheta import fetch_sci')
-        ip.ex('from Chandra.Time import DateTime')
         ip.ex('from cxotime import CxoTime')
-        ip.ex('from Ska.Matplotlib import plot_cxctime, cxctime2plotdate')
+        ip.ex('from ska_matplotlib import plot_cxctime, cxctime2plotdate')
         ip.ex('from kadi import events')
         ip.ex('from astropy.table import Table')
         ip.ex('import numpy as np')
         ip.ex('import matplotlib.pyplot as plt')
-        ip.ex('from Ska.tdb import msids as TDB')
+        ip.ex('import ska_tdb')
         ip.ex('import kadi')
         ip.ex('import cxotime')
         ip.ex('print(f"cheta version={fetch.__version__}")')
@@ -233,11 +232,10 @@ As a quick smoke test that things are working, confirm that the following works 
 ```
 ipython --matplotlib
 >>> import matplotlib.pyplot as plt
->>> from Chandra.Time import DateTime
->>> import ska_path
+>>> from cxotime import CxoTime
 >>>
 >>> plt.plot([1, 2])
->>> DateTime(100).date
+>>> CxoTime(100).date
 '1998:001:00:00:36.816'
 ```
 
