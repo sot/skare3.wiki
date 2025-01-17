@@ -20,6 +20,8 @@ source /proj/sot/ska3/flight/bin/ska_envs.csh
 ```
 It is highly recommended that you [create a `ska3` alias](#Linux-alias-for-production-Ska3) to also update your prompt to indicate that Ska3 is active.
 
+You can quickly check that things are working in the [Testing Ska3](#testing-ska3) section.
+
 ## Maintaining standalone Ska3 runtime environment
 
 If you have a Ska3 runtime environment already installed, 
