@@ -4,19 +4,23 @@ associated applications. The installation and update of these packages is done u
 package manager](https://conda.io/docs/). This allows simple installation on linux machines
 or Mac laptops. Similar support for Windows is under consideration.
 
-1. [Maintaining Ska3 runtime environment](#maintaining-ska3-runtime-environment)
-1. [Installing Ska3 runtime environment](#installing-ska3-runtime-environment)
+1. [Quickstart: using Ska3 on HEAD or GRETA linux](#quickstart-using-ska3-on-head-or-greta-linux)
+1. [Maintaining standalone Ska3 runtime environment](#maintaining-standalone-ska3-runtime-environment)
+1. [Installing standalone Ska3 runtime environment](#installing-standalone-ska3-runtime-environment)
 1. [Configuration hints](#configuration-hints)
 1. [Testing Ska3](#testing-ska3)
 1. [Ska Data](#ska-data)
 1. [Installing and maintaining Ska3 development (masters) environment](#installing-and-maintaining-ska3-development-masters-environment)
 
-For discussion about motivation for Python 3, new features, and converting from Python 2.7 
-to Python 3, see:
-- [Ska with Python3 TWiki](https://occweb.cfa.harvard.edu/twiki/bin/view/Aspect/SkaPython3)
-- [Python 3 for Scientists](https://python-3-for-scientists.readthedocs.io/en/latest/index.html)
+## Quickstart: using Ska3 on HEAD or GRETA linux
 
-## Maintaining Ska3 runtime environment
+Ska3 is pre-installed on HEAD or GRETA linux machines (e.g. `chimchim`). Activate the Ska3 runtime environment from a terminal command line as follows:
+```
+source /proj/sot/ska3/flight/bin/ska_envs.csh
+```
+It is highly recommended that you [create a `ska3` alias](#Linux-alias-for-production-Ska3) to also update your prompt to indicate that Ska3 is active.
+
+## Maintaining standalone Ska3 runtime environment
 
 If you have a Ska3 runtime environment already installed, 
 maintaining your environment is straightforward.  When there is a new release (or
@@ -25,7 +29,7 @@ just periodically) do:
 mamba update ska3-flight --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
 ```
 
-## Installing Ska3 runtime environment
+## Installing standalone Ska3 runtime environment
 
 If you are using Ska3 on the HEAD or GRETA linux networks or via MATLAB tools, then there is no need to install Ska3.
 
