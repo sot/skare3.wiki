@@ -58,7 +58,7 @@ At the highest level Ska includes the following:
 ### Key flight packages
 
 - [chandra_maneuver](https://sot.github.io/chandra_maneuver): Compute Chandra maneuver profile.
-- [cheta](https://sot.github.io/cheta): Fast (10^7 / s) telemetry archive, plus an interface to MAUDE telemetry.
+- [cheta](https://sot.github.io/cheta): Fast (20 M points / s) telemetry archive, plus an interface to MAUDE telemetry.
   - Fun fact: cheta code was forked (copied) and adapted for use by JWST, with 30000+
     MSIDs and higher data rates. Many mods and a fancy web telemetry viewer, but the basic architecture and code remains!
 - [cxotime](https://sot.github.io/cxotime): Represent times with `CxoTime` class and convert between formats.
