@@ -211,7 +211,7 @@ data being available in MAUDE: https://github.com/sot/kadi/pull/343
 
 The Kadi commands archive files are udpated on HEAD every 10 minutes. However, the
 architecture of kadi commands is that commanding within the last 30 days is dynamically
-generated based on the Command Events sheet, so ....
+generated based on the Command Events sheet, so it should always be up to date.
 
 ### Syncing from HEAD to GRETA
 
