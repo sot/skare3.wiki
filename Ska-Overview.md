@@ -294,8 +294,8 @@ These two telemetry servers are *complementary*.
 | State codes mostly match TDB (`3TSCMOV`) | State codes strictly match TDB |
 | Trailing spaces like `"ON "`, `"OFF"` | No trailing spaces `"ON"`, `"OFF"` |
 | Includes certain SI telemetry (ACIS FP, HRC SS) | Does not include SI telemetry |g
-| Tom to include... | the time reference differences |
-| Tom to include... | the dwell mode differences | 
+| Time stamp at beginning of sample interval | Time stamp at beginning of minor frame |
+| Dwell mode data ?? | Dwell mode data supported | 
 
 You can [access MAUDE from
 cheta](https://sot.github.io/cheta/fetch_tutorial.html#maude-telemetry-server). Cheta
