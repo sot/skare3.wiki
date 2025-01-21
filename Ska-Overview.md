@@ -293,7 +293,9 @@ These two telemetry servers are *complementary*.
 | Python-only | Python, Javascript (any language really) |
 | State codes mostly match TDB (`3TSCMOV`) | State codes strictly match TDB |
 | Trailing spaces like `"ON "`, `"OFF"` | No trailing spaces `"ON"`, `"OFF"` |
-| Includes certain SI telemetry (ACIS FP, HRC SS) | Does not include SI telemetry |
+| Includes certain SI telemetry (ACIS FP, HRC SS) | Does not include SI telemetry |g
+| Tom to include... | the time reference differences |
+| Tom to include... | the dwell mode differences | 
 
 You can [access MAUDE from
 cheta](https://sot.github.io/cheta/fetch_tutorial.html#maude-telemetry-server). Cheta
@@ -309,7 +311,7 @@ Kadi events are from telemetry and web resources:
   major events.
 
 Kadi commands:
-- Every load command run on-board *or approved*, with a link to source load products.
+- Every load command run on-board *or approved to run*, with a link to source load products.
 - Non-load commands which result from either autonomous on-board commanding (e.g.
   SCS-107) or real-time ground commanding (e.g. anomaly recovery).
 - Includes predictive commands (expected to happen).
