@@ -199,8 +199,12 @@ All this should be done as the `aca`/`SOT` user as in the last section.
 - Our production environments are setup at the root of a miniconda installation. For flight and test environments, install a miniconda 
   environment at the destination directory (i.e. "/proj/sot/ska3/test" or "/proj/sot/ska3/flight"):
   ```
-  curl -O https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
-  bash Miniconda3-py39_22.11.1-1-Linux-x86_64.sh -b -p ${prefix}
+  curl -O https://github.com/conda-forge/miniforge/releases/download/24.11.3-0/Miniforge3-24.11.3-0-Linux-x86_64.sh
+  bash Miniforge3-24.11.3-0-Linux-x86_64.sh -b -p ${prefix}
+  ```
+- The environment can be activated with
+  ```
+  eval "${prefix}/conda shell.bash hook)" 
   ```
 - Create a `condarc` file in the environment directory. This file includes the channels where packages are fetched. The flight environment has the following `condarc`:
   ```
@@ -209,19 +213,29 @@ All this should be done as the `aca`/`SOT` user as in the last section.
   ```
   For the test environment, it will also include the `test` channel. 
   This setup should also work on GRETA as long as icxc is accessible.
-  A way to create this conda rc:
+  This is one way to create this conda rc, but if the environment is not activated it can happen that this modifies a condarc in the home directory:
   ```
   conda config --env --add channels https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
   conda config --env --remove channels defaults
+  ```
+- Verify the current channels with the following (nothing should be set in ~/.condarc)
+  ```
+  conda config --show-sources
   ```
 - Install ska3-flight (and optionally ska3-perl):
 
   ```
   % conda install ska3-flight ska3-perl
   ```
+- Optionally install non-fsds packages:
+
+  ```
+  cd skare3
+  conda env update -f environment-non-fsds.yml
+  ```
 - Create a link to ska/data
   ```
-  % ln -s /proj/sot/ska/data ${prefix}/data
+  ln -s /proj/sot/ska/data ${prefix}/data
   ```
 
 As a non-privileged user, you can use the environment by sourcing into it:
