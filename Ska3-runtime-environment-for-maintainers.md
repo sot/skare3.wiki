@@ -199,12 +199,13 @@ All this should be done as the `aca`/`SOT` user as in the last section.
 - Our production environments are setup at the root of a miniconda installation. For flight and test environments, install a miniconda 
   environment at the destination directory (i.e. "/proj/sot/ska3/test" or "/proj/sot/ska3/flight"):
   ```
+  prefix=/proj/sot/ska3/test
   curl -O https://github.com/conda-forge/miniforge/releases/download/24.11.3-0/Miniforge3-24.11.3-0-Linux-x86_64.sh
   bash Miniforge3-24.11.3-0-Linux-x86_64.sh -b -p ${prefix}
   ```
 - The environment can be activated with
   ```
-  eval "${prefix}/conda shell.bash hook)" 
+  eval "${prefix}/bin/conda shell.bash hook)" 
   ```
 - Create a `condarc` file in the environment directory. This file includes the channels where packages are fetched. The flight environment has the following `condarc`:
   ```
@@ -223,12 +224,10 @@ All this should be done as the `aca`/`SOT` user as in the last section.
   conda config --show-sources
   ```
 - Install ska3-flight (and optionally ska3-perl):
-
   ```
   % conda install ska3-flight ska3-perl
   ```
 - Optionally install non-fsds packages:
-
   ```
   cd skare3
   conda env update -f environment-non-fsds.yml
