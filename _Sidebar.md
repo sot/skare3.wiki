@@ -5,6 +5,7 @@
 # For Maintainers
 * [[Non-FSDS package maintenance | Non-FSDS-Package-Maintenance ]]
 * [[Ska3 for maintainers  | Ska3-runtime-environment-for-maintainers]]
+* [[Ska3 2025.1 testing | Ska3--(2025.1-with-Python-3.12)-testing]]
 * [[Ska3-speedy testing | Ska3-Speedy-(2024.1-with-Python-3.11)-testing]]
 * [[Ska3-speedy Promotion Plan | Ska3-Speedy-Promotion-Plan]]
 * [[Updating ska3-core meta.yml | Updating-the-Core-Conda-Packages]]
