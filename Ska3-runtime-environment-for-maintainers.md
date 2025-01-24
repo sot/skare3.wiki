@@ -205,7 +205,7 @@ All this should be done as the `aca`/`SOT` user as in the last section.
   ```
 - The environment can be activated with
   ```
-  eval "(${prefix}/bin/conda shell.bash hook)" 
+  eval "$(${prefix}/bin/conda shell.bash hook)" 
   ```
 - Create a `condarc` file in the environment directory. This file includes the channels where packages are fetched. The flight environment has the following `condarc`:
   ```
@@ -264,7 +264,7 @@ The `ska3-masters` is a bit different because the environment lives alongside ot
 - Install the "latest" versions of the ska3 meta-packages:
 
   ```
-  % conda install ska3-core-latest ska3-flight-latest ska3-perl-latest
+  conda install ska3-core-latest ska3-flight-latest ska3-perl-latest
   ```
 
 ### Creating the trunk environment on GRETA
