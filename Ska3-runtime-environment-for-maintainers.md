@@ -205,7 +205,7 @@ All this should be done as the `aca`/`SOT` user as in the last section.
   ```
 - The environment can be activated with
   ```
-  eval "${prefix}/bin/conda shell.bash hook)" 
+  eval "(${prefix}/bin/conda shell.bash hook)" 
   ```
 - Create a `condarc` file in the environment directory. This file includes the channels where packages are fetched. The flight environment has the following `condarc`:
   ```
@@ -214,10 +214,10 @@ All this should be done as the `aca`/`SOT` user as in the last section.
   ```
   For the test environment, it will also include the `test` channel. 
   This setup should also work on GRETA as long as icxc is accessible.
-  This is one way to create this conda rc, but if the environment is not activated it can happen that this modifies a condarc in the home directory:
+  This is one way to create this conda rc, but **if the environment is not activated it can happen that this modifies a condarc in the home directory**:
   ```
   conda config --env --add channels https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
-  conda config --env --remove channels defaults
+  conda config --env --remove channels conda-forge
   ```
 - Verify the current channels with the following (nothing should be set in ~/.condarc)
   ```
@@ -225,7 +225,7 @@ All this should be done as the `aca`/`SOT` user as in the last section.
   ```
 - Install ska3-flight (and optionally ska3-perl):
   ```
-  % conda install ska3-flight ska3-perl
+  conda install ska3-flight ska3-perl
   ```
 - Optionally install non-fsds packages:
   ```
@@ -235,6 +235,14 @@ All this should be done as the `aca`/`SOT` user as in the last section.
 - Create a link to ska/data
   ```
   ln -s /proj/sot/ska/data ${prefix}/data
+  ```
+- Create `pyc` files
+  ```
+  python -m compileall ${prefix}/lib
+  ```
+- Make sure that the linux group does not have write permission to files in the installation. If there is a file with write permission, one can do something like:
+  ```
+  chmod -R g-w ${prefix}/lib
   ```
 
 As a non-privileged user, you can use the environment by sourcing into it:
