@@ -309,6 +309,15 @@ mkdir /proj/sot/ska3/matlab/trunk/data
 ln -s /proj/sot/ska/data/* /proj/sot/ska3/matlab/trunk/data
 ```
 
+Due to #967, some packages might be missing after the step above, so at this point I try
+```
+mamba install ska3-core
+```
+to see if something else is installed, and then 
+```
+mamba uninstall --force ska3-core
+```
+
 To update:
 ```
 conda clean --all --packages --force-pkgs-dir
