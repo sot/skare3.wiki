@@ -225,7 +225,7 @@ All this should be done as the `aca`/`SOT` user as in the last section.
   ```
 - Install ska3-flight (and optionally ska3-perl):
   ```
-  conda install ska3-flight ska3-perl
+  mamba install ska3-flight ska3-perl
   ```
 - Optionally install non-fsds packages:
   ```
@@ -273,22 +273,39 @@ These are the steps used to create the trunk environment the last time.
 
 As user `sot` on `cheru`:
 ```
-bash Miniconda3-py310_23.1.0-1-Linux-x86_64.sh -b -p  /proj/sot/ska3/matlab/trunk
-eval "$(/proj/sot/ska3/matlab/trunk/bin/conda shell.bash hook)" 
+prefix=/proj/sot/ska3/matlab/trunk
+curl -O https://github.com/conda-forge/miniforge/releases/download/24.11.3-0/Miniforge3-24.11.3-0-Linux-x86_64.sh
+bash Miniforge3-24.11.3-0-Linux-x86_64.sh -b -p ${prefix}
 ```
 
-Create `/proj/sot/ska3/matlab/trunk/condarc` with the following content:
+The environment can be activated with
+```
+eval "$(${prefix}/bin/conda shell.bash hook)" 
+```
+
+Create `/proj/sot/ska3/matlab/trunk/.condarc` with the following contents:
 ```
 channels:
   - https://ska:<password>@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/masters
   - https://ska:<password>@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/flight
   - https://ska:<password>@cxc.cfa.harvard.edu/mta/ASPECT/ska3-conda/test
 ```
+This is one way to create this conda rc, but **if the environment is not activated, this modifies a condarc in the home directory and we do not want that**:
+```
+conda config --env --add channels https://icxc.cfa.harvard.edu/aspect/ska3-conda/test
+conda config --env --add channels https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
+conda config --env --add channels https://icxc.cfa.harvard.edu/aspect/ska3-conda/masters
+conda config --env --remove channels conda-forge
+```
+Verify the current channels with the following (nothing should be set in ~/.condarc)
+```
+conda config --show-sources
+```
 
 Install:
 ```
-conda install mamba
-mamba install ska3-core==2023.1 ska3-flight-latest==2023.3
+mamba install ska3-core-latest ska3-flight-latest
+mkdir /proj/sot/ska3/matlab/trunk/data
 ln -s /proj/sot/ska/data/* /proj/sot/ska3/matlab/trunk/data
 ```
 
