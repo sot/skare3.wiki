@@ -1,3 +1,5 @@
+This is the procedure to promote a major release of the Ska environment. This can be copied into the corresponding issue in order to help keep track of tasks. The last major update was [2025.1](https://github.com/sot/skare3/issues/1489).
+
 1. Promote conda channel from test to flight
 1. Set a calendar reminder to remove archived version of ska3/flight (`flight-2024`)
 1. /proj/sot/ska3/flight HEAD and GRETA deployment
