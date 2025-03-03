@@ -1,14 +1,12 @@
 This is the procedure to promote a major release of the Ska environment. This can be copied into the corresponding issue in order to help keep track of tasks. The last major update was [2025.1](https://github.com/sot/skare3/issues/1489).
 
 1. Promote conda channel from test to flight
-1. Set a calendar reminder to remove archived version of ska3/flight (`flight-2024`)
+1. Set a calendar reminder to remove archived version of ska3/flight (`flight`)
 1. /proj/sot/ska3/flight HEAD and GRETA deployment
 1. Update install directions for users wiki page
 1. Do a starcheck run test with SOT MP
 1. Update chimchim engarchive server to run out of ska3/flight on chimchim?
 1. Fallback
-
-(Last year's promotion plan: [[ Ska3-Speedy-Promotion-Plan| Ska3 Speedy Promotion Plan]]
 
 # Promote conda channel from test to flight
 
@@ -26,7 +24,6 @@ This is the procedure to promote a major release of the Ska environment. This ca
    skare3-promote ...
    conda index -p /proj/sot/ska/www/ASPECT/ska3-conda/test/patch_instructions.tar.bz2 flight
    ```
-   at this point it is possible that some packages need to be copied by hand from `flight-prime` into `flight`.
 
 # GRETA deployment
 
