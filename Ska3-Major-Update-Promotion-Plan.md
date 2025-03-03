@@ -56,11 +56,11 @@ This is the procedure to promote a major release of the Ska environment. This ca
    ```
 - Create `pyc` files
   ```
-  python -m compileall ${prefix}/lib
+  python -m compileall /proj/sot/ska3/flight/lib
   ```
 - Make sure that the linux group does not have write permission to files in the installation. If there is a file with write permission, one can do something like:
   ```
-  chmod -R g-w ${prefix}/lib
+  chmod -R g-w /proj/sot/ska3/flight/lib
   ```
 - [ ] Quick sanity check use `cheta` and `matplotlib`
    ```
@@ -124,19 +124,14 @@ This is the procedure to promote a major release of the Ska environment. This ca
    dat = fetch.Msid('tephin', '2020:001', '2020:030')
    dat.plot()
    ```
-- As aca user, update from non-fsds environment file:
+- [ ] As aca user, update from non-fsds environment file:
    ```
-   eval "$(/proj/sot/ska3/test/bin/conda shell.bash hook)"
    cd ~/git/skare3
    conda env update -f environment-non-fsds.yml 
    ```
-- Create `pyc` files
+- [ ] install find_attitude
   ```
-  python -m compileall ${prefix}/lib
-  ```
-- Make sure that the linux group does not have write permission to files in the installation. If there is a file with write permission, one can do something like:
-  ```
-  chmod -R g-w ${prefix}/lib
+  conda install find_attitude
   ```
 - As aca user, manually install ska3 packages that are installed via Makefile:
 
@@ -144,6 +139,14 @@ This is the procedure to promote a major release of the Ska environment. This ca
 
    In each case get into the git repository, check out the indicated release, and
    and then install with `make install` as aca user after sourcing into /proj/sot/ska3/flight/bin/ska_envs.sh if needed (SKA must be /proj/sot/ska3/flight).
+- [ ] Create `pyc` files
+  ```
+  python -m compileall /proj/sot/ska3/flight/lib
+  ```
+- [ ] Make sure that the linux group does not have write permission to files in the installation. If there is a file with write permission, one can do something like:
+  ```
+  chmod -R g-w /proj/sot/ska3/flight/lib
+  ```
 - [ ] Run post-install Ska integration tests (useful given the full install; preferably run as an unprivileged user):
    ```
    cd ~/git/ska_testr
