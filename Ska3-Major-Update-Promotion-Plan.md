@@ -43,7 +43,7 @@ This is the procedure to promote a major release of the Ska environment. This ca
    ```
    cp /proj/sot/ska3/flight-2024/condarc /proj/sot/ska3/flight/
    ```
-- [ ] As SOT user, install the ska3 packages into the root environment, confirming that ska3-flight 2023.1 is installed by default
+- [ ] As SOT user, install the ska3 packages into the root environment, confirming that correct ska3-flight version is installed
    ```
    #setenv PATH /proj/sot/ska3/flight/bin:$PATH
    eval "$(/proj/sot/ska3/flight/bin/conda shell.bash hook)"
@@ -104,7 +104,7 @@ This is the procedure to promote a major release of the Ska environment. This ca
    ```
    cp /proj/sot/ska3/flight-2024/condarc /proj/sot/ska3/flight/
    ```
-- [ ] As aca user, install the ska3 packages into the root environment, confirming that ska3-flight 2023.1 is installed by default
+- [ ] As aca user, install the ska3 packages into the root environment, confirming that correct ska3-flight version is installed
 
    ```
    # setenv PATH /proj/sot/ska3/flight/bin:$PATH
@@ -158,8 +158,7 @@ This is the procedure to promote a major release of the Ska environment. This ca
 
 # Fallback
 
-In the unlikely event of requiring a fallback to the current flight version 2023.10 
-(using Python 3.10), this can be done easily on HEAD and GRETA with:
+In the unlikely event of requiring a fallback to the current flight version, this can be done easily on HEAD and GRETA with:
 ```
 cd /proj/sot/ska3
 mv flight flight-2025
