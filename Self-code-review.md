@@ -69,4 +69,19 @@ dat[colname][ok]  # YES: fast
 dat[ok][colname]  # NO: makes a full new table first.
 ```
 
-## 
+## Use the ternary statement when possible
+This is a variation of DRY to avoid repeating the name of a variable being defined:
+```
+if bool_value:
+    value = something
+else:
+    value = something_else
+```
+As long as the `bool_value`, `something`, and `something_else` are each shorter than a single line. Ruff will format long variations nicely, like:
+```
+value = (
+    this_is_a_pretty_long_expression
+    if (some_condition and some_other_condition)
+    else this_is_a_different_long_expression
+)
+```
