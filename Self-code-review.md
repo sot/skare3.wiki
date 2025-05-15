@@ -85,3 +85,4 @@ value = (
     else this_is_a_different_long_expression
 )
 ```
+Using parentheses around the conditional expression is encouraged if it improves clarity.
