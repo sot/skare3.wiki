@@ -39,27 +39,17 @@ but not directly controlled by FSDS.
 * Make release for individual non-FSDS package on GitHub.
 * Do additional release testing as needed.
 * Get approval for promotion from other stakeholders as needed by email.
-* Update skare3 `environment-non-fsds.yml` with new package(s) following `skare3` change control process.
+* Update ska3-aca metapackage with new package(s) at the bottom if needed following `skare3` change control process.
 
 ### Install
 
-#### On HEAD
+#### On HEAD install into ska3/aca environment
 
 * Log in as aca user on HEAD
 * `ska3`
 * `skare3-promote ...` # E.g. `skare3-promote twiki-wg==0.5.0` for each package to update
-* Download `environment-non-fsds.yml` to the current directory:
-  * `curl -O https://raw.githubusercontent.com/sot/skare3/master/environment-non-fsds.yml`
-* Install latest package versions:
-  * `mamba env update -n base --file environment-non-fsds.yml`
+* `conda update --update-all --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight`
 
-#### Standalone
-
-* `ska3` (or conda activate the desired target environment for installation)
-* Download `environment-non-fsds.yml` to the current directory:
-  * `curl -O https://raw.githubusercontent.com/sot/skare3/master/environment-non-fsds.yml`
-* Install latest package versions:
-  * `mamba env update --file environment-non-fsds.yml`
 
 ### Post-install
 
