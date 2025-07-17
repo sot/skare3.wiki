@@ -57,7 +57,7 @@ If the update will include increasing the python version, then some ska3 package
    ```
 1. index the channel:
    ```
-   conda index -p patch_instructions.tar.bz2  www/ASPECT/ska3-conda/prime
+   conda index --patch-generator patch_instructions.tar.bz2  www/ASPECT/ska3-conda/prime
    ```
 
 ### Creating from scratch by hand (Workflow Details)
