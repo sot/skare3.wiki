@@ -2,6 +2,7 @@
 * [[Ska Overview | Ska-Overview ]]
 * [[Ska3 for users | Ska3-runtime-environment-for-users]]
 * [[Setting up Ska3 on Hydra | Setting-up-a-Ska3-on-Hydra]]
+* [[Code review tips | Self-code-review ]]
 # For Maintainers
 * [[Non-FSDS package maintenance | Non-FSDS-Package-Maintenance ]]
 * [[Ska3 for maintainers  | Ska3-runtime-environment-for-maintainers]]
