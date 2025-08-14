@@ -30,7 +30,7 @@ but not directly controlled by FSDS.
 | ska_report_ranges | ACA |
 | ska_trend.wrong_box_anom | ACA, PCAD |
 | ska_trend.bad_periscope_gradient | ACA | 
-| vv_trending | ACA |
+| ska_trend.vv_trending | ACA |
 | twiki-wg | ACA |
 
 ## Update and control process
