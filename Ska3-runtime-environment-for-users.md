@@ -28,7 +28,7 @@ If you have a Ska3 runtime environment already installed,
 maintaining your environment is straightforward.  When there is a new release (or
 just periodically) do:
 ```
-mamba update ska3-flight --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
+conda update ska3-flight --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight
 ```
 
 ## Installing standalone Ska3 runtime environment
@@ -125,8 +125,7 @@ NOTE: sometimes, the `conda create...` command above fails with a long message a
 ```
 conda create -n ska3 ska3-flight
 conda activate ska3-flight
-conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight mamba
-mamba install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-flight
+conda install --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight ska3-flight
 ```
 
 ## Configuration hints
@@ -466,7 +465,7 @@ You can update to the latest version in the master branch for all Ska3 packages
 with the following.
 #### Mac/linux
 ```
-mamba update ska3-flight-latest  \
+conda update ska3-flight-latest  \
       --all \
       --strict-channel-priority \
       --override-channels \
@@ -476,7 +475,7 @@ mamba update ska3-flight-latest  \
 ```
 #### Windows
 ```
-mamba update ska3-flight-latest  `
+conda update ska3-flight-latest  `
       --all `
       --strict-channel-priority `
       --override-channels `
