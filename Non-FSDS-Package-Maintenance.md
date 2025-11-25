@@ -43,13 +43,21 @@ but not directly controlled by FSDS.
 
 ### Install
 
-#### On HEAD install into ska3/aca environment
+#### On HEAD install into ska3-aca environment
 
 * Log in as aca user on HEAD
 * `/proj/sot/ska3/aca/bin/ska_envs.sh`
 * `skare3-promote ...` # E.g. `skare3-promote twiki-wg==0.5.0` for each package to update
 * `conda update --update-all --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight`
 
+#### Install / update for an environment other than ska3-aca
+
+* Download environment-non-fsds.yml to the current directory:
+
+`curl -O https://raw.githubusercontent.com/sot/skare3/master/environment-non-fsds.yml`
+* Install latest package versions:
+
+`mamba env update --file environment-non-fsds.yml`
 
 ### Post-install
 
