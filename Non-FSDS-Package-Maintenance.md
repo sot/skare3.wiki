@@ -57,7 +57,7 @@ but not directly controlled by FSDS.
 `curl -O https://raw.githubusercontent.com/sot/skare3/master/environment-non-fsds.yml`
 * Install latest package versions:
 
-`mamba env update --file environment-non-fsds.yml`
+`mamba update --file environment-non-fsds.yml`
 
 ### Post-install
 
