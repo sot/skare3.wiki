@@ -20,7 +20,7 @@ There are two different types of updates:
 
 ## Building all ska3 packages
 
-If the update will include increasing the python version, then some ska3 packages might need to be re-built (most probably any package that lists python in their recipe).
+If the update will include increasing the python version, then some ska3 packages might need to be re-built (most probably any package that lists python in their recipe). I used something like this [this gist](https://gist.github.com/javierggt/1cdec4873a103516b9ace22aabc2538c)
 
 ## Creating from scratch using the workflow
 
