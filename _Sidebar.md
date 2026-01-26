@@ -6,7 +6,7 @@
 # For Maintainers
 * [[Non-FSDS package maintenance | Non-FSDS-Package-Maintenance ]]
 * [[Ska3 for maintainers  | Ska3-runtime-environment-for-maintainers]]
-* [[Ska3 2025.1 testing | Ska3--(2025.1-with-Python-3.12)-testing]]
+* [[Ska3 2026.1 testing | Ska3--(2026.1-with-Python-3.13)-testing]]
 * [[Ska3 Promotion Plan | Ska3-Major-Update-Promotion-Plan]]
 * [[Updating ska3-core meta.yml | Updating-the-Core-Conda-Packages]]
 * [[Sybase dependencies in sot org repos | Sybase-dependencies-in-sot-org-repos]]
