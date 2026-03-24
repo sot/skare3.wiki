@@ -46,7 +46,7 @@ but not directly controlled by FSDS.
 #### On HEAD install into ska3-aca environment
 
 * Log in as aca user on HEAD
-* `/proj/sot/ska3/aca/bin/ska_envs.sh`
+* `source /proj/sot/ska3/aca/bin/ska_envs.csh`
 * `skare3-promote ...` # E.g. `skare3-promote twiki-wg==0.5.0` for each package to update
 * `conda update --update-all --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight`
 
