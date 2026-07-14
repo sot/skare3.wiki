@@ -21,6 +21,7 @@ but not directly controlled by FSDS.
 | attitude_error_mon | ACA, PCAD |
 | fid_drift_mon | ACA, PCAD |
 | fss_check | ACA, PCAD |
+| guide_stat_reports | ACA |
 | jobwatch | ACA |
 | kalman_watch | ACA, PCAD |
 | obc_rate_noise_plots | ACA, PCAD |
