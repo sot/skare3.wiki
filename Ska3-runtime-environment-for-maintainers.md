@@ -371,6 +371,21 @@ r = github.Repository('sot/skare3')
 r.dispatch_event(
     event_type='build-package',
     client_payload={
+        "package": "skare3_tools",        # This can be a package name or a repository
+        "tag": "master",                  # This can be a branch or tag.
+        "arch": True,                     # Optional. Default is False.
+    }
+)
+```
+
+this workflow accepts several arguments:
+```python
+from skare3_tools import github
+r = github.Repository('sot/skare3')
+
+r.dispatch_event(
+    event_type='build-package',
+    client_payload={
         "package": "obc_rate_noise_plots",        # This can be a package name or a repository
         "tag": "package",                         # This can be a branch or tag.
         "arch": True,                            # Optional. Default is False.
