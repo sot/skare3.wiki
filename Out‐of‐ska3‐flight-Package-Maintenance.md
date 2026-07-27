@@ -6,8 +6,9 @@ that support mission operations. In order to improve flexibility and reduce unne
 of full FSDS review, these packages are delegated from FSDS control to a lower level as detailed
 in the table below.
 
-These packages are labeled as "Non-FSDS packages" since they are part of the Ska3 runtime environment
-but not directly controlled by FSDS.
+An exception in the list is replan_central, which is FSDS-controlled, but managed outside of ska3-flight.
+It's review and promotion process is similar to the other packages except that FSDS remains a stakeholder.
+
 
 | Package | Stakeholders |
 | --- | --- |
@@ -26,6 +27,7 @@ but not directly controlled by FSDS.
 | kalman_watch | ACA, PCAD |
 | obc_rate_noise_plots | ACA, PCAD |
 | perigee_health_plots | ACA, PCAD |
+| replan_central | ACA, FSDS |
 | schedule_view3 | ACA | 
 | skare3_tools | ACA |
 | ska_report_ranges | ACA |
@@ -37,7 +39,7 @@ but not directly controlled by FSDS.
 ## Update and control process
 
 * Get internal review for an update in the Pull Request review.
-* Make release for individual non-FSDS package on GitHub.
+* Make release for individual package on GitHub.
 * Do additional release testing as needed.
 * Get approval for promotion from other stakeholders as needed by email.
 * Update ska3-aca metapackage with new package(s) at the bottom if needed following `skare3` change control process.
@@ -51,7 +53,7 @@ but not directly controlled by FSDS.
 * `skare3-promote ...` # E.g. `skare3-promote twiki-wg==0.5.0` for each package to update
 * `conda update --update-all --override-channels -c https://icxc.cfa.harvard.edu/aspect/ska3-conda/flight`
 
-#### Install / update for an environment other than ska3-aca
+#### Install / update for an environment other than ska3-aca (replan central is not included here)
 
 * Download environment-non-fsds.yml to the current directory:
 
