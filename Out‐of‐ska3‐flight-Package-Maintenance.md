@@ -27,7 +27,7 @@ It's review and promotion process is similar to the other packages except that F
 | kalman_watch | ACA, PCAD |
 | obc_rate_noise_plots | ACA, PCAD |
 | perigee_health_plots | ACA, PCAD |
-| replan_central | ACA, FSDS |
+| replan_central | ACA, HRC, ACIS, FSDS |
 | schedule_view3 | ACA | 
 | skare3_tools | ACA |
 | ska_report_ranges | ACA |
